@@ -28,6 +28,9 @@ export const CROPS = {
   // the older shoot, without its props (looser: those files are small). The robes stay as they are:
   // a crop that drops the model's face leaves too few pixels for the product-page slot.
   'c-bath-squares': { of: 'bath-orange-squares', box: [700, 300, 840, 754], note: 'peach towel with a woven square border' },
+  // family cards: the cloth at a similar scale, 4:5
+  'c-bath-rail': { of: 'bath-navy-rust-rail', box: [120, 320, 600, 750], note: 'navy and rust damask jacquard bath towels on a rail' },
+  'c-kitchen-check': { of: 'kitchen-green-check', box: [0, 600, 760, 950], note: 'green check kitchen towel with a woven mushroom border' },
   // beach
   'c-beach-ship': { of: 'beach-lime-ship', box: [250, 700, 1000, 1250], note: 'lime velour beach towel with a ship wheel' },
 };

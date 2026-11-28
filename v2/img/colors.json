@@ -1225,5 +1225,55 @@
    "chroma": 0.105,
    "light": 0.624
   }
+ },
+ "c-bath-rail": {
+  "w": 600,
+  "h": 750,
+  "widths": [
+   600,
+   600
+  ],
+  "hue": 332,
+  "chroma": 0.028,
+  "light": 0.405,
+  "cloth": {
+   "hue": 37,
+   "chroma": 0.114,
+   "light": 0.52
+  },
+  "crop": {
+   "of": "bath-navy-rust-rail",
+   "left": 120,
+   "top": 320,
+   "width": 600,
+   "height": 750,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-kitchen-check": {
+  "w": 760,
+  "h": 950,
+  "widths": [
+   760,
+   760
+  ],
+  "hue": 75,
+  "chroma": 0.028,
+  "light": 0.633,
+  "cloth": {
+   "hue": 114,
+   "chroma": 0.036,
+   "light": 0.455
+  },
+  "crop": {
+   "of": "kitchen-green-check",
+   "left": 0,
+   "top": 600,
+   "width": 760,
+   "height": 950,
+   "scale": "1600 px file"
+  },
+  "v2": true
  }
 }
