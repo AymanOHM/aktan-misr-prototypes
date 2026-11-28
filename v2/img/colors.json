@@ -621,5 +621,245 @@
   "hue": 350,
   "chroma": 0.028,
   "light": 0.575
+ },
+ "c-chef": {
+  "w": 790,
+  "h": 1260,
+  "widths": [
+   790,
+   790
+  ],
+  "hue": 38,
+  "chroma": 0.12,
+  "light": 0.605,
+  "crop": {
+   "of": "kitchen-orange-chef",
+   "left": 800,
+   "top": 380,
+   "width": 790,
+   "height": 1260,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-olive": {
+  "w": 1280,
+  "h": 1100,
+  "widths": [
+   800,
+   1280
+  ],
+  "hue": 40,
+  "chroma": 0.068,
+  "light": 0.513,
+  "crop": {
+   "of": "kitchen-brown-olive",
+   "left": 120,
+   "top": 820,
+   "width": 1280,
+   "height": 1100,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-teapot": {
+  "w": 520,
+  "h": 620,
+  "widths": [
+   520,
+   520
+  ],
+  "hue": 22,
+  "chroma": 0.062,
+  "light": 0.505,
+  "crop": {
+   "of": "kitchen-hanging-trio",
+   "left": 215,
+   "top": 40,
+   "width": 520,
+   "height": 620,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-citrus-band": {
+  "w": 1600,
+  "h": 700,
+  "widths": [
+   800,
+   1600
+  ],
+  "hue": 47,
+  "chroma": 0.15,
+  "light": 0.666,
+  "crop": {
+   "of": "kitchen-orange-citrus",
+   "left": 0,
+   "top": 1560,
+   "width": 1600,
+   "height": 700,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-palm": {
+  "w": 1200,
+  "h": 950,
+  "widths": [
+   800,
+   1200
+  ],
+  "hue": 86,
+  "chroma": 0.033,
+  "light": 0.441,
+  "crop": {
+   "of": "kitchen-green-check",
+   "left": 0,
+   "top": 1250,
+   "width": 1200,
+   "height": 950,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-teacup": {
+  "w": 1100,
+  "h": 800,
+  "widths": [
+   800,
+   1100
+  ],
+  "hue": 7,
+  "chroma": 0.094,
+  "light": 0.613,
+  "crop": {
+   "of": "kitchen-teacup-waffle",
+   "left": 480,
+   "top": 1300,
+   "width": 1100,
+   "height": 800,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-aloe": {
+  "w": 760,
+  "h": 500,
+  "widths": [
+   760,
+   760
+  ],
+  "hue": 20,
+  "chroma": 0.017,
+  "light": 0.649,
+  "crop": {
+   "of": "kitchen-aloe-set",
+   "left": 40,
+   "top": 330,
+   "width": 760,
+   "height": 500,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-colour-stack": {
+  "w": 920,
+  "h": 690,
+  "widths": [
+   800,
+   920
+  ],
+  "hue": 78,
+  "chroma": 0.037,
+  "light": 0.586,
+  "crop": {
+   "of": "kitchen-hanging-trio",
+   "left": 330,
+   "top": 1480,
+   "width": 920,
+   "height": 690,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-dye-stack": {
+  "w": 980,
+  "h": 1100,
+  "widths": [
+   800,
+   980
+  ],
+  "hue": 62,
+  "chroma": 0.038,
+  "light": 0.598,
+  "crop": {
+   "of": "kitchen-hanging-trio",
+   "left": 300,
+   "top": 1000,
+   "width": 980,
+   "height": 1100,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-banded-stack": {
+  "w": 780,
+  "h": 900,
+  "widths": [
+   780,
+   780
+  ],
+  "hue": 42,
+  "chroma": 0.023,
+  "light": 0.617,
+  "crop": {
+   "of": "kitchen-aloe-set",
+   "left": 480,
+   "top": 150,
+   "width": 780,
+   "height": 900,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-bath-squares": {
+  "w": 840,
+  "h": 754,
+  "widths": [
+   800,
+   840
+  ],
+  "hue": 43,
+  "chroma": 0.077,
+  "light": 0.647,
+  "crop": {
+   "of": "bath-orange-squares",
+   "left": 700,
+   "top": 300,
+   "width": 840,
+   "height": 754,
+   "scale": "1600 px file"
+  },
+  "v2": true
+ },
+ "c-beach-ship": {
+  "w": 1000,
+  "h": 1250,
+  "widths": [
+   800,
+   1000
+  ],
+  "hue": 136,
+  "chroma": 0.081,
+  "light": 0.544,
+  "crop": {
+   "of": "beach-lime-ship",
+   "left": 250,
+   "top": 700,
+   "width": 1000,
+   "height": 1250,
+   "scale": "1600 px file"
+  },
+  "v2": true
  }
 }

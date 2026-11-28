@@ -2,7 +2,7 @@ import { pic, real, fill, pageHead, newPage, SITE, esc } from './lib.mjs';
 
 // Product families: facts from sehely.com and the Heimtextil listings; unknowns are fills.
 export const FAMILIES = [
-  { slug: 'bath-towels', name: 'Bath and face towels', weaves: 'Terry, velour, dobby and jacquard borders', for: 'Retail brands, hotels', card: ['bath-blue-jacquard', 'Royal blue jacquard bath towels hanging on a rail and folded in a stack', '50% 60%'], page: ['bath-orange-squares', 'Orange and peach bath towels with a woven square border, folded', '85% 50%'],
+  { slug: 'bath-towels', name: 'Bath and face towels', weaves: 'Terry, velour, dobby and jacquard borders', for: 'Retail brands, hotels', card: ['bath-blue-jacquard', 'Royal blue jacquard bath towels hanging on a rail and folded in a stack', '50% 60%'], page: ['c-bath-squares', 'A peach bath towel with a woven border of squares in orange, grey and charcoal', '50% 50%'],
     lead: 'Face and bath towels in 100% Egyptian cotton, yarn- or piece-dyed, with your border or logo.',
     spec: [['Sizes', fill('size list')], ['Weight', fill('g/m² range')], ['Weaves', 'Terry, velour, dobby, jacquard border'], ['Dyeing', 'Yarn-dyed or piece-dyed, in our own dye house'], ['Minimum order', fill('MOQ per design and colour')]] },
   { slug: 'bathrobes', name: 'Bathrobes', weaves: 'Terry, velour, jacquard terry', for: 'Retail brands, hotels, spas', card: ['robe-man-doorway', 'A man in a grey jacquard shawl-collar bathrobe standing in a doorway', '50% 30%'], page: ['robe-man-balcony', 'A man in a navy and teal patterned bathrobe on a balcony among plants', '50% 30%'],
@@ -13,7 +13,7 @@ export const FAMILIES = [
   { slug: 'kitchen-towels', name: 'Kitchen towels', weaves: 'Waffle, terry and flat', for: 'Retail brands', card: ['kitchen-green-check', 'Green check and jacquard kitchen towels on a wooden box', '50% 50%'], page: ['kitchen-orange-citrus', 'An orange terry kitchen towel with a woven band of citrus slices, beside a rolled red towel', '50% 70%'],
     lead: 'Waffle, terry and flat-woven kitchen towels in your colours and design.',
     spec: [['Sizes', fill('size list')], ['Weaves', 'Waffle, terry, flat'], ['Packing', fill('sets and bands')], ['Minimum order', fill('MOQ per design')]] },
-  { slug: 'beach-towels', name: 'Beach towels', weaves: fill('weaves to confirm'), for: 'Retail brands, resorts', card: ['beach-sun-closeup', 'Close-up of a velour beach towel printed with an orange sun and footprints on pink', '50% 40%'], page: ['beach-sunlight-cabin', 'A pink and red printed velour beach towel over a white deck chair in front of a beach hut', '50% 60%'],
+  { slug: 'beach-towels', name: 'Beach towels', weaves: fill('weaves to confirm'), for: 'Retail brands, resorts', card: ['beach-sun-closeup', 'Close-up of a velour beach towel printed with an orange sun and footprints on pink', '50% 40%'], page: ['c-beach-ship', 'A lime velour beach towel printed with a lighthouse and ship wheel, over a chair by a pool', '50% 50%'],
     lead: 'Thin, fast-drying Egyptian cotton terry in strong colours.',
     spec: [['Sizes', fill('size list')], ['Weight', fill('g/m² range')], ['Weaves', fill('weaves to confirm')], ['Minimum order', fill('MOQ per design')]] },
   { slug: 'pareo', name: 'Pareo', weaves: 'Dobby and jacquard', for: 'Retail brands, resorts', card: ['pareo-lilac-fringe', 'A lilac and white striped pareo with aqua bands and knotted fringe, close up', '50% 50%'], page: ['pareo-pink-garden', 'A pink striped pareo hanging under a garden awning', '50% 40%'],
@@ -144,7 +144,7 @@ export function pages() {
   <div class="container">
     <div class="head"><h2 id="buyers-h">Also for hotels and distributors</h2></div>
     <div class="buyers">
-      <article>${real('stock-hotel-bedside', 'White hotel towels with soap laid on a made bed', { pos: '50% 60%' })}<h3>Hotels and spas</h3><p>White or house-colour towels and robes, double stitched for laundering.</p><a class="link" href="/hotels/">Hotel towels</a></article>
+      <article>${real('stock-hotel-spa', 'Plush white hotel towels with a dobby border, folded in a stack, close up', { pos: '50% 50%' })}<h3>Hotels and spas</h3><p>White or house-colour towels and robes, double stitched for laundering.</p><a class="link" href="/hotels/">Hotel towels</a></article>
       <article>${real('fair-stand-open', 'Racks of pareo and shelves of folded towels on the Aktan Misr trade-fair stand', { pos: '50% 50%' })}<h3>Distributors</h3><p>Catalogue lines or your own, in volume, from one mill.</p><a class="link" href="/distributors/">For distributors</a></article>
     </div>
   </div>
@@ -416,7 +416,7 @@ ${stage(5, 'finishing', 'Industrial textile finishing machinery in a large hall'
       crumbs: [['Home', '/'], ['Catalogue', '/catalogue/']] });
     p.body = `${pageHead('The catalogue', 'Every family with sizes, weights and weaves in one file. No form to fill in.', p.crumbs)}
 <section class="s-s" aria-labelledby="dl-h">
-  <div class="container"><div class="cat">${real('bath-rolled-blush', 'Rolled cream and blush towels with jacquard borders', { pos: '50% 50%', eager: 'lcp' })}<div><h2 id="dl-h">Aktan Misr catalogue</h2><p>${fill('PDF to supply, with its size and date')}</p><div class="actions" style="justify-content: flex-start; margin-top: var(--space-lg)"><button class="btn" type="button" disabled>Download the PDF</button>${quoteCta('')}</div></div></div></div>
+  <div class="container"><div class="cat">${real('c-colour-stack', 'A folded stack of waffle kitchen towels in cream, yellow and green', { pos: '50% 50%', eager: 'lcp' })}<div><h2 id="dl-h">Aktan Misr catalogue</h2><p>${fill('PDF to supply, with its size and date')}</p><div class="actions" style="justify-content: flex-start; margin-top: var(--space-lg)"><button class="btn" type="button" disabled>Download the PDF</button>${quoteCta('')}</div></div></div></div>
 </section>`;
     out.push(p);
   }
