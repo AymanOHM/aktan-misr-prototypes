@@ -127,3 +127,45 @@ Agreed 2026-11-28. **Everything below is built as a separate full-site demo, "v2
 Font decision (2026-11-28): Sentient stays on the Fontshare API for the v2 demo and is not self-hosted in this repo. Its licence (ITF Free Font License 2.0) allows self-hosting for one's own site, but bars putting the files in a public repository and handing them to a third party, which the mill would be. At launch the mill downloads Sentient from Fontshare itself and self-hosts it on its own server. The other three families are OFL and are self-hosted in `v2/assets/fonts/`.
 
 Open items: full-size originals of the newer shoot (needed for sharp 2x crops); the photo shoot, which replaces the chapter and manufacturing photos.
+
+---
+
+# Check (phase 4)
+
+Checked 2026-11-28. Both sites were rebuilt ("built 21 pages" each, no diff from the committed HTML), and `node --check v2/assets/site.js` passes. Pages were loaded through Playwright `context.route()` from disk, at 1440x900 and iPhone 13, full page plus a viewport frame for every 0.8 screen of scroll: home, /products/, /products/bath-towels/, /products/kitchen-towels/, /manufacturing/, /quote/, /ar/ (and www /demo/). www and v2 were then compared side by side. The screenshot names below (`v2-desk-home-05` …) refer to that set. It was saved in the session scratchpad and will not survive.
+
+**Type caveat lifted:** Fontshare was reachable this time, so these are the first screenshots with real Sentient. Hanken Grotesk, Noto Naskh Arabic and IBM Plex Sans Arabic all loaded from `v2/assets/fonts/`. No page has horizontal overflow.
+
+## Decisions: pass or fail
+
+| # | Decision | Result | Evidence |
+|---|---|---|---|
+| 1 | Art-direct the photos | **Partial** | Crops exist (`v2/_src/crops.mjs`), none is wider than its source, and the shared grade is on (`styles.css:350`). The hero, chapter, band and families use the newer shoot. But two crops look soft at their display size: the citrus band at 1428x630 (`v2-desk-home-09`, `v2-phone-home-09`) and the palm crop at ~750x820 in the chapter (`v2-desk-home-03`). Both are 1x-safe and roughly 2x-upscaled on retina, and the source 1600 px files are soft to begin with. Props also came back through the crops. The stone teacups lead three slots: chapter "Packing", /manufacturing/ stage 5, and the /kitchen-towels/ lead. Wooden spoons still fill the "Your brand" split (`v2-desk-home-01`). |
+| 2 | Hero | **Pass** | One shoot, one light, close cloth (`v2-desk-home-00` vs `www-desk-home-00`). The phone shows a three-photo strip inside the first screen (`v2-phone-home-00`). |
+| 3 | Swatch (trial) | **Pass, with one fix** | Flat, crisp, offset, no blur. At most two per page (home 2, product pages 1, /products/ and /manufacturing/ 0). Overrides are in `colors.json`. Fix: the hero swatch takes the chef towel's orange (`pages-en.mjs:34` samples `c-chef`) but sits behind the red teapot tile, so it reads as brand terracotta, not as that cloth (`v2-desk-home-00`). |
+| 4 | Mill chapter | **Partial** | The pin and its length are kept, and phones get one photo per step (`v2-phone-home-04..06`). Weaving is soft at that size (see 1). "Packing" shows two stone teacups, with the band barely in frame, not a banded folded stack (`v2-desk-home-05`; crop `c-banded-stack`, `crops.mjs`). |
+| 5 | Motion | **Fail in Arabic** | English: photos wipe left to right, text only fades, and reduced motion is respected. Arabic: the RTL rule `.js [dir="rtl"] .unveil > picture` (`phone.css:47`) never matches, because `.js` and `dir="rtl"` are both on `<html>`, and the selector needs one to be an ancestor of the other. In the AR page the computed clip is `inset(0 100% 0 0)`, so Arabic photos also wipe left to right. Fix: `.js[dir="rtl"] .unveil > …`. |
+| 6 | Section heads | **Pass** | The lead sits under the H2 on "Six families", "The evidence" and "Also for hotels" (`v2-desk-home-07/10/11`). |
+| 7 | Full-width band | **Partial** | The structure is right: citrus border, a cream woven label with a stitched inner edge, and the teapot still life moved to the /kitchen-towels/ lead (`desk-kitchen-0`). But the citrus photo is visibly out of focus at full width (see 1). The blur reads as an effect, the same complaint the halo had. |
+| 8 | 1956 | **Pass** | Old Sehely mark set as a rotated terracotta stamp over the numeral, in one ink (`v2-desk-home-12`). It reads as heritage, not repetition. |
+| 9 | /manufacturing/ layout | **Pass** | One stage per row, sticky text column (`position: sticky` measured), numbered 01–05. The monogram and the generic plant are gone (`desk-mfg-1`). Note: the stage 5 gift band appears to print "Toalla…". If that is a client's brand, it repeats the foreign-label problem. I can't tell from the photo. |
+| 10 | Type | **Pass** | Measured: nav 15 px, table cells 17, th 15, dt 18 (the in-between step), lead 21. The wordmark is set in bold sans (`v2-desk-home-00`). OFL families are self-hosted with `swap`. Sentient comes from Fontshare, per the font decision. |
+| 11 | Family cards | **Pass** | Bath (damask rail) and kitchen (mushroom border) are now close cloth (`desk-products-0`). Robe and hotel are unchanged, as the decision allows. |
+| 12 | Arabic | **Pass, except 5** | The AR home now has the split, the pinned chapter, six families, the band, the evidence table, the hotels and distributors section and the 1956 stamp, all mirrored (`v2-desk-ar-*`). Inner-page links still go to English pages, which is a known scope limit. |
+
+Score: 7 pass, 4 partial, 1 fail (RTL wipe). The partials come from one cause, source sharpness and choice of crop, not from layout or code.
+
+## Does it still read as AI-made? What is left, ranked
+
+1. **Soft, enlarged crops.** This is the new tell, and the most visible one. A blurred citrus band at full width and a smeared palm in the chapter look like an AI upscale or a blur filter, at exactly the size where a buyer judges cloth. Fix: get the camera originals of the newer shoot (already an open item). Until then, show those two crops no larger than about 800 css px, or use the 1600 px sources at their native framing.
+2. **The mill still never appears.** Yarn, loom and dyeing on /manufacturing/ are still Unsplash stand-ins, and no page shows a person, a machine of the mill's own, or El-Mahalla. That was phase 1's top finding, and only the shoot fixes it.
+3. **Props and repetition through the crops.** The teacups lead three slots, the spoons one, and the hanging-trio photo serves three roles (split, Dyeing, catalogue). The range feels smaller, and the still-life look the decisions tried to retire comes back. Fix: recrop `c-banded-stack` to the band and the folded edge only, and pick a different /manufacturing/ stage 5 photo.
+4. **The kit underneath.** The three-up card grid (twice on home, again on product pages), the giant year, the full-bleed photo with a plate, and the terracotta statement footer are all still there. Two of them are now particular (the Sehely stamp and the woven label), which is most of the gain. The card grid and the footer remain generic.
+5. **The robe model** in the family grid is the last catalogue-2010 image in a primary slot, on home, /products/ and every "Other families" row.
+6. **Small craft fixes.** The hero swatch colour doesn't match its tile (decision 3), and Arabic wipes in the wrong direction (decision 5).
+
+**Verdict:** v2 reads clearly less template-made than www. The hero and family grid now look like this mill's cloth, not a linen brand's lifestyle shots. Where it still reads machine-made is image quality, not layout. Fixing items 1 and 3 needs no shoot, only originals and recrops, and would remove most of what is left short of photographing the mill.
+
+## Not checked
+
+Tablet widths, landscape, WebKit, keyboard and screen-reader passes, AR inner pages, the other inner EN pages beyond those listed, and retina rendering. The 2x softness is inferred from pixel counts, not screenshotted at DPR 2.
