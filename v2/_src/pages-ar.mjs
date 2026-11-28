@@ -1,7 +1,7 @@
 // Arabic pages for Gulf / MENA / Morocco buyers. Draft translation: to be reviewed by a native trade writer.
 // Trade terms chosen for search: فوط / بشاكير (towels), برانس (bathrobes).
 import { real, fill, pageHead, newPage } from './lib.mjs';
-import { quoteForm, heroMosaic, M1_SIZES, millChapter } from './pages-en.mjs';
+import { quoteForm, heroMosaic, M1_SIZES, millChapter, wovenBand } from './pages-en.mjs';
 
 export function pages() {
   const out = [];
@@ -33,7 +33,9 @@ ${millChapter('ar')}
     </div>
     <p style="margin-top: var(--space-xl)">ومنها أيضاً فوط المطبخ وفوط الشاطئ والباريو. <a class="link" href="/products/" lang="en" hreflang="en">Products (English)</a></p>
   </div>
-</section>`;
+</section>
+
+${wovenBand('ar')}`;
     out.push(p);
   }
   {

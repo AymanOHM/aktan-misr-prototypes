@@ -195,6 +195,19 @@ section { padding-top: var(--section-gap); }
 .plate { position: relative; z-index: 2; margin: 0 0 var(--space-2xl); max-width: 30rem; padding: var(--space-xl); background: var(--color-card); border-radius: 2px; }
 .plate p { font: 300 var(--text-2xl)/1.15 var(--font-display); color: var(--color-ink); }
 .plate small { display: block; margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+/* v2: the band is one woven border at large scale, never wider than its 1600 px source */
+.bleed--band { min-height: 0; aspect-ratio: 16 / 7; max-width: 1600px; margin-inline: auto; }
+/* v2: the plate as a woven label sewn over the cloth: a narrow cream band, a stitched inner edge,
+   fine weft lines, small text */
+.plate--label {
+  max-width: 24rem; margin-bottom: var(--space-xl); padding: var(--space-md) var(--space-lg) calc(var(--space-md) + 2px);
+  background: repeating-linear-gradient(0deg, transparent 0 2px, oklch(30% 0.02 60 / 0.035) 2px 3px), oklch(95.5% 0.018 86);
+  border-radius: 1px; text-align: center;
+  box-shadow: 0 1px 1px oklch(30% 0.03 55 / 0.14), 0 6px 18px -8px oklch(30% 0.05 40 / 0.45);
+}
+.plate--label::before { content: ""; position: absolute; inset: 5px; border: 1px dashed oklch(40% 0.03 55 / 0.45); border-radius: 1px; pointer-events: none; }
+.plate--label p { font: 400 var(--text-lg)/1.3 var(--font-display); letter-spacing: 0; }
+.plate--label small { margin-top: var(--space-2xs); font-size: var(--text-sm); letter-spacing: 0.04em; color: var(--color-ink-2); }
 
 /* Buyers: two columns, ruled */
 .buyers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }

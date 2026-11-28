@@ -10,7 +10,7 @@ export const FAMILIES = [
     spec: [['Styles', fill('styles offered')], ['Sizes', fill('size run')], ['Weight', fill('g/m² range')], ['Weaves', 'Terry, velour, jacquard terry'], ['Minimum order', fill('MOQ per style and colour')]] },
   { slug: 'hotel-towels', name: 'Hotel towels', weaves: 'Terry, double-stitched hems', for: 'Hotels, spas, distributors', card: ['stock-hotel-jacquard', 'White hotel towels with a woven border, folded in a stack', '50% 50%'], page: ['stock-hotel-bedside', 'White hotel towels with soap laid on a made bed', '50% 60%'],
     href: '/hotels/' },
-  { slug: 'kitchen-towels', name: 'Kitchen towels', weaves: 'Waffle, terry and flat', for: 'Retail brands', card: ['kitchen-green-check', 'Green check and jacquard kitchen towels on a wooden box', '50% 50%'], page: ['kitchen-orange-citrus', 'An orange terry kitchen towel with a woven band of citrus slices, beside a rolled red towel', '50% 70%'],
+  { slug: 'kitchen-towels', name: 'Kitchen towels', weaves: 'Waffle, terry and flat', for: 'Retail brands', card: ['kitchen-green-check', 'Green check and jacquard kitchen towels on a wooden box', '50% 50%'], page: ['kitchen-aloe-set', 'Aloe jacquard and checked waffle kitchen towels, one tied as a gift set, beside a stone teapot and cups', '38% 50%'],
     lead: 'Waffle, terry and flat-woven kitchen towels in your colours and design.',
     spec: [['Sizes', fill('size list')], ['Weaves', 'Waffle, terry, flat'], ['Packing', fill('sets and bands')], ['Minimum order', fill('MOQ per design')]] },
   { slug: 'beach-towels', name: 'Beach towels', weaves: fill('weaves to confirm'), for: 'Retail brands, resorts', card: ['beach-sun-closeup', 'Close-up of a velour beach towel printed with an orange sun and footprints on pink', '50% 40%'], page: ['c-beach-ship', 'A lime velour beach towel printed with a lighthouse and ship wheel, over a chair by a pool', '50% 50%'],
@@ -41,6 +41,19 @@ export const famHref = (f) => f.href || `/products/${f.slug}/`;
 // The mill chapter: four steps held on the teal band while the photos change (scroll.css). The photos are
 // cloth crops that stand for each step until the factory shoot replaces them. Below 60rem the band is a plain
 // list and each step shows its own photo (the held stage's photos are not loaded there).
+// The full-width band: one woven band of citrus slices at large scale, with a woven label sewn over it.
+const BAND = {
+  en: { label: 'A woven band of orange citrus slices on orange terry', text: 'Woven, dyed and finished in El‑Mahalla El‑Kubra.', small: 'About 10 tons of finished goods a day.' },
+  ar: { label: 'شريط منسوج بشرائح البرتقال على تيري برتقالي', text: 'تُنسج وتُصبغ وتُجهّز في المحلة الكبرى.', small: 'نحو 10 أطنان من المنتجات التامة يومياً.' },
+};
+export function wovenBand(lang) {
+  const t = BAND[lang];
+  return `<section class="bleed bleed--band" aria-label="${t.label}">
+  ${real('c-citrus-band', t.label, { cls: 'ph-bleed', pos: '50% 50%', sizes: '(min-width: 100rem) 1600px, 100vw' })}
+  <div class="container"><div class="plate plate--label"><p>${t.text}</p><small>${t.small}</small></div></div>
+</section>`;
+}
+
 const CHAPTER = {
   en: { h: 'What one mill controls', lead: 'Weaving, dyeing, finishing and packing happen under one roof in El-Mahalla El-Kubra.',
     more: '<a class="link" href="/manufacturing/">See how it is made</a>',
@@ -140,10 +153,7 @@ ${millChapter('en')}
   </div>
 </section>
 
-<section class="bleed" aria-label="Jacquard and waffle kitchen towels">
-  ${real('kitchen-aloe-set', 'Aloe-print jacquard and waffle kitchen towels, one gift-wrapped, beside a stone teapot and cups', { cls: 'ph-bleed', pos: '50% 45%', sizes: '100vw' })}
-  <div class="container"><div class="plate"><p>Woven, dyed and finished in El‑Mahalla El‑Kubra.</p><small>About 10 tons of finished goods a day.</small></div></div>
-</section>
+${wovenBand('en')}
 
 <section aria-labelledby="ev-h">
   <div class="container">

@@ -78,6 +78,10 @@ html { -webkit-tap-highlight-color: transparent; }
   .foot li a { min-height: 44px; }
   .faq summary { font-size: var(--text-lg); }
   .bleed { min-height: 56svh; }
+  /* the band: the cloth full width, the label sewn on across its lower edge */
+  .bleed--band { display: block; aspect-ratio: auto; }
+  .bleed--band > [data-photo] { position: relative; aspect-ratio: 4 / 3; }
+  .plate--label { margin: calc(-1 * var(--space-xl)) auto 0; max-width: 20rem; }
   /* Hero: the three cloth crops as one strip above the headline, so the first screen holds cloth and the quote button */
   .hero--mosaic { padding-top: var(--space-md); }
   .hero--mosaic .grid { row-gap: var(--space-lg); }
