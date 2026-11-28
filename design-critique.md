@@ -153,7 +153,7 @@ Checked 2026-11-28. Both sites were rebuilt ("built 21 pages" each, no diff from
 | 11 | Family cards | **Pass** | Bath (damask rail) and kitchen (mushroom border) are now close cloth (`desk-products-0`). Robe and hotel are unchanged, as the decision allows. |
 | 12 | Arabic | **Pass, except 5** | The AR home now has the split, the pinned chapter, six families, the band, the evidence table, the hotels and distributors section and the 1956 stamp, all mirrored (`v2-desk-ar-*`). Inner-page links still go to English pages, which is a known scope limit. |
 
-Score: 7 pass, 4 partial, 1 fail (RTL wipe). The partials come from one cause, source sharpness and choice of crop, not from layout or code.
+Score: 8 pass, 3 partial, 1 fail (RTL wipe). The RTL wipe was fixed after this check (`phone.css:47` now reads `.js[dir="rtl"]`; the AR computed clip is `inset(0 0 0 100%)`). The partials come from one cause, source sharpness and choice of crop, not from layout or code.
 
 ## Does it still read as AI-made? What is left, ranked
 

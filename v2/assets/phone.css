@@ -44,7 +44,7 @@ html { -webkit-tap-highlight-color: transparent; }
 .js .reveal { opacity: 0; transition: opacity var(--dur-reveal) var(--ease-soft); transition-delay: calc(var(--i, 0) * 120ms); }
 .js .reveal.is-in { opacity: 1; }
 .js .unveil > picture, .js .unveil > img { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-wipe) var(--ease-wipe); transition-delay: calc(var(--i, 0) * 140ms); }
-.js [dir="rtl"] .unveil > picture, .js [dir="rtl"] .unveil > img { clip-path: inset(0 0 0 100%); }
+.js[dir="rtl"] .unveil > picture, .js[dir="rtl"] .unveil > img { clip-path: inset(0 0 0 100%); }
 .js .unveil.is-in > picture, .js .unveil.is-in > img { clip-path: inset(0); }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; } .js .unveil > picture, .js .unveil > img { clip-path: none !important; } .families a:active { transform: none; } }
 
