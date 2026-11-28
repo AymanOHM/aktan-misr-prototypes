@@ -41,6 +41,9 @@ export const famHref = (f) => f.href || `/products/${f.slug}/`;
 // The mill chapter: four steps held on the teal band while the photos change (scroll.css). The photos are
 // cloth crops that stand for each step until the factory shoot replaces them. Below 60rem the band is a plain
 // list and each step shows its own photo (the held stage's photos are not loaded there).
+// 1956 with the old Sehely mark beside it, in one ink, as a heritage stamp (the alpha of the old logo, used as a mask).
+export const sehelyStamp = (lang) => `<span class="stamp" role="img" aria-label="${lang === 'ar' ? 'شعار سهيلي للنسيج، الاسم الذي عُرف به المصنع لعقود' : 'The Sehely Textile mark, the name the mill went by for decades'}"></span>`;
+
 // The full-width band: one woven band of citrus slices at large scale, with a woven label sewn over it.
 const BAND = {
   en: { label: 'A woven band of orange citrus slices on orange terry', text: 'Woven, dyed and finished in El‑Mahalla El‑Kubra.', small: 'About 10 tons of finished goods a day.' },
@@ -175,7 +178,7 @@ ${wovenBand('en')}
 
 <section aria-labelledby="year-h">
   <div class="container year">
-    <p class="year__num" aria-hidden="true">1956</p>
+    <div class="year__mark"><p class="year__num" aria-hidden="true">1956</p>${sehelyStamp('en')}</div>
     <div><h2 id="year-h" class="visually-hidden">Since 1956</h2><p>Weaving in El‑Mahalla El‑Kubra since 1956, known for decades as Sehely Textile.</p><a class="link" href="/about/">About the mill</a></div>
   </div>
 </section>`;
@@ -411,7 +414,7 @@ ${stage(5, 'finishing', 'Industrial textile finishing machinery in a large hall'
     p.body = `${pageHead('Weaving towels in El-Mahalla El-Kubra since 1956', 'Known for decades as Sehely Textile; today Aktan Misr Textile &amp; Dyeing S.A.E.', p.crumbs)}
 <section class="s-s" aria-labelledby="hist-h">
   <div class="container year">
-    <p class="year__num" aria-hidden="true">1956</p>
+    <div class="year__mark"><p class="year__num" aria-hidden="true">1956</p>${sehelyStamp('en')}</div>
     <div class="prose">
       <h2 id="hist-h" class="visually-hidden">History</h2>
       <p>The mill began weaving in El-Mahalla El-Kubra, Egypt’s textile city, in 1956. ${fill('founding story, family generations')}</p>

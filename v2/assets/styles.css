@@ -224,6 +224,21 @@ section { padding-top: var(--section-gap); }
 .year p { font: 300 var(--text-section)/1.15 var(--font-display); color: var(--color-ink); max-width: 28ch; letter-spacing: var(--tracking-display); }
 .year .link { margin-top: var(--space-md); }
 @media (max-width: 60rem) { .year { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); } }
+/* v2: the old Sehely mark as a heritage stamp pressed across the foot of the year, in the terracotta thread only:
+   a double-ruled frame around the old lockup (its alpha used as a mask, so it takes one ink), set slightly askew
+   and multiplied into the paper so it reads as ink on the page, not a logo tile. */
+.year__mark { position: relative; justify-self: start; }
+.stamp {
+  position: absolute; inset-inline-end: -10%; inset-block-end: -22%; width: clamp(180px, 18vw, 270px); aspect-ratio: 2.6 / 1;
+  border: 2px solid var(--color-thread); outline: 1px solid var(--color-thread); outline-offset: 3px; border-radius: 3px;
+  mix-blend-mode: multiply; opacity: 0.9; transform: rotate(-5deg);
+}
+.stamp::before {
+  content: ""; position: absolute; inset: 12% 7%; background: var(--color-thread);
+  -webkit-mask: url("./sehely-mark.png") center / contain no-repeat; mask: url("./sehely-mark.png") center / contain no-repeat;
+}
+[dir="rtl"] .stamp { transform: rotate(5deg); }
+@media (max-width: 60rem) { .stamp { inset-inline-end: -14%; inset-block-end: -30%; width: 170px; } .year__mark { margin-bottom: var(--space-xl); } }
 
 /* Catalogue card */
 .cat { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; padding: var(--space-2xl); background: var(--color-paper-2); }
