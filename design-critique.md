@@ -124,4 +124,6 @@ Agreed 2026-11-28. **Everything below is built as a separate full-site demo, "v2
 11. **Family cards (P11).** The cards are already one size. This decision is about what is inside them: every card shows the cloth at a similar scale, in the same kind of close crop, where resolution allows. The robe and hotel cards stay as they are if a close crop from the older shoot would be soft. Files: `pages-*.mjs` `FAMILIES` card fields.
 12. **Arabic (P12).** Every decision above applies to the Arabic pages too. The Arabic home gets the same sections as the English home (all six families, the evidence table, the chapter and the band). Files: `v2/_src/pages-ar.mjs`.
 
+Font decision (2026-11-28): Sentient stays on the Fontshare API for the v2 demo and is not self-hosted in this repo. Its licence (ITF Free Font License 2.0) allows self-hosting for one's own site, but bars putting the files in a public repository and handing them to a third party, which the mill would be. At launch the mill downloads Sentient from Fontshare itself and self-hosts it on its own server. The other three families are OFL and are self-hosted in `v2/assets/fonts/`.
+
 Open items: full-size originals of the newer shoot (needed for sharp 2x crops); the photo shoot, which replaces the chapter and manufacturing photos.

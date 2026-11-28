@@ -145,8 +145,9 @@ function renderRaw(page) {
   const hreflang = Object.keys(alt).length
     ? [`<link rel="alternate" hreflang="${page.lang}" href="${url}">`, ...Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE + p}">`), `<link rel="alternate" hreflang="x-default" href="${SITE + (page.lang === 'en' ? page.path : alt.en)}">`].join('\n')
     : '';
-  // Hanken Grotesk and the Arabic families are self-hosted (assets/fonts.css). Sentient still loads from Fontshare:
-  // its host is blocked in the build container, so its files could not be fetched to self-host.
+  // Hanken Grotesk and the Arabic families are self-hosted (assets/fonts.css). Sentient loads from the Fontshare API
+  // on purpose: its licence (ITF FFL 2.0) bars putting the files in a public repository and handing them to a client.
+  // At launch the mill downloads Sentient itself and self-hosts it on its own server, not through this repo.
   const fonts = page.lang === 'ar'
     ? '<link rel="stylesheet" href="/assets/fonts.css">'
     : '<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>\n<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/assets/fonts.css">';
