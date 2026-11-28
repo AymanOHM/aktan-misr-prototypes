@@ -374,19 +374,22 @@ ${wovenBand('en')}
     const p = newPage({ path: '/manufacturing/', lang: 'en', nav: '/manufacturing/', title: 'Egyptian Towel Factory: How Our Towels Are Made | Aktan Misr',
       description: 'From yarn to packed carton in one mill in El-Mahalla El-Kubra: weaving and jacquard design, our own dye house, finishing and inspection.',
       crumbs: [['Home', '/'], ['Manufacturing', '/manufacturing/']] });
-    const stage = (n, img, alt, brief, h, text, facts, flip) => `
+    // One stage per row: a large photo, and beside it the text and spec rows in a sticky column, so no paper sits
+    // empty. Stand-ins (Unsplash) where the mill has no photo yet; the mill's own cloth crops for finishing and packing.
+    const photo = (img, alt, brief) => (brief ? pic(p, img, alt, brief, { cls: 'ph stage__pic' }) : real(img, alt, { cls: 'ph stage__pic', sizes: '(min-width: 90rem) 760px, (min-width: 60rem) 55vw, 100vw' }));
+    const stage = (n, [img, alt, brief], h, text, facts) => `
 <section class="stage${n === 1 ? ' s-s' : ''}" aria-labelledby="m${n}-h">
-  <div class="container split${flip ? ' split--flip' : ''}">
-    ${pic(p, img, alt, brief)}
-    <div><h2 id="m${n}-h">${h}</h2><p class="lead">${text}</p>${facts ? `<dl class="ruled" style="margin-top: var(--space-xl)">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}</div>
+  <div class="container stage__row">
+    ${photo(img, alt, brief)}
+    <div class="stage__text"><p class="stage__n" aria-hidden="true">${String(n).padStart(2, '0')}</p><h2 id="m${n}-h">${h}</h2><p class="lead">${text}</p>${facts ? `<dl class="ruled">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}</div>
   </div>
 </section>`;
     p.body = `${pageHead('From yarn to packed carton, in one mill', 'Weaving, dyeing, finishing and packing all happen in El-Mahalla El-Kubra.', p.crumbs)}
-${stage(1, 'yarn', 'Cones of cream cotton yarn stacked together', 'Your own: Egyptian cotton yarn cones in the yarn store', 'Yarn', '100% Egyptian cotton yarn, prepared for the warp.', [['Yarn counts', fill('to confirm')]], false)}
-${stage(2, 'loom-threads', 'Close-up of warp threads on an industrial loom', 'Your own: a jacquard loom weaving a border, close', 'Design and weaving', 'Our graphic department draws your design for the jacquard looms.', [['Looms', fill('number and type of looms')], ['Weaves', 'Terry, velour, waffle, flat, dobby, jacquard']], true)}
-${stage(3, 'dyed-rolls', 'Rolled towels in deep blue and green', 'Your own: the dye house, a dyeing machine and lab-dip bench', 'Dyeing', 'Shade and fastness are set in our own dye house, beside the looms.', [['Dye house', 'About 11,000 m²'], ['Methods', 'Yarn-dyed and piece-dyed']], false)}
-${stage(4, 'monogram', 'Folded grey towels with a stitched hem and an embroidered monogram', 'Your own: the finishing hall, hemming and labelling', 'Finishing', 'Cut, hemmed and double stitched; labels sewn in to your spec.', null, true)}
-${stage(5, 'finishing', 'Industrial textile finishing machinery in a large hall', 'Your own: inspection tables and the packing line', 'Inspection and packing', 'Inspected and packed for export: about 10 tons of finished goods a day.', [['Inspection method', fill('to confirm')]], false)}`;
+${stage(1, ['yarn', 'Cones of cream cotton yarn stacked together', 'Your own: Egyptian cotton yarn cones in the yarn store'], 'Yarn', '100% Egyptian cotton yarn, prepared for the warp.', [['Yarn counts', fill('to confirm')]])}
+${stage(2, ['loom-threads', 'Close-up of warp threads on an industrial loom', 'Your own: a jacquard loom weaving a border, close'], 'Design and weaving', 'Our graphic department draws your design for the jacquard looms.', [['Looms', fill('number and type of looms')], ['Weaves', 'Terry, velour, waffle, flat, dobby, jacquard']])}
+${stage(3, ['dyed-rolls', 'Rolled towels in deep blue and green', 'Your own: the dye house, a dyeing machine and lab-dip bench'], 'Dyeing', 'Shade and fastness are set in our own dye house, beside the looms.', [['Dye house', 'About 11,000 m²'], ['Methods', 'Yarn-dyed and piece-dyed']])}
+${stage(4, ['pareo-lilac-fringe', 'The knotted fringe and hemmed edge of a lilac and aqua striped pareo, close up'], 'Finishing', 'Cut, hemmed and double stitched; labels sewn in to your spec.', null)}
+${stage(5, ['c-banded-stack', 'Checked aloe jacquard kitchen towels folded and tied with a printed band as a gift set'], 'Inspection and packing', 'Inspected and packed for export: about 10 tons of finished goods a day.', [['Inspection method', fill('to confirm')]])}`;
     out.push(p);
   }
 

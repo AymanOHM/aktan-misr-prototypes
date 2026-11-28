@@ -123,8 +123,21 @@ section { padding-top: var(--section-gap); }
 /* Split: words beside a picture */
 .split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--space-3xl); align-items: center; row-gap: var(--space-xl); }
 .split--flip > :first-child { order: 2; }
+/* v2 /manufacturing/: one stage per row. The photo is large and square; the text column beside it is sticky,
+   so as the photo scrolls past, its words travel with it and no paper sits empty. No zigzag. */
 .stage + .stage { padding-top: var(--section-gap-s); }
-.stage .ph { aspect-ratio: 4 / 3; }
+.stage__row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-3xl); align-items: start; }
+.stage__row .stage__pic { aspect-ratio: 1 / 1; }
+.stage__text { position: sticky; top: calc(76px + var(--space-2xl)); padding-top: var(--space-md); border-top: 1px solid var(--color-ink); }
+.stage__n { font: 300 var(--text-3xl)/1 var(--font-display); color: var(--color-thread); font-variant-numeric: tabular-nums; margin-bottom: var(--space-lg); }
+.stage__text h2 { font-size: var(--text-section); max-width: 14ch; }
+.stage__text .lead { margin-top: var(--space-md); }
+.stage__text .ruled { margin-top: var(--space-xl); }
+@media (max-width: 60rem) {
+  .stage__row { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-xl); }
+  .stage__row .stage__pic { aspect-ratio: 4 / 3; }
+  .stage__text { position: static; }
+}
 .split .ph { aspect-ratio: 4 / 5; }
 .split h2 { font-size: var(--text-section); max-width: 16ch; }
 .split .lead { margin-top: var(--space-md); }
