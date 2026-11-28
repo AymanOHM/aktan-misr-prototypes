@@ -71,7 +71,7 @@ html { -webkit-tap-highlight-color: transparent; }
   .families { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--space-sm); }
   .families .ph { aspect-ratio: 1 / 1; }
   .families h3 { font-size: var(--text-lg); margin-top: var(--space-xs); }
-  .families p { font-size: var(--text-xs); }
+  .families p { font-size: var(--text-sm); }
   /* Form: group heads without a dark rule; the chips already show the choices, so the sheet steps aside */
   .form h2 { border-top: 0; padding-top: var(--space-md); }
   .quote .sheet { display: none; }

@@ -55,12 +55,15 @@ h3 { font-weight: var(--serif-small); color: var(--color-ink); }
 .wordmark { display: inline-flex; align-items: center; gap: var(--space-sm); color: var(--color-ink); text-decoration: none; }
 .wordmark img { width: 40px; height: auto; filter: brightness(0); }
 .wordmark-name { display: grid; line-height: 1.15; }
-.wordmark-text { font: 400 var(--text-xl)/1 var(--font-display); }
+/* v2: the wordmark in a bold sans, as the supplied logo sets it */
+.wordmark-text { font: 700 1.3125rem/1 var(--font-body); letter-spacing: 0.035em; }
+:lang(ar) .wordmark-text { letter-spacing: 0; }
 .wordmark-name span { font-size: var(--text-xs); color: var(--color-muted); white-space: nowrap; }
 .wordmark-name { white-space: nowrap; }
 .wordmark:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .bar nav { display: flex; align-items: center; gap: var(--space-lg); }
 .bar nav a { white-space: nowrap; }
+.bar nav a:not(.btn) { font-size: var(--text-sm); }
 @media (max-width: 90rem) { .bar nav { gap: var(--space-md); } }
 .bar nav a:not(.btn) { color: var(--color-ink-2); text-decoration: none; padding-block: var(--space-xs); border-bottom: 1px solid transparent; transition: border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
 .bar nav a:not(.btn):hover { color: var(--color-ink); border-color: var(--color-accent); }
@@ -184,7 +187,7 @@ section { padding-top: var(--section-gap); }
 /* Ruled facts: spec rows, evidence */
 .ruled { margin: 0; border-top: 1px solid var(--color-ink); }
 .ruled > div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-lg); padding-block: var(--space-md); border-bottom: 1px solid var(--color-rule); align-items: baseline; }
-.ruled dt { font-size: var(--text-sm); color: var(--color-muted); }
+.ruled dt { font-size: var(--text-step); line-height: 1.35; color: var(--color-muted); }
 .ruled dd { margin: 0; font: 300 var(--text-xl)/1.3 var(--font-display); color: var(--color-ink); }
 @media (max-width: 40rem) { .ruled > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
 

@@ -145,9 +145,11 @@ function renderRaw(page) {
   const hreflang = Object.keys(alt).length
     ? [`<link rel="alternate" hreflang="${page.lang}" href="${url}">`, ...Object.entries(alt).map(([l, p]) => `<link rel="alternate" hreflang="${l}" href="${SITE + p}">`), `<link rel="alternate" hreflang="x-default" href="${SITE + (page.lang === 'en' ? page.path : alt.en)}">`].join('\n')
     : '';
+  // Hanken Grotesk and the Arabic families are self-hosted (assets/fonts.css). Sentient still loads from Fontshare:
+  // its host is blocked in the build container, so its files could not be fetched to self-host.
   const fonts = page.lang === 'ar'
-    ? '<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400&family=IBM+Plex+Sans+Arabic:wght@400&display=optional" rel="stylesheet">'
-    : '<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">\n<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">';
+    ? '<link rel="stylesheet" href="/assets/fonts.css">'
+    : '<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>\n<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/assets/fonts.css">';
   const crumbsLd = page.crumbs ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: page.crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) } : null;
   const ld = [page.ld, crumbsLd].filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   const body = page.body; // body is built before header/footer so photo credits are known
@@ -168,7 +170,6 @@ ${is404 ? '' : `<meta property="og:url" content="${url}">\n`}<meta property="og:
 <meta property="og:image:alt" content="${page.lang === 'ar' ? 'فوط مطبخ جاكار ووافل بنقشة الصبار' : 'Aloe-print jacquard and waffle kitchen towels from the Aktan Misr mill'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/mark.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 ${fonts}
 ${page.preload ? preloadTag(page.preload) : ''}<link rel="stylesheet" href="/assets/styles.css">
 <link rel="stylesheet" href="/assets/phone.css">${(page.css || []).map((h) => `\n<link rel="stylesheet" href="${h}">`).join('')}
