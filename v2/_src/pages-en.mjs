@@ -38,6 +38,37 @@ export const heroMosaic = (alts) => `<div class="hero__mosaic" data-tint="${swat
     </div>`;
 export const famHref = (f) => f.href || `/products/${f.slug}/`;
 
+// The mill chapter: four steps held on the teal band while the photos change (scroll.css). The photos are
+// cloth crops that stand for each step until the factory shoot replaces them. Below 60rem the band is a plain
+// list and each step shows its own photo (the held stage's photos are not loaded there).
+const CHAPTER = {
+  en: { h: 'What one mill controls', lead: 'Weaving, dyeing, finishing and packing happen under one roof in El-Mahalla El-Kubra.',
+    more: '<a class="link" href="/manufacturing/">See how it is made</a>',
+    steps: [['Weaving', 'Terry, velour, waffle, dobby and jacquard.'], ['Dyeing', 'Yarn- or piece-dyed in our own dye house.'], ['Finishing', 'Cut, hemmed and double stitched.'], ['Packing', 'Inspected and packed for export.']] },
+  ar: { h: 'مصنع واحد يتحكم في كل المراحل', lead: 'النسيج والصباغة والتجهيز والتغليف تحت سقف واحد في المحلة الكبرى.',
+    more: '<a class="link" href="/manufacturing/" lang="en" hreflang="en">Manufacturing (English)</a>',
+    steps: [['النسيج', 'تيري، قطيفة، وافل، دوبي وجاكار.'], ['الصباغة', 'صباغة الغزل أو القماش في مصبغتنا.'], ['التجهيز', 'قص وتقفيل وخياطة مزدوجة.'], ['التغليف', 'فحص وتعبئة للتصدير.']] },
+};
+const CHAPTER_PICS = [['c-palm', '50% 45%'], ['c-dye-stack', '50% 70%'], ['pareo-lilac-fringe', '50% 60%'], ['c-banded-stack', '45% 40%']];
+export function millChapter(lang) {
+  const t = CHAPTER[lang];
+  return `<section id="mill" class="band chapter" aria-labelledby="mill-h" data-chapter>
+  <div class="container chapter__stage">
+    <div class="chapter__text">
+      <div class="head head--split"><h2 id="mill-h">${t.h}</h2><p class="lead">${t.lead}</p></div>
+      <ol class="steps" style="--n: 4">
+        ${t.steps.map(([h, p], i) => `<li>${real(CHAPTER_PICS[i][0], '', { cls: 'ph step__pic', pos: CHAPTER_PICS[i][1], sizes: '(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw' })}<h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
+      </ol>
+      <div class="chapter__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="chapter__more">${t.more}</p>
+    </div>
+    <div class="chapter__pics" aria-hidden="true">
+      ${CHAPTER_PICS.map(([n, pos]) => real(n, '', { pos, sizes: '(min-width: 60rem) 60vw, 1px' })).join('\n      ')}
+    </div>
+  </div>
+</section>`;
+}
+
 const ORG = {
   '@context': 'https://schema.org', '@type': 'Organization', name: 'Aktan Misr Textile & Dyeing S.A.E.', alternateName: ['Sehely Textile & Dyeing', 'Sehely Textile'],
   url: SITE + '/', logo: SITE + '/assets/mark.png', foundingDate: '1956',
@@ -98,27 +129,7 @@ export function pages() {
   </div>
 </section>
 
-<section class="band chapter" aria-labelledby="mill-h" data-chapter>
-  <div class="container chapter__stage">
-    <div class="chapter__text">
-      <div class="head head--split"><h2 id="mill-h">What one mill controls</h2><p class="lead">Weaving, dyeing, finishing and packing happen under one roof in El-Mahalla El-Kubra.</p></div>
-      <ol class="steps" style="--n: 4">
-        <li><h3>Weaving</h3><p>Terry, velour, waffle, dobby and jacquard.</p></li>
-        <li><h3>Dyeing</h3><p>Yarn- or piece-dyed in our own dye house.</p></li>
-        <li><h3>Finishing</h3><p>Cut, hemmed and double stitched.</p></li>
-        <li><h3>Packing</h3><p>Inspected and packed for export.</p></li>
-      </ol>
-      <div class="chapter__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <p class="chapter__more"><a class="link" href="/manufacturing/">See how it is made</a></p>
-    </div>
-    <div class="chapter__pics" aria-hidden="true">
-      ${real('bath-navy-rust-rail', '', { pos: '50% 40%', sizes: '(min-width: 60rem) 60vw, 1px' })}
-      ${real('bath-flora-stack', '', { pos: '50% 45%', sizes: '(min-width: 60rem) 60vw, 1px' })}
-      ${real('kitchen-teacup-waffle', '', { pos: '50% 40%', sizes: '(min-width: 60rem) 60vw, 1px' })}
-      ${real('stock-hotel-jacquard', '', { sizes: '(min-width: 60rem) 60vw, 1px' })}
-    </div>
-  </div>
-</section>
+${millChapter('en')}
 
 <section aria-labelledby="range-h">
   <div class="container">

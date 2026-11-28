@@ -8,7 +8,14 @@
    Without script, under 60rem wide or 40rem tall, or with reduced motion, .is-live is never set and the band is
    the plain four-step grid with no photos. */
 
-.chapter__pics, .chapter__rail { display: none; }
+.chapter__pics, .chapter__rail, .step__pic { display: none; }
+/* Below 60rem: each step shows its own photo above its number and text */
+@media (max-width: 60rem) {
+  .chapter .steps li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--space-sm); align-content: start; border-top: 0; padding-top: 0; }
+  .chapter .steps li::before { grid-row: 2 / span 2; margin: 0; font-size: var(--text-2xl); }
+  .chapter .steps li > :not(.step__pic) { grid-column: 2; }
+  .chapter .step__pic { display: block; grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 3; margin-bottom: var(--space-md); }
+}
 .chapter__more { margin-top: var(--space-xl); }
 
 .chapter.is-live {
@@ -46,6 +53,7 @@
   content: ""; position: absolute; inset: 0; background: var(--color-on-colour);
   transform-origin: left; transform: scaleX(var(--f, 0));
 }
+[dir="rtl"] .chapter__rail i::after { transform-origin: right; }
 .chapter.is-live .chapter__more { margin-top: var(--space-lg); }
 
 /* right: the plate. Entry opens the frame (--in 0 to 1); each photo rises over the one before (--w) and drifts (--k). */

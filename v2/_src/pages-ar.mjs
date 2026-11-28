@@ -1,14 +1,14 @@
 // Arabic pages for Gulf / MENA / Morocco buyers. Draft translation: to be reviewed by a native trade writer.
 // Trade terms chosen for search: فوط / بشاكير (towels), برانس (bathrobes).
 import { real, fill, pageHead, newPage } from './lib.mjs';
-import { quoteForm, heroMosaic, M1_SIZES } from './pages-en.mjs';
+import { quoteForm, heroMosaic, M1_SIZES, millChapter } from './pages-en.mjs';
 
 export function pages() {
   const out = [];
   {
     const p = newPage({ path: '/ar/', lang: 'ar', nav: '/ar/', title: 'مصنع فوط قطن مصري للعلامات الخاصة | أكتان مصر',
       description: 'مصنع فوط وبرانس من القطن المصري 100% في المحلة الكبرى منذ 1956. ننسج ونصبغ ونجهّز بعلامتك التجارية الخاصة للتصدير.',
-      alternates: { en: '/' }, preload: ['c-chef', M1_SIZES] });
+      alternates: { en: '/' }, preload: ['c-chef', M1_SIZES], css: ['/assets/scroll.css'] });
     p.body = `
 <section class="hero hero--mosaic" aria-labelledby="hero-h">
   <div class="container grid">
@@ -21,17 +21,7 @@ export function pages() {
   </div>
 </section>
 
-<section id="mill" class="band" aria-labelledby="mill-h">
-  <div class="container">
-    <div class="head head--split"><h2 id="mill-h">مصنع واحد يتحكم في كل المراحل</h2><p class="lead">النسيج والصباغة والتجهيز والتغليف تحت سقف واحد في المحلة الكبرى.</p></div>
-    <ol class="steps" style="--n: 4">
-      <li><h3>النسيج</h3><p>تيري، قطيفة، وافل، دوبي وجاكار.</p></li>
-      <li><h3>الصباغة</h3><p>صباغة الغزل أو القماش في مصبغتنا.</p></li>
-      <li><h3>التجهيز</h3><p>قص وتقفيل وخياطة مزدوجة.</p></li>
-      <li><h3>التغليف</h3><p>فحص وتعبئة للتصدير.</p></li>
-    </ol>
-  </div>
-</section>
+${millChapter('ar')}
 
 <section id="products" aria-labelledby="range-h">
   <div class="container">
