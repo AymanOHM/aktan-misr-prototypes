@@ -112,9 +112,9 @@ section { padding-top: var(--section-gap); }
 .head { margin-bottom: var(--space-2xl); }
 .head h2 { font-size: var(--text-section); max-width: 18ch; }
 .head .lead { margin-top: var(--space-md); color: var(--color-muted); max-width: 46ch; }
-.head--split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); column-gap: var(--gap-columns); align-items: end; }
-.head--split .lead { justify-self: end; }
-@media (max-width: 60rem) { .head--split { grid-template-columns: minmax(0, 1fr); } .head--split .lead { justify-self: start; } }
+/* v2: the lead sits under its heading (it was stranded at the far right baseline, 600 px away) */
+.head--split { display: grid; grid-template-columns: minmax(0, 1fr); }
+.head--split .lead { justify-self: start; }
 [data-slot] > img { outline: 1px solid color-mix(in oklab, var(--color-ink) 8%, transparent); outline-offset: -1px; }
 .ph { aspect-ratio: 4 / 5; }
 .label { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
