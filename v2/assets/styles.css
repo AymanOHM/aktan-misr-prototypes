@@ -316,40 +316,25 @@ fieldset[aria-invalid="true"] .chips label { border-color: var(--color-error); }
   .hero__mosaic { height: auto; aspect-ratio: 1 / 1; gap: var(--space-xs); }
 }
 
-/* ---------- photo-led tint ----------
-   On a few key photos per page, a soft light halo of the photo's own colour. The page paper never changes
-   (the page wash was dropped 2026-11-27: on phones it recoloured the whole screen around the terracotta button).
-   Beside open page the halo spreads sideways; where the photo is full width (phones, the full-bleed band)
-   it splashes vertically, above and below the photo, into the gutters. */
-:root { --tint-dur: 1200ms; }
-/* no isolation: the halo (z-index -1) then sits behind all page text and controls, never over them */
-[data-tint] { position: relative; }
+/* ---------- photo-led swatch (v2, replaces the blurred halo) ----------
+   Behind two or three key photos per page, a crisp, flat card of the cloth's own colour peeks out from the
+   lower inline-end corner, like a lab-dip card clipped behind a sample in the dye house. No blur, no fade.
+   The colour is the photo's dominant cloth colour (sampled by crops.mjs, with a manual override per photo
+   in v2/img/colors.json). It slides out from behind the photo once, when the photo comes into view. */
+:root { --swatch-off: clamp(12px, 1.8vw, 28px); --swatch-dur: 1400ms; }
+[data-tint] { position: relative; isolation: isolate; }
 [data-tint]::before {
-  content: ""; position: absolute; inset: -48% -38%; z-index: -1; pointer-events: none;
-  --b1: oklch(86% min(calc(var(--bc) * 1.1), 0.14) var(--bh) / 0.9);
-  --b2: oklch(92% min(calc(var(--bc) * 0.8), 0.11) calc(var(--bh) + 16) / 0.75);
-  background:
-    radial-gradient(46% 50% at 36% 40%, var(--b1) 0%, transparent 72%),
-    radial-gradient(40% 44% at 68% 64%, var(--b2) 0%, transparent 74%),
-    radial-gradient(30% 30% at 56% 22%, var(--b2) 0%, transparent 70%);
-  filter: blur(72px); opacity: 0; transform: scale(0.78);
-  transition: opacity 1600ms var(--ease-soft, ease), transform 1600ms var(--ease-soft, ease);
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset-inline-end: calc(-1 * var(--swatch-off)); inset-block-end: calc(-1 * var(--swatch-off));
+  width: 44%; height: 38%;
+  background: oklch(clamp(42%, calc(var(--bl) * 100%), 85%) min(var(--bc), 0.16) var(--bh));
+  transform: translate(calc(var(--swatch-off) * -1 * var(--dir, 1)), calc(var(--swatch-off) * -1));
+  transition: transform var(--swatch-dur) var(--ease-soft, ease);
 }
-/* vertical splash: full-width photos have no room beside them, so the colour spills from their top and bottom edges.
-   Each glow is an ellipse centred ON the edge: strongest and widest where it leaves the photo (wider than the photo),
-   narrowing and fading as it travels away (--sr). It grows sideways from the source as it fades in. */
-[data-tint]:not(.is-open)::before {
-  --sr: clamp(96px, 24vw, 170px);
-  inset: calc(-1 * var(--sr)) -8%;
-  --b1: oklch(86% min(calc(var(--bc) * 1.15), 0.13) var(--bh) / 0.95);
-  --b2: oklch(90% min(calc(var(--bc) * 0.9), 0.10) calc(var(--bh) + 12) / 0.85);
-  background:
-    radial-gradient(ellipse 64% var(--sr) at 50% var(--sr), var(--b1) 0%, color-mix(in oklab, var(--b1) 55%, transparent) 45%, transparent 100%),
-    radial-gradient(ellipse 64% var(--sr) at 50% calc(100% - var(--sr)), var(--b2) 0%, color-mix(in oklab, var(--b2) 55%, transparent) 45%, transparent 100%);
-  filter: blur(14px); transform: scaleX(0.7);
-}
-.bleed > [data-tint]::before { --sr: clamp(110px, 16vw, 220px); inset: calc(-1 * var(--sr)) 0; }
-[data-tint].is-tinted::before { opacity: 1; transform: none; }
+[dir="rtl"] [data-tint]::before { --dir: -1; }
+[data-tint].is-tinted::before, html:not(.js) [data-tint]::before { transform: none; }
+.hero__mosaic[data-tint]::before { width: 36%; height: 30%; }
+@media (max-width: 40rem) { :root { --swatch-off: 10px; } .hero__mosaic[data-tint]::before { width: 30%; height: 70%; } }
 @media (prefers-reduced-motion: reduce) { [data-tint]::before { transition: none; transform: none; } }
 .ph--wide { aspect-ratio: 16 / 9; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }

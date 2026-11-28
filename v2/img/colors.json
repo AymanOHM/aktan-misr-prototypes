@@ -8,7 +8,12 @@
   ],
   "hue": 62,
   "chroma": 0.058,
-  "light": 0.51
+  "light": 0.51,
+  "cloth": {
+   "hue": 59,
+   "chroma": 0.048,
+   "light": 0.73
+  }
  },
  "robe-man-doorway": {
   "w": 848,
@@ -19,7 +24,12 @@
   ],
   "hue": 47,
   "chroma": 0.017,
-  "light": 0.705
+  "light": 0.705,
+  "cloth": {
+   "hue": 56,
+   "chroma": 0.013,
+   "light": 0.785
+  }
  },
  "robe-man-balcony": {
   "w": 800,
@@ -30,7 +40,18 @@
   ],
   "hue": 132,
   "chroma": 0.052,
-  "light": 0.389
+  "light": 0.389,
+  "cloth": {
+   "hue": 117,
+   "chroma": 0.096,
+   "light": 0.724
+  },
+  "tint": {
+   "hue": 258,
+   "chroma": 0.085,
+   "light": 0.42,
+   "why": "sampled the plants; the robe is navy and teal"
+  }
  },
  "robe-man-reading": {
   "w": 848,
@@ -41,7 +62,12 @@
   ],
   "hue": 174,
   "chroma": 0.03,
-  "light": 0.685
+  "light": 0.685,
+  "cloth": {
+   "hue": 90,
+   "chroma": 0,
+   "light": 0.997
+  }
  },
  "bath-rolled-blush": {
   "w": 1600,
@@ -52,7 +78,12 @@
   ],
   "hue": 21,
   "chroma": 0.086,
-  "light": 0.532
+  "light": 0.532,
+  "cloth": {
+   "hue": 18,
+   "chroma": 0.099,
+   "light": 0.251
+  }
  },
  "bath-orange-squares": {
   "w": 1600,
@@ -63,7 +94,12 @@
   ],
   "hue": 42,
   "chroma": 0.124,
-  "light": 0.708
+  "light": 0.708,
+  "cloth": {
+   "hue": 43,
+   "chroma": 0.173,
+   "light": 0.715
+  }
  },
  "bath-blue-jacquard": {
   "w": 1117,
@@ -74,7 +110,12 @@
   ],
   "hue": 264,
   "chroma": 0.115,
-  "light": 0.676
+  "light": 0.676,
+  "cloth": {
+   "hue": 267,
+   "chroma": 0.151,
+   "light": 0.346
+  }
  },
  "bath-navy-rust-rail": {
   "w": 888,
@@ -85,7 +126,12 @@
   ],
   "hue": 9,
   "chroma": 0.107,
-  "light": 0.54
+  "light": 0.54,
+  "cloth": {
+   "hue": 37,
+   "chroma": 0.114,
+   "light": 0.554
+  }
  },
  "bath-teal-dots": {
   "w": 1600,
@@ -96,7 +142,12 @@
   ],
   "hue": 205,
   "chroma": 0.065,
-  "light": 0.529
+  "light": 0.529,
+  "cloth": {
+   "hue": 209,
+   "chroma": 0.066,
+   "light": 0.481
+  }
  },
  "bath-check-sink": {
   "w": 838,
@@ -107,7 +158,12 @@
   ],
   "hue": 45,
   "chroma": 0.088,
-  "light": 0.585
+  "light": 0.585,
+  "cloth": {
+   "hue": 57,
+   "chroma": 0.071,
+   "light": 0.656
+  }
  },
  "bath-chevron-sink": {
   "w": 857,
@@ -118,7 +174,12 @@
   ],
   "hue": 271,
   "chroma": 0.061,
-  "light": 0.518
+  "light": 0.518,
+  "cloth": {
+   "hue": 63,
+   "chroma": 0.058,
+   "light": 0.442
+  }
  },
  "bath-pink-jacquard": {
   "w": 800,
@@ -129,7 +190,12 @@
   ],
   "hue": 13,
   "chroma": 0.068,
-  "light": 0.618
+  "light": 0.618,
+  "cloth": {
+   "hue": 7,
+   "chroma": 0.069,
+   "light": 0.74
+  }
  },
  "bath-flora-stack": {
   "w": 781,
@@ -140,7 +206,12 @@
   ],
   "hue": 40,
   "chroma": 0.106,
-  "light": 0.64
+  "light": 0.64,
+  "cloth": {
+   "hue": 246,
+   "chroma": 0.096,
+   "light": 0.495
+  }
  },
  "kitchen-orange-citrus": {
   "w": 3943,
@@ -151,7 +222,12 @@
   ],
   "hue": 37,
   "chroma": 0.202,
-  "light": 0.507
+  "light": 0.507,
+  "cloth": {
+   "hue": 41,
+   "chroma": 0.2,
+   "light": 0.65
+  }
  },
  "kitchen-hanging-trio": {
   "w": 2349,
@@ -162,7 +238,12 @@
   ],
   "hue": 42,
   "chroma": 0.075,
-  "light": 0.59
+  "light": 0.59,
+  "cloth": {
+   "hue": 28,
+   "chroma": 0.09,
+   "light": 0.375
+  }
  },
  "kitchen-aloe-set": {
   "w": 5384,
@@ -173,7 +254,12 @@
   ],
   "hue": 49,
   "chroma": 0.045,
-  "light": 0.596
+  "light": 0.596,
+  "cloth": {
+   "hue": 51,
+   "chroma": 0.046,
+   "light": 0.553
+  }
  },
  "kitchen-green-check": {
   "w": 3909,
@@ -184,7 +270,12 @@
   ],
   "hue": 65,
   "chroma": 0.093,
-  "light": 0.55
+  "light": 0.55,
+  "cloth": {
+   "hue": 65,
+   "chroma": 0.1,
+   "light": 0.613
+  }
  },
  "kitchen-teacup-waffle": {
   "w": 4000,
@@ -195,7 +286,12 @@
   ],
   "hue": 11,
   "chroma": 0.101,
-  "light": 0.623
+  "light": 0.623,
+  "cloth": {
+   "hue": 38,
+   "chroma": 0.062,
+   "light": 0.691
+  }
  },
  "kitchen-tomato": {
   "w": 4000,
@@ -206,7 +302,12 @@
   ],
   "hue": 38,
   "chroma": 0.164,
-  "light": 0.561
+  "light": 0.561,
+  "cloth": {
+   "hue": 40,
+   "chroma": 0.152,
+   "light": 0.583
+  }
  },
  "kitchen-orange-chef": {
   "w": 2205,
@@ -217,7 +318,12 @@
   ],
   "hue": 38,
   "chroma": 0.163,
-  "light": 0.655
+  "light": 0.655,
+  "cloth": {
+   "hue": 34,
+   "chroma": 0.163,
+   "light": 0.528
+  }
  },
  "kitchen-christmas": {
   "w": 1365,
@@ -228,7 +334,12 @@
   ],
   "hue": 21,
   "chroma": 0.17,
-  "light": 0.638
+  "light": 0.638,
+  "cloth": {
+   "hue": 23,
+   "chroma": 0.183,
+   "light": 0.505
+  }
  },
  "kitchen-pink-hearts": {
   "w": 2048,
@@ -239,7 +350,12 @@
   ],
   "hue": 6,
   "chroma": 0.16,
-  "light": 0.708
+  "light": 0.708,
+  "cloth": {
+   "hue": 11,
+   "chroma": 0.112,
+   "light": 0.593
+  }
  },
  "kitchen-yellow-limone": {
   "w": 1365,
@@ -250,7 +366,12 @@
   ],
   "hue": 58,
   "chroma": 0.092,
-  "light": 0.699
+  "light": 0.699,
+  "cloth": {
+   "hue": 58,
+   "chroma": 0.118,
+   "light": 0.679
+  }
  },
  "kitchen-check-trio": {
   "w": 2048,
@@ -261,7 +382,12 @@
   ],
   "hue": 33,
   "chroma": 0.083,
-  "light": 0.653
+  "light": 0.653,
+  "cloth": {
+   "hue": 42,
+   "chroma": 0.086,
+   "light": 0.581
+  }
  },
  "kitchen-green-pair": {
   "w": 1365,
@@ -272,7 +398,12 @@
   ],
   "hue": 60,
   "chroma": 0.091,
-  "light": 0.667
+  "light": 0.667,
+  "cloth": {
+   "hue": 49,
+   "chroma": 0.07,
+   "light": 0.749
+  }
  },
  "kitchen-brown-olive": {
   "w": 1536,
@@ -283,7 +414,12 @@
   ],
   "hue": 43,
   "chroma": 0.081,
-  "light": 0.626
+  "light": 0.626,
+  "cloth": {
+   "hue": 36,
+   "chroma": 0.085,
+   "light": 0.43
+  }
  },
  "kitchen-lilac-cloth": {
   "w": 1365,
@@ -294,7 +430,12 @@
   ],
   "hue": 358,
   "chroma": 0.108,
-  "light": 0.683
+  "light": 0.683,
+  "cloth": {
+   "hue": 26,
+   "chroma": 0.124,
+   "light": 0.588
+  }
  },
  "beach-green-chair": {
   "w": 3151,
@@ -305,7 +446,12 @@
   ],
   "hue": 162,
   "chroma": 0.121,
-  "light": 0.652
+  "light": 0.652,
+  "cloth": {
+   "hue": 206,
+   "chroma": 0.087,
+   "light": 0.719
+  }
  },
  "beach-lime-ship": {
   "w": 3240,
@@ -316,7 +462,12 @@
   ],
   "hue": 147,
   "chroma": 0.102,
-  "light": 0.617
+  "light": 0.617,
+  "cloth": {
+   "hue": 132,
+   "chroma": 0.071,
+   "light": 0.568
+  }
  },
  "beach-lounger-flame": {
   "w": 4740,
@@ -327,7 +478,12 @@
   ],
   "hue": 44,
   "chroma": 0.15,
-  "light": 0.601
+  "light": 0.601,
+  "cloth": {
+   "hue": 30,
+   "chroma": 0.2,
+   "light": 0.516
+  }
  },
  "beach-sun-closeup": {
   "w": 3240,
@@ -338,7 +494,12 @@
   ],
   "hue": 31,
   "chroma": 0.188,
-  "light": 0.601
+  "light": 0.601,
+  "cloth": {
+   "hue": 29,
+   "chroma": 0.183,
+   "light": 0.525
+  }
  },
  "beach-pink-poolside": {
   "w": 4860,
@@ -349,7 +510,12 @@
   ],
   "hue": 7,
   "chroma": 0.113,
-  "light": 0.737
+  "light": 0.737,
+  "cloth": {
+   "hue": 225,
+   "chroma": 0.106,
+   "light": 0.662
+  }
  },
  "beach-surfer-cabin": {
   "w": 738,
@@ -360,7 +526,12 @@
   ],
   "hue": 247,
   "chroma": 0.075,
-  "light": 0.599
+  "light": 0.599,
+  "cloth": {
+   "hue": 220,
+   "chroma": 0.058,
+   "light": 0.784
+  }
  },
  "beach-sunlight-cabin": {
   "w": 768,
@@ -371,7 +542,12 @@
   ],
   "hue": 13,
   "chroma": 0.067,
-  "light": 0.622
+  "light": 0.622,
+  "cloth": {
+   "hue": 15,
+   "chroma": 0.152,
+   "light": 0.474
+  }
  },
  "pareo-red-rail": {
   "w": 2780,
@@ -382,7 +558,12 @@
   ],
   "hue": 218,
   "chroma": 0.109,
-  "light": 0.607
+  "light": 0.607,
+  "cloth": {
+   "hue": 221,
+   "chroma": 0.112,
+   "light": 0.608
+  }
  },
  "pareo-pink-garden": {
   "w": 2870,
@@ -393,7 +574,18 @@
   ],
   "hue": 74,
   "chroma": 0.051,
-  "light": 0.651
+  "light": 0.651,
+  "cloth": {
+   "hue": 31,
+   "chroma": 0.04,
+   "light": 0.658
+  },
+  "tint": {
+   "hue": 8,
+   "chroma": 0.1,
+   "light": 0.72,
+   "why": "sampled the rock and plants; the pareo is pink"
+  }
  },
  "pareo-aqua-chair": {
   "w": 3240,
@@ -404,7 +596,12 @@
   ],
   "hue": 236,
   "chroma": 0.091,
-  "light": 0.606
+  "light": 0.606,
+  "cloth": {
+   "hue": 215,
+   "chroma": 0.112,
+   "light": 0.657
+  }
  },
  "pareo-blue-table": {
   "w": 3240,
@@ -415,7 +612,12 @@
   ],
   "hue": 222,
   "chroma": 0.118,
-  "light": 0.643
+  "light": 0.643,
+  "cloth": {
+   "hue": 217,
+   "chroma": 0.116,
+   "light": 0.654
+  }
  },
  "pareo-lilac-poolside": {
   "w": 4860,
@@ -426,7 +628,12 @@
   ],
   "hue": 211,
   "chroma": 0.1,
-  "light": 0.672
+  "light": 0.672,
+  "cloth": {
+   "hue": 205,
+   "chroma": 0.1,
+   "light": 0.584
+  }
  },
  "fair-stand-wide": {
   "w": 1040,
@@ -437,7 +644,12 @@
   ],
   "hue": 285,
   "chroma": 0.047,
-  "light": 0.534
+  "light": 0.534,
+  "cloth": {
+   "hue": 272,
+   "chroma": 0.041,
+   "light": 0.306
+  }
  },
  "fair-stand-wide-2": {
   "w": 1040,
@@ -448,7 +660,12 @@
   ],
   "hue": 292,
   "chroma": 0.034,
-  "light": 0.666
+  "light": 0.666,
+  "cloth": {
+   "hue": 285,
+   "chroma": 0.027,
+   "light": 0.463
+  }
  },
  "fair-stand-pareo-wall": {
   "w": 780,
@@ -459,7 +676,12 @@
   ],
   "hue": 350,
   "chroma": 0.028,
-  "light": 0.575
+  "light": 0.575,
+  "cloth": {
+   "hue": 297,
+   "chroma": 0.007,
+   "light": 0.37
+  }
  },
  "stock-slider-lilies": {
   "w": 1243,
@@ -470,7 +692,12 @@
   ],
   "hue": 72,
   "chroma": 0.06,
-  "light": 0.912
+  "light": 0.912,
+  "cloth": {
+   "hue": 90,
+   "chroma": 0.061,
+   "light": 0.838
+  }
  },
  "stock-slider-fouta": {
   "w": 1243,
@@ -481,7 +708,12 @@
   ],
   "hue": 302,
   "chroma": 0.062,
-  "light": 0.793
+  "light": 0.793,
+  "cloth": {
+   "hue": 295,
+   "chroma": 0.051,
+   "light": 0.508
+  }
  },
  "stock-slider-robes-rail": {
   "w": 1243,
@@ -492,7 +724,12 @@
   ],
   "hue": 56,
   "chroma": 0.029,
-  "light": 0.523
+  "light": 0.523,
+  "cloth": {
+   "hue": 55,
+   "chroma": 0.039,
+   "light": 0.533
+  }
  },
  "stock-slider-colour-stack": {
   "w": 1243,
@@ -503,7 +740,12 @@
   ],
   "hue": 69,
   "chroma": 0.011,
-  "light": 0.817
+  "light": 0.817,
+  "cloth": {
+   "hue": 345,
+   "chroma": 0.003,
+   "light": 0.89
+  }
  },
  "stock-hotel-lilies": {
   "w": 1500,
@@ -514,7 +756,12 @@
   ],
   "hue": 74,
   "chroma": 0.112,
-  "light": 0.836
+  "light": 0.836,
+  "cloth": {
+   "hue": 55,
+   "chroma": 0.128,
+   "light": 0.599
+  }
  },
  "stock-hotel-spa": {
   "w": 2560,
@@ -525,7 +772,12 @@
   ],
   "hue": 205,
   "chroma": 0.022,
-  "light": 0.87
+  "light": 0.87,
+  "cloth": {
+   "hue": 49,
+   "chroma": 0.011,
+   "light": 0.823
+  }
  },
  "stock-hotel-mat": {
   "w": 540,
@@ -536,7 +788,12 @@
   ],
   "hue": 99,
   "chroma": 0.004,
-  "light": 0.808
+  "light": 0.808,
+  "cloth": {
+   "hue": 286,
+   "chroma": 0.003,
+   "light": 0.852
+  }
  },
  "stock-hotel-bedside": {
   "w": 1500,
@@ -547,7 +804,12 @@
   ],
   "hue": 78,
   "chroma": 0.06,
-  "light": 0.656
+  "light": 0.656,
+  "cloth": {
+   "hue": 79,
+   "chroma": 0.071,
+   "light": 0.736
+  }
  },
  "stock-hotel-jacquard": {
   "w": 1500,
@@ -558,7 +820,12 @@
   ],
   "hue": 120,
   "chroma": 0.005,
-  "light": 0.901
+  "light": 0.901,
+  "cloth": {
+   "hue": 197,
+   "chroma": 0.002,
+   "light": 0.945
+  }
  },
  "stock-mission": {
   "w": 558,
@@ -569,7 +836,12 @@
   ],
   "hue": 70,
   "chroma": 0.056,
-  "light": 0.662
+  "light": 0.662,
+  "cloth": {
+   "hue": 48,
+   "chroma": 0.049,
+   "light": 0.631
+  }
  },
  "stock-vision": {
   "w": 558,
@@ -580,7 +852,12 @@
   ],
   "hue": 30,
   "chroma": 0.056,
-  "light": 0.792
+  "light": 0.792,
+  "cloth": {
+   "hue": 47,
+   "chroma": 0.041,
+   "light": 0.676
+  }
  },
  "pareo-lilac-fringe": {
   "w": 1166,
@@ -598,6 +875,11 @@
    "top": 1780,
    "width": 1166,
    "height": 1458
+  },
+  "cloth": {
+   "hue": 218,
+   "chroma": 0.065,
+   "light": 0.761
   }
  },
  "fair-stand-open": {
@@ -609,7 +891,18 @@
   ],
   "hue": 30,
   "chroma": 0.035,
-  "light": 0.487
+  "light": 0.487,
+  "cloth": {
+   "hue": 39,
+   "chroma": 0.009,
+   "light": 0.362
+  },
+  "tint": {
+   "hue": 352,
+   "chroma": 0.12,
+   "light": 0.6,
+   "why": "sampled the grey stand; the pink pareo is the colour"
+  }
  },
  "fair-stand-racks": {
   "w": 686,
@@ -620,7 +913,18 @@
   ],
   "hue": 350,
   "chroma": 0.028,
-  "light": 0.575
+  "light": 0.575,
+  "cloth": {
+   "hue": 286,
+   "chroma": 0.008,
+   "light": 0.37
+  },
+  "tint": {
+   "hue": 352,
+   "chroma": 0.12,
+   "light": 0.6,
+   "why": "sampled the grey stand; the flamingo pareo is the colour"
+  }
  },
  "c-chef": {
   "w": 790,
@@ -640,7 +944,12 @@
    "height": 1260,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 44,
+   "chroma": 0.158,
+   "light": 0.661
+  }
  },
  "c-olive": {
   "w": 1280,
@@ -660,7 +969,12 @@
    "height": 1100,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 37,
+   "chroma": 0.083,
+   "light": 0.463
+  }
  },
  "c-teapot": {
   "w": 520,
@@ -680,7 +994,12 @@
    "height": 620,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 26,
+   "chroma": 0.144,
+   "light": 0.417
+  }
  },
  "c-citrus-band": {
   "w": 1600,
@@ -700,7 +1019,12 @@
    "height": 700,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 42,
+   "chroma": 0.199,
+   "light": 0.663
+  }
  },
  "c-palm": {
   "w": 1200,
@@ -720,7 +1044,12 @@
    "height": 950,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 58,
+   "chroma": 0.066,
+   "light": 0.444
+  }
  },
  "c-teacup": {
   "w": 1100,
@@ -740,7 +1069,12 @@
    "height": 800,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 7,
+   "chroma": 0.153,
+   "light": 0.575
+  }
  },
  "c-aloe": {
   "w": 760,
@@ -760,7 +1094,12 @@
    "height": 500,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 53,
+   "chroma": 0.033,
+   "light": 0.245
+  }
  },
  "c-colour-stack": {
   "w": 920,
@@ -780,7 +1119,12 @@
    "height": 690,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 108,
+   "chroma": 0.038,
+   "light": 0.485
+  }
  },
  "c-dye-stack": {
   "w": 980,
@@ -800,7 +1144,12 @@
    "height": 1100,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 35,
+   "chroma": 0.082,
+   "light": 0.424
+  }
  },
  "c-banded-stack": {
   "w": 780,
@@ -820,7 +1169,12 @@
    "height": 900,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 50,
+   "chroma": 0.044,
+   "light": 0.583
+  }
  },
  "c-bath-squares": {
   "w": 840,
@@ -840,7 +1194,12 @@
    "height": 754,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 44,
+   "chroma": 0.116,
+   "light": 0.672
+  }
  },
  "c-beach-ship": {
   "w": 1000,
@@ -860,6 +1219,11 @@
    "height": 1250,
    "scale": "1600 px file"
   },
-  "v2": true
+  "v2": true,
+  "cloth": {
+   "hue": 133,
+   "chroma": 0.105,
+   "light": 0.624
+  }
  }
 }

@@ -1,4 +1,4 @@
-import { pic, real, fill, pageHead, newPage, SITE, esc } from './lib.mjs';
+import { pic, real, fill, pageHead, newPage, SITE, esc, swatch } from './lib.mjs';
 
 // Product families: facts from sehely.com and the Heimtextil listings; unknowns are fills.
 export const FAMILIES = [
@@ -23,7 +23,7 @@ export const FAMILIES = [
 const famCard = (f, sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw') => real(f.card[0], f.card[1], { pos: f.card[2], sizes });
 export { famCard };
 // Home hero: three close crops of woven cloth from the newer shoot, all in its bright kitchen light.
-// One tint for the group: the chef towel's orange.
+// One swatch for the group: the chef towel's orange.
 export const M1_SIZES = '(min-width: 60rem) 28vw, 34vw';
 const M23_SIZES = '(min-width: 60rem) 24vw, 34vw';
 export const MOSAIC_EN = [
@@ -31,7 +31,7 @@ export const MOSAIC_EN = [
   'A brown jacquard kitchen towel woven with olive branches and a bowl of olives',
   'A red jacquard kitchen towel woven with a teapot, hanging',
 ];
-export const heroMosaic = (alts) => `<div class="hero__mosaic" data-tint="38 0.14">
+export const heroMosaic = (alts) => `<div class="hero__mosaic" data-tint="${swatch('c-chef')}">
       ${real('c-chef', alts[0], { cls: 'm m1', eager: 'lcp', pos: '50% 45%', sizes: M1_SIZES })}
       ${real('c-olive', alts[1], { cls: 'm m2', eager: true, pos: '50% 40%', sizes: M23_SIZES })}
       ${real('c-teapot', alts[2], { cls: 'm m3', eager: true, pos: '50% 30%', sizes: M23_SIZES })}
@@ -130,7 +130,7 @@ export function pages() {
 </section>
 
 <section class="bleed" aria-label="Jacquard and waffle kitchen towels">
-  ${real('kitchen-aloe-set', 'Aloe-print jacquard and waffle kitchen towels, one gift-wrapped, beside a stone teapot and cups', { cls: 'ph-bleed', pos: '50% 45%', sizes: '100vw', tint: true })}
+  ${real('kitchen-aloe-set', 'Aloe-print jacquard and waffle kitchen towels, one gift-wrapped, beside a stone teapot and cups', { cls: 'ph-bleed', pos: '50% 45%', sizes: '100vw' })}
   <div class="container"><div class="plate"><p>Woven, dyed and finished in El‑Mahalla El‑Kubra.</p><small>About 10 tons of finished goods a day.</small></div></div>
 </section>
 

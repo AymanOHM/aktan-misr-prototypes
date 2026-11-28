@@ -45,12 +45,17 @@ const COLORS = JSON.parse(readFileSync(new URL('../img/colors.json', import.meta
 const dir = (name) => (COLORS[name].v2 ? '/img/' : '~www/img/s/');
 const file = (name) => (COLORS[name].v2 ? new URL(`../img/`, import.meta.url) : new URL(`../../www/img/s/`, import.meta.url));
 const srcset = (name, ext) => COLORS[name].widths.map((w, i) => `${dir(name)}${name}-${i ? 1600 : 800}.${ext} ${w}w`).join(', ');
+// The swatch behind a photo: a manual `tint` if set, else the sampled dominant cloth colour. "hue chroma lightness".
+export function swatch(t) {
+  const c = typeof t === 'string' ? (COLORS[t].tint || COLORS[t].cloth) : t;
+  return `${c.hue} ${c.chroma} ${c.light}`;
+}
 export function real(name, alt, { cls = 'ph', eager = false, pos = '', sizes = '(min-width: 90rem) 660px, (min-width: 60rem) 45vw, 100vw', tint = false } = {}) {
   const c = COLORS[name];
   if (!c) throw new Error('unknown photo ' + name);
   for (const w of [800, 1600]) for (const ext of ['avif', 'webp'])
     if (!existsSync(new URL(`${name}-${w}.${ext}`, file(name)))) throw new Error(`missing image file for ${name}-${w}.${ext}`);
-  const tintAttr = tint ? ` data-tint="${typeof tint === 'object' ? `${tint.hue} ${tint.chroma}` : `${c.hue} ${c.chroma}`}"` : '';
+  const tintAttr = tint ? ` data-tint="${swatch(typeof tint === 'object' ? tint : name)}"` : '';
   return `<div class="${cls}" data-photo="${esc(name)}"${tintAttr}><picture><source type="image/avif" srcset="${srcset(name, 'avif')}" sizes="${sizes}"><img src="${dir(name)}${name}-1600.webp" srcset="${srcset(name, 'webp')}" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(alt)}"${eager ? (eager === 'lcp' ? ' fetchpriority="high"' : '') : ' loading="lazy" decoding="async"'}${pos ? ` style="object-position:${pos}"` : ''}></picture></div>`;
 }
 

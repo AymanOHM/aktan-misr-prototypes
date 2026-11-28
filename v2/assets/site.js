@@ -91,33 +91,19 @@
     items.forEach((el) => io.observe(el));
   }
 
-  /* Photo-led tint: the key photo filling most of the middle of the screen gets its halo.
-     .is-open = there is page beside it (sideways halo); otherwise the CSS splashes vertically. */
+  /* Photo-led swatch: each key photo's colour card slides out from behind it once, as it comes into view.
+     Values are "hue chroma lightness" from the build (the dominant cloth colour, or a manual override). */
   const hosts = $$('[data-tint]');
-  if (hosts.length && 'IntersectionObserver' in window) {
-    let active = null;
-    const seen = new Map();
-    const paint = () => {
-      hosts.forEach((el) => el.classList.toggle('is-tinted', el === active));
-    };
-    const measure = () => hosts.forEach((el) => {
-      const w = el.getBoundingClientRect().width;
-      el.classList.toggle('is-open', w > 0 && w < innerWidth * 0.7);
-    });
-    hosts.forEach((el) => {
-      const [h, c] = el.dataset.tint.split(' ').map(Number);
-      el.style.setProperty('--bh', h); el.style.setProperty('--bc', c);
-    });
-    measure();
-    addEventListener('resize', () => { measure(); paint(); });
-    const tio = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? seen.set(e.target, e.intersectionRect.height) : seen.delete(e.target)));
-      let best = null, most = 0;
-      seen.forEach((h, el) => { if (h > most) { most = h; best = el; } });
-      if (best !== active) { active = best; paint(); }
-    }, { rootMargin: '-22% 0px -22% 0px', threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+  hosts.forEach((el) => {
+    const [h, c, l] = el.dataset.tint.split(' ').map(Number);
+    el.style.setProperty('--bh', h); el.style.setProperty('--bc', c); el.style.setProperty('--bl', l);
+  });
+  if (hosts.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const tio = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('is-tinted'); tio.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -18% 0px', threshold: 0.35 });
     hosts.forEach((el) => tio.observe(el));
-  }
+  } else hosts.forEach((el) => el.classList.add('is-tinted'));
 
   /* Quote form: prefill, live specification sheet, validation */
   const form = document.querySelector('form[data-quote]');
