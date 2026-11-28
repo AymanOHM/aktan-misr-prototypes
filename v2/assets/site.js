@@ -55,7 +55,7 @@
       fit(); cur = null;
       if (mq.matches) {
         // scroll drives these now: drop any reveal added while the section was static
-        $$('.reveal', chapter).forEach((el) => { el.classList.remove('reveal', 'is-in'); el.style.removeProperty('--i'); });
+        $$('.reveal, .unveil', chapter).forEach((el) => { el.classList.remove('reveal', 'unveil', 'is-in'); el.style.removeProperty('--i'); });
         paint(target()); wake();
       }
     };
@@ -76,19 +76,27 @@
     matchMedia('(min-width: 75.01rem)').addEventListener('change', (m) => { if (m.matches) set(false); });
   });
 
-  /* The one reveal: blocks below the fold rise in once. Skipped for reduced motion. */
+  /* Reveal: below the fold, text blocks fade in once and photos unveil with a wipe in reading direction
+     (phone.css). Skipped for reduced motion. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    const sel = '.head, .split > *, .steps li, .families > *, .buyers > *, .year > *, .evidence, .range, .faq, .cat, .plate';
-    const items = $$(sel).filter((el) => !el.closest('.chapter.is-live') && el.getBoundingClientRect().top > innerHeight * 0.9);
-    items.forEach((el) => {
-      const sibs = [...el.parentElement.children].filter((c) => items.includes(c));
-      el.style.setProperty('--i', String(sibs.indexOf(el) % 3));
-      el.classList.add('reveal');
+    const below = (el) => !el.closest('.chapter.is-live') && el.getBoundingClientRect().top > innerHeight * 0.9;
+    const text = '.head, .split > :not([data-photo]), .steps li, .families h3, .families p, .buyers article > :not([data-photo]), .year > *, .evidence, .range, .faq, .cat > div, .plate, .stage__text';
+    const items = $$(text).filter(below);
+    const pics = $$('[data-photo], [data-slot]').filter((el) => below(el) && !el.closest('.chapter__pics, .hero'));
+    const stagger = (list) => list.forEach((el) => {
+      const sibs = [...el.parentElement.children].filter((c) => list.includes(c));
+      el.style.setProperty('--i', String(Math.max(0, sibs.indexOf(el)) % 3));
     });
+    // cards: stagger by card, not by the photo's place inside it
+    const cardIndex = (el) => { const card = el.closest('.families > *, .buyers > *, .pair > *'); return card ? [...card.parentElement.children].indexOf(card) % 3 : null; };
+    stagger(items); stagger(pics);
+    [...items, ...pics].forEach((el) => { const i = cardIndex(el); if (i !== null) el.style.setProperty('--i', String(i)); });
+    items.forEach((el) => el.classList.add('reveal'));
+    pics.forEach((el) => el.classList.add('unveil'));
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
     }), { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
-    items.forEach((el) => io.observe(el));
+    [...items, ...pics].forEach((el) => io.observe(el));
   }
 
   /* Photo-led swatch: each key photo's colour card slides out from behind it once, as it comes into view.
