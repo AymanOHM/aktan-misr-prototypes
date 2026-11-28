@@ -70,5 +70,10 @@ html { -webkit-tap-highlight-color: transparent; }
   .foot li a { min-height: 44px; }
   .faq summary { font-size: var(--text-lg); }
   .bleed { min-height: 56svh; }
+  /* Hero: the three cloth crops as one strip above the headline, so the first screen holds cloth and the quote button */
+  .hero--mosaic { padding-top: var(--space-md); }
+  .hero--mosaic .grid { row-gap: var(--space-lg); }
+  .hero__mosaic { order: -1; aspect-ratio: auto; height: clamp(128px, 21svh, 184px); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: var(--space-2xs); }
+  .hero__mosaic .m1 { grid-row: auto; }
   .year .year__num { font-size: 6rem; }
 }

@@ -8,7 +8,7 @@ export function pages() {
   {
     const p = newPage({ path: '/ar/', lang: 'ar', nav: '/ar/', title: 'مصنع فوط قطن مصري للعلامات الخاصة | أكتان مصر',
       description: 'مصنع فوط وبرانس من القطن المصري 100% في المحلة الكبرى منذ 1956. ننسج ونصبغ ونجهّز بعلامتك التجارية الخاصة للتصدير.',
-      alternates: { en: '/' }, preload: ['robe-man-reading', M1_SIZES] });
+      alternates: { en: '/' }, preload: ['c-chef', M1_SIZES] });
     p.body = `
 <section class="hero hero--mosaic" aria-labelledby="hero-h">
   <div class="container grid">
@@ -17,7 +17,7 @@ export function pages() {
       <p class="lead">فوط وبرانس تُنسج وتُصبغ وتُجهّز باسم علامتك منذ 1956.</p>
       <div class="hero__actions"><a class="btn btn--solid" href="/ar/quote/?buyer=private-label">اطلب عرض سعر</a><a class="link" href="/ar/private-label/">كيف تعمل العلامة الخاصة</a></div>
     </div>
-    ${heroMosaic(['رجل يرتدي برنساً بنقشة تركوازية يقرأ بجوار نافذة', 'فوطة حمام تركوازية مطوية بشريط منقط منسوج', 'فوط فندقية بيضاء مطوية في كومة، عن قرب'])}
+    ${heroMosaic(['فوطة مطبخ وافل برتقالية بشريط طاهٍ منسوج بالأصفر، معلقة', 'فوطة مطبخ جاكار بنية منسوجة بأغصان الزيتون وطبق زيتون', 'فوطة مطبخ جاكار حمراء منسوجة بإبريق شاي، معلقة'])}
   </div>
 </section>
 

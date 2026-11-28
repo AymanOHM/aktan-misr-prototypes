@@ -22,17 +22,19 @@ export const FAMILIES = [
 ];
 const famCard = (f, sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw') => real(f.card[0], f.card[1], { pos: f.card[2], sizes });
 export { famCard };
-// Home hero: the range in three photographs, one tint for the group (the teal the robe and towel share).
-export const M1_SIZES = '(min-width: 60rem) 28vw, 50vw';
+// Home hero: three close crops of woven cloth from the newer shoot, all in its bright kitchen light.
+// One tint for the group: the chef towel's orange.
+export const M1_SIZES = '(min-width: 60rem) 28vw, 34vw';
+const M23_SIZES = '(min-width: 60rem) 24vw, 34vw';
 export const MOSAIC_EN = [
-  'A man in a teal patterned bathrobe reading by a window',
-  'A folded teal bath towel with a band of woven dots',
-  'Plush white hotel towels folded in a stack, close up',
+  'An orange waffle kitchen towel with a woven chef band in yellow, hanging',
+  'A brown jacquard kitchen towel woven with olive branches and a bowl of olives',
+  'A red jacquard kitchen towel woven with a teapot, hanging',
 ];
-export const heroMosaic = (alts) => `<div class="hero__mosaic" data-tint="200 0.065">
-      ${real('robe-man-reading', alts[0], { cls: 'm m1', eager: 'lcp', pos: '50% 30%', sizes: M1_SIZES })}
-      ${real('bath-teal-dots', alts[1], { cls: 'm m2', eager: true, sizes: '(min-width: 60rem) 24vw, 50vw' })}
-      ${real('stock-hotel-spa', alts[2], { cls: 'm m3', eager: true, pos: '50% 50%', sizes: '(min-width: 60rem) 24vw, 50vw' })}
+export const heroMosaic = (alts) => `<div class="hero__mosaic" data-tint="38 0.14">
+      ${real('c-chef', alts[0], { cls: 'm m1', eager: 'lcp', pos: '50% 45%', sizes: M1_SIZES })}
+      ${real('c-olive', alts[1], { cls: 'm m2', eager: true, pos: '50% 40%', sizes: M23_SIZES })}
+      ${real('c-teapot', alts[2], { cls: 'm m3', eager: true, pos: '50% 30%', sizes: M23_SIZES })}
     </div>`;
 export const famHref = (f) => f.href || `/products/${f.slug}/`;
 
@@ -67,7 +69,7 @@ export function pages() {
   {
     const p = newPage({ path: '/', lang: 'en', nav: '/', title: 'Egyptian Towel Manufacturer for Private Label | Aktan Misr',
       description: 'Egyptian towel manufacturer in El-Mahalla El-Kubra since 1956. Private-label towels and bathrobes in 100% Egyptian cotton, woven, dyed and finished in our own mill.',
-      alternates: { ar: '/ar/' }, ld: ORG, preload: ['robe-man-reading', M1_SIZES], css: ['/assets/scroll.css'] });
+      alternates: { ar: '/ar/' }, ld: ORG, preload: ['c-chef', M1_SIZES], css: ['/assets/scroll.css'] });
     p.body = `
 <section class="hero hero--mosaic" aria-labelledby="hero-h">
   <div class="container grid">
