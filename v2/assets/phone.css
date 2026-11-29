@@ -46,6 +46,11 @@ html { -webkit-tap-highlight-color: transparent; }
 .js .unveil > picture, .js .unveil > img { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-wipe) var(--ease-wipe); transition-delay: calc(var(--i, 0) * 140ms); }
 .js[dir="rtl"] .unveil > picture, .js[dir="rtl"] .unveil > img { clip-path: inset(0 0 0 100%); }
 .js .unveil.is-in > picture, .js .unveil.is-in > img { clip-path: inset(0); }
+/* A row of cards sweeps as one (site.js sets --wd and --wt per card). Inside each card the edge runs at a
+   steady pace; the pace changes only in the gutters, so the eye reads one eased sweep. The empty slot tone
+   is hidden while waiting, so a row never shows as blank boxes before it fills. */
+.js .unveil--row { background: none; }
+.js .unveil--row > picture, .js .unveil--row > img { transition-duration: var(--wt, 500ms); transition-delay: var(--wd, 0ms); transition-timing-function: linear; }
 @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; } .js .unveil > picture, .js .unveil > img { clip-path: none !important; } .families a:active { transform: none; } }
 
 /* Spec sheet: a changed line flashes once */
