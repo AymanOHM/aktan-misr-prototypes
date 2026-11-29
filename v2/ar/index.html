@@ -36,6 +36,7 @@
       <img src="/aktan-misr-prototypes/v2/assets/mark.png" width="140" height="128" alt="">
       <span class="wordmark-name"><b class="wordmark-text">أكتان مصر</b><span>للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً</span></span>
     </a>
+    <a class="btn btn--solid bar__quote" href="/aktan-misr-prototypes/v2/ar/quote/" aria-label="اطلب عرض سعر">عرض سعر</a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">القائمة</button>
     <nav id="site-nav" aria-label="الرئيسية">
       <a href="/aktan-misr-prototypes/v2/ar/private-label/">العلامة الخاصة</a>
@@ -69,12 +70,12 @@
     <div>
       <h2 id="pl-h">علامتك، تُصنع في مصنعنا</h2>
       <p class="lead">يرسل إلينا المستوردون والعلامات التجارية مواصفاتهم، فننسج ونصبغ ونجهّز ونغلّف باسمهم.</p>
-      <dl class="ruled" style="margin-top: var(--space-xl)">
+      <dl class="ruled ruled--pair" style="margin-top: var(--space-xl)">
         <div><dt>التصميم</dt><dd>تصميمك، يُرسم لأنوال الجاكار</dd></div>
         <div><dt>اللون</dt><dd>يُطابق في مصبغتنا</dd></div>
         <div><dt>الملصق والتغليف</dt><dd>ملصقاتك وأشرطتك وكراتينك</dd></div>
       </dl>
-      <div class="actions"><a class="link" href="/aktan-misr-prototypes/v2/ar/private-label/">كيف تعمل العلامة الخاصة</a></div>
+      <div class="actions actions--repeat"><a class="link" href="/aktan-misr-prototypes/v2/ar/private-label/">كيف تعمل العلامة الخاصة</a></div>
     </div>
   </div>
 </section>
@@ -83,7 +84,14 @@
   <div class="container chapter__stage">
     <div class="chapter__text">
       <div class="head head--split"><h2 id="mill-h">مصنع واحد يتحكم في كل المراحل</h2><p class="lead">النسيج والصباغة والتجهيز والتغليف تحت سقف واحد في المحلة الكبرى.</p></div>
-      <ol class="steps" style="--n: 4">
+      <div class="chapter__nav" role="group" aria-label="المراحل">
+        <button type="button" data-step aria-controls="mill-steps" aria-current="step">1 النسيج</button>
+        <button type="button" data-step aria-controls="mill-steps">2 الصباغة</button>
+        <button type="button" data-step aria-controls="mill-steps">3 التجهيز</button>
+        <button type="button" data-step aria-controls="mill-steps">4 التغليف</button>
+        <i class="chapter__thread" aria-hidden="true"></i>
+      </div>
+      <ol class="steps" id="mill-steps" style="--n: 4">
         <li><div class="ph step__pic" data-photo="c-palm"><picture><source type="image/avif" srcset="/aktan-misr-prototypes/v2/img/c-palm-800.avif 800w, /aktan-misr-prototypes/v2/img/c-palm-1600.avif 1200w" sizes="(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw"><img src="/aktan-misr-prototypes/v2/img/c-palm-1600.webp" srcset="/aktan-misr-prototypes/v2/img/c-palm-800.webp 800w, /aktan-misr-prototypes/v2/img/c-palm-1600.webp 1200w" sizes="(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw" width="1200" height="950" alt="" loading="lazy" decoding="async" style="object-position:50% 45%"></picture></div><h3>النسيج</h3><p>تيري، قطيفة، وافل، دوبي وجاكار.</p></li>
         <li><div class="ph step__pic" data-photo="c-dye-stack"><picture><source type="image/avif" srcset="/aktan-misr-prototypes/v2/img/c-dye-stack-800.avif 800w, /aktan-misr-prototypes/v2/img/c-dye-stack-1600.avif 980w" sizes="(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw"><img src="/aktan-misr-prototypes/v2/img/c-dye-stack-1600.webp" srcset="/aktan-misr-prototypes/v2/img/c-dye-stack-800.webp 800w, /aktan-misr-prototypes/v2/img/c-dye-stack-1600.webp 980w" sizes="(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw" width="980" height="1100" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></picture></div><h3>الصباغة</h3><p>صباغة الغزل أو القماش في مصبغتنا.</p></li>
         <li><div class="ph step__pic" data-photo="pareo-lilac-fringe"><picture><source type="image/avif" srcset="/aktan-misr-prototypes/www/img/s/pareo-lilac-fringe-800.avif 800w, /aktan-misr-prototypes/www/img/s/pareo-lilac-fringe-1600.avif 1166w" sizes="(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw"><img src="/aktan-misr-prototypes/www/img/s/pareo-lilac-fringe-1600.webp" srcset="/aktan-misr-prototypes/www/img/s/pareo-lilac-fringe-800.webp 800w, /aktan-misr-prototypes/www/img/s/pareo-lilac-fringe-1600.webp 1166w" sizes="(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw" width="1166" height="1458" alt="" loading="lazy" decoding="async" style="object-position:50% 60%"></picture></div><h3>التجهيز</h3><p>قص وتقفيل وخياطة مزدوجة.</p></li>

@@ -81,10 +81,10 @@ const NAV = {
 };
 
 const T = {
-  en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', home: 'Aktan Misr Textile and Dyeing, home', sub: 'Textile &amp; Dyeing, previously Sehely',
+  en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', quoteShort: 'Quote', home: 'Aktan Misr Textile and Dyeing, home', sub: 'Textile &amp; Dyeing, previously Sehely',
     statement: 'Write to export sales about <a href="/quote/">your next order</a>.',
     photos: 'Stand-in photographs', photoNote: 'to be replaced by photographs of the mill', unsplash: 'on Unsplash' },
-  ar: { skip: 'انتقل إلى المحتوى', menu: 'القائمة', quote: 'اطلب عرض سعر', home: 'أكتان مصر للنسيج والصباغة، الصفحة الرئيسية', sub: 'للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً',
+  ar: { skip: 'انتقل إلى المحتوى', menu: 'القائمة', quote: 'اطلب عرض سعر', quoteShort: 'عرض سعر', home: 'أكتان مصر للنسيج والصباغة، الصفحة الرئيسية', sub: 'للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً',
     statement: 'راسل قسم التصدير بشأن <a href="/ar/quote/">طلبيتك القادمة</a>.',
     photos: 'صور مؤقتة', photoNote: 'تُستبدل بصور المصنع', unsplash: 'على Unsplash' },
 };
@@ -105,7 +105,7 @@ function header(page) {
       <img src="/assets/mark.png" width="140" height="128" alt="">
       <span class="wordmark-name"><b class="wordmark-text">${page.lang === 'ar' ? 'أكتان مصر' : 'AKTAN MISR'}</b><span>${t.sub}</span></span>
     </a>
-    <button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">${t.menu}</button>
+    ${page.path === homeHref ? `<a class="btn btn--solid bar__quote" href="${quoteHref}" aria-label="${t.quote}">${t.quoteShort}</a>\n    ` : ''}<button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">${t.menu}</button>
     <nav id="site-nav" aria-label="${page.lang === 'ar' ? 'الرئيسية' : 'Main'}">
       ${navItems}
       ${langs}
@@ -114,6 +114,10 @@ function header(page) {
   </div>
 </header>`;
 }
+
+// A footer fold: on phones a button opens two link groups; on wider screens, or without script, the wrappers
+// disappear (display: contents) and the groups sit in the footer grid as before. Pairs keep the column order.
+const foldOpen = (id, label) => `<div class="foot__fold"><button class="foot__toggle" type="button" data-fold aria-expanded="false" aria-controls="foot-${id}">${label}</button><div class="foot__panel" id="foot-${id}">`;
 
 function footer(page) {
   const t = T[page.lang];
@@ -127,10 +131,10 @@ function footer(page) {
         <p><b>${en ? 'Aktan Misr Textile &amp; Dyeing S.A.E.' : 'أكتان مصر للنسيج والصباغة ش.م.م'}</b><br>${en ? 'Previously Sehely Textile &amp; Dyeing' : 'سهيلي للنسيج والصباغة سابقاً'}</p>
         <address>${en ? 'Industrial Zone, El-Mahalla El-Kubra 31911, Egypt' : 'المنطقة الصناعية، المحلة الكبرى 31911، مصر'}<br>${fill(en ? 'export sales email' : 'بريد قسم التصدير')}<br>${fill(en ? 'WhatsApp number' : 'رقم واتساب')}</address>
       </div>
-      ${en ? `<div><h2>Buyers</h2><ul><li><a href="/private-label/">Private label</a></li><li><a href="/hotels/">Hotels</a></li><li><a href="/distributors/">Distributors</a></li></ul></div>
-      <div><h2>The mill</h2><ul><li><a href="/manufacturing/">Manufacturing</a></li><li><a href="/quality/">Quality</a></li><li><a href="/about/">About</a></li></ul></div>
-      <div><h2>Range</h2><ul><li><a href="/products/">Products</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
-      <div><h2>Company</h2><ul><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://www.linkedin.com/company/aktan-misr-textile-dyeing-s-a-e-sehely-textile-dyeing/">LinkedIn</a></li></ul></div>`
+      ${en ? `${foldOpen('buyers', 'Buyers and the mill')}<div><h2>Buyers</h2><ul><li><a href="/private-label/">Private label</a></li><li><a href="/hotels/">Hotels</a></li><li><a href="/distributors/">Distributors</a></li></ul></div>
+      <div><h2>The mill</h2><ul><li><a href="/manufacturing/">Manufacturing</a></li><li><a href="/quality/">Quality</a></li><li><a href="/about/">About</a></li></ul></div></div></div>
+      ${foldOpen('range', 'Range and company')}<div><h2>Range</h2><ul><li><a href="/products/">Products</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
+      <div><h2>Company</h2><ul><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://www.linkedin.com/company/aktan-misr-textile-dyeing-s-a-e-sehely-textile-dyeing/">LinkedIn</a></li></ul></div></div></div>`
       : `<div><h2>الصفحات</h2><ul><li><a href="/ar/private-label/">العلامة الخاصة</a></li><li><a href="/ar/quote/">اطلب عرض سعر</a></li><li><a href="/" lang="en">English site</a></li></ul></div>`}
     </div>
     ${credits ? `<p class="credits">${t.photos} (${t.photoNote}): ${credits} ${t.unsplash}.</p>` : ''}

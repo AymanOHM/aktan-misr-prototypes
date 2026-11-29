@@ -2,7 +2,35 @@
 
 Written 2026-11-29. Scope: the v2 home page at phone width (390 × 844), English and Arabic. Desktop is approved and should not change, apart from shared fixes that also hold there.
 
-## Where things stand
+## Review and status (2026-11-29, local session)
+
+Both sections are built in `v2/`. They are not published. Where this section and the plan below disagree, this section is right.
+
+**Result at 390 × 844 in Chromium:** English went from 7,772 to 5,790 px (25% shorter), Arabic from 7,303 to 5,459 px. These are whole-document heights. The 7,700 below leaves out the 65 px header. The chapter is 745 px tall. Card 4 no longer rests 71 px off. All four cards align, with their photos loaded, in Chromium, Firefox and WebKit, in both languages. The 1440 px screenshots (EN and AR home, held chapter, quote page) are pixel-identical to before. axe finds nothing on either phone home page. Not tested on a real phone. The blank card 4 photo did not reproduce in any engine.
+
+**Corrections to the carousel section**
+- `.chapter__rail` is the desktop progress bar: four empty `<i>`, `aria-hidden`, after the steps. It cannot become a row of buttons, so the phone rail is a new element, `.chapter__nav`.
+- The accent thread (1.92:1), ink (1.78:1) and muted (1.52:1) all fail on the teal. The rail is cream.
+- A `100%` card is 374 px wide once the end padding goes, so the width is `calc(100% - var(--gutter))`. A gutter-wide `::after` plus the flex gap adds extra scroll, so the spacer takes no width.
+- Progress is the signed scroll divided by the distance between cards. `Math.abs(scrollLeft)` reads the iOS bounce as progress, and `scrollWidth` depends on the spacer.
+- The photo moves 4% each way inside a 108% image. The packing photo is only 780 px wide, so more would enlarge it past its pixels at 2x.
+- No carousel or slide roles. `role="group"` on an `li` breaks the list, which already announces the position, and the same markup is not a carousel on desktop.
+- Photos turn eager in script, one screen early and on phones only. Eager in the HTML would also download them, hidden, on desktop.
+- The 820 px limit cannot be met by the carousel alone (857 px). It needs the spacing change.
+
+**Corrections to the page-length section**
+- The listed savings add up to 1,470 px, which gives 6,230 px, not 6,000, and misses the 6,100 limit.
+- 56 px band padding plus a 40 px gap is 96 px, over the 80 px limit. Band padding is 40 px. The gap after the mill band was 152 px, not 168.
+- The spacing tokens are shared by every page, so the new values apply only under `:root:has(.hero--mosaic)`. The footer is shared, so its folds and padding change on phones on every page. The 44 px wordmark height does too.
+- The hotel and distributor photos were 4:3 and 1:1, not 3:2 (an `:nth-child` rule won).
+- "To publish" pills are the same tone as the evidence field, so there they use the card tone.
+- CSS cannot reliably hold `<details>` open on desktop, and "Buyers and range" would reorder the desktop columns. The folds are buttons with `aria-expanded`, paired in the existing order: "Buyers and the mill" and "Range and company". Arabic has one short group, so it has no fold.
+- Extra fix: `.bleed { min-height: 56svh }` overrode the woven band's own `min-height: 0` and left empty space under the label.
+- The header Quote button shows from 345 px wide. Below that there is no room, so the menu has it.
+
+**Preview:** the folder above the repo only works if the clone is named `aktan-misr-prototypes`. For any other name, route the files from disk in Playwright. Programmatic `scrollBy` sticks on a card in Chromium because of `scroll-snap-stop`, so test with taps, swipes, keys or `scrollTo`. Use viewport screenshots: capturing an element taller than the screen paints the carousel mid-scroll.
+
+## Where things stand (before this work)
 
 - Source: `v2/_src/` (`pages-en.mjs`, `pages-ar.mjs`, `lib.mjs`, `build.mjs`). Styles: `v2/assets/tokens.css`, `base.css`, `styles.css`, `phone.css` (phone rules live in its `@media (max-width: 40rem)` block). Script: `v2/assets/site.js`.
 - Build with `node v2/_src/build.mjs`. The output HTML is committed. GitHub Pages publishes `main` to `https://aymanohm.github.io/aktan-misr-prototypes/v2/`.
