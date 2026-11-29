@@ -122,6 +122,16 @@
     [...soloPics, ...rowPics].forEach((el) => io.observe(el));
   }
 
+  /* Footer folds (phones; elsewhere the buttons are hidden and the groups are always open) */
+  $$('[data-fold]').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'))));
+
+  /* Quote in the phone header: shown only while the hero's own button is above the screen, under the bar */
+  const barQuote = document.querySelector('.bar__quote'), heroBtn = document.querySelector('.hero .btn');
+  if (barQuote && heroBtn && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => barQuote.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < innerHeight / 2),
+      { rootMargin: '-64px 0px 0px 0px' }).observe(heroBtn);
+  }
+
   /* Photos fade in over a quarter second as they finish loading, so none pops in. Only photos still loading
      are touched; one already decoded shows at once. Skipped for reduced motion. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -141,6 +151,62 @@
   });
   markScrollable();
   addEventListener('resize', markScrollable, { passive: true });
+
+  /* The phone mill chapter: a swipe carousel with a step rail. Position comes from the scroll itself, so the rail's
+     thread, the photos and the words follow the finger; nothing advances on its own. The distance between cards is
+     measured rather than derived from scrollWidth, and the scroll keeps its sign, so Safari's bounce past the first
+     card reads as 0 and not as progress. */
+  $$('.chapter').forEach((sec) => {
+    const track = sec.querySelector('.steps'), nav = sec.querySelector('.chapter__nav');
+    if (!track || !nav) return;
+    const cards = $$('li', track), tabs = $$('[data-step]', nav), thread = nav.querySelector('.chapter__thread');
+    const phone = matchMedia('(max-width: 40rem)'), still = matchMedia('(prefers-reduced-motion: reduce)');
+    const last = cards.length - 1, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+    let dir = 1, pitch = 1, marks = [], raf = 0;
+    const progress = () => clamp((dir * track.scrollLeft) / pitch, 0, last);
+    const paint = () => {
+      raf = 0;
+      if (!phone.matches || !marks.length) return;
+      const p = progress(), now = Math.round(p), at = still.matches ? now : p;
+      const i = Math.min(Math.floor(at), last - 1), f = at - i, mix = (k) => marks[i][k] + (marks[i + 1][k] - marks[i][k]) * f;
+      thread.style.setProperty('--tx', `${mix('x').toFixed(2)}px`);
+      thread.style.setProperty('--tw', mix('w').toFixed(2));
+      tabs.forEach((b, n) => { if (n === now) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      cards.forEach((li, n) => {
+        const d = clamp(n - p, -1, 1), t = clamp((0.65 - Math.abs(d)) / 0.5, 0, 1); // words half in at 60% on screen
+        li.style.setProperty('--cd', (d * dir).toFixed(4));
+        li.style.setProperty('--cv', (t * t * (3 - 2 * t)).toFixed(4));
+      });
+    };
+    const measure = () => {
+      if (!phone.matches) return;
+      dir = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+      pitch = Math.abs(cards[1].offsetLeft - cards[0].offsetLeft) || 1;
+      marks = tabs.map((b) => ({ x: b.offsetLeft, w: b.offsetWidth }));
+      paint();
+    };
+    const go = (n) => track.scrollTo({ left: dir * clamp(n, 0, last) * pitch, behavior: still.matches ? 'auto' : 'smooth' });
+    track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    tabs.forEach((b, n) => b.addEventListener('click', () => go(n)));
+    track.addEventListener('keydown', (e) => {
+      if (!phone.matches || e.target !== track || e.altKey || e.ctrlKey || e.metaKey || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+      e.preventDefault();
+      go(Math.round(progress()) + (e.key === 'ArrowRight' ? dir : -dir));
+    });
+    measure();
+    if (document.fonts) document.fonts.ready.then(measure);
+    addEventListener('resize', measure, { passive: true });
+    still.addEventListener('change', paint);
+    // Fetch all four photos a screen early. Eager in the HTML would also download them on desktop, where they are hidden.
+    if ('IntersectionObserver' in window) {
+      const pre = new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting || !phone.matches) return;
+        $$('img', track).forEach((img) => { img.loading = 'eager'; });
+        pre.disconnect();
+      }, { rootMargin: '100% 0px' });
+      pre.observe(sec);
+    }
+  });
 
   /* Photo-led swatch: each key photo's colour card slides out from behind it once, as it comes into view.
      Values are "hue chroma lightness" from the build (the dominant cloth colour, or a manual override). */

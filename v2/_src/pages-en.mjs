@@ -59,10 +59,10 @@ export function wovenBand(lang) {
 }
 
 const CHAPTER = {
-  en: { h: 'What one mill controls', lead: 'Weaving, dyeing, finishing and packing happen under one roof in El-Mahalla El-Kubra.',
+  en: { h: 'What one mill controls', nav: 'Steps', lead: 'Weaving, dyeing, finishing and packing happen under one roof in El-Mahalla El-Kubra.',
     more: '<a class="link" href="/manufacturing/">See how it is made</a>',
     steps: [['Weaving', 'Terry, velour, waffle, dobby and jacquard.'], ['Dyeing', 'Yarn- or piece-dyed in our own dye house.'], ['Finishing', 'Cut, hemmed and double stitched.'], ['Packing', 'Inspected and packed for export.']] },
-  ar: { h: 'مصنع واحد يتحكم في كل المراحل', lead: 'النسيج والصباغة والتجهيز والتغليف تحت سقف واحد في المحلة الكبرى.',
+  ar: { h: 'مصنع واحد يتحكم في كل المراحل', nav: 'المراحل', lead: 'النسيج والصباغة والتجهيز والتغليف تحت سقف واحد في المحلة الكبرى.',
     more: '<a class="link" href="/manufacturing/" lang="en" hreflang="en">Manufacturing (English)</a>',
     steps: [['النسيج', 'تيري، قطيفة، وافل، دوبي وجاكار.'], ['الصباغة', 'صباغة الغزل أو القماش في مصبغتنا.'], ['التجهيز', 'قص وتقفيل وخياطة مزدوجة.'], ['التغليف', 'فحص وتعبئة للتصدير.']] },
 };
@@ -73,7 +73,11 @@ export function millChapter(lang) {
   <div class="container chapter__stage">
     <div class="chapter__text">
       <div class="head head--split"><h2 id="mill-h">${t.h}</h2><p class="lead">${t.lead}</p></div>
-      <ol class="steps" style="--n: 4">
+      <div class="chapter__nav" role="group" aria-label="${t.nav}">
+        ${t.steps.map(([h], i) => `<button type="button" data-step aria-controls="mill-steps"${i ? '' : ' aria-current="step"'}>${i + 1} ${h}</button>`).join('\n        ')}
+        <i class="chapter__thread" aria-hidden="true"></i>
+      </div>
+      <ol class="steps" id="mill-steps" style="--n: 4">
         ${t.steps.map(([h, p], i) => `<li>${real(CHAPTER_PICS[i][0], '', { cls: 'ph step__pic', pos: CHAPTER_PICS[i][1], sizes: '(min-width: 60rem) 1px, (min-width: 40rem) 45vw, 100vw' })}<h3>${h}</h3><p>${p}</p></li>`).join('\n        ')}
       </ol>
       <div class="chapter__rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -136,12 +140,12 @@ export function pages() {
     <div>
       <h2 id="pl-h">Your brand, made in our mill</h2>
       <p class="lead">Importers and retail brands send us a brief. We weave, dye, finish and pack it under their name.</p>
-      <dl class="ruled" style="margin-top: var(--space-xl)">
+      <dl class="ruled ruled--pair" style="margin-top: var(--space-xl)">
         <div><dt>Design</dt><dd>Your artwork, drawn for our jacquard looms</dd></div>
         <div><dt>Colour</dt><dd>Matched in our own dye house</dd></div>
         <div><dt>Label and packing</dt><dd>Your labels, bands and cartons</dd></div>
       </dl>
-      <div class="actions"><a class="link" href="/private-label/">How private label works</a></div>
+      <div class="actions actions--repeat"><a class="link" href="/private-label/">How private label works</a></div>
     </div>
   </div>
 </section>

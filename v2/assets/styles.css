@@ -297,6 +297,10 @@ section { padding-top: var(--section-gap); }
 .credits a { color: inherit; }
 @media (max-width: 60rem) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot__grid > :first-child { grid-column: 1 / -1; } }
 
+/* phone-only parts (phone.css): the footer folds and the header quote button */
+.foot__fold, .foot__panel { display: contents; }
+.foot__toggle, .bar .bar__quote { display: none; }
+
 /* ---------- quote: the spec builder ---------- */
 .quote { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-3xl); align-items: start; }
 @media (max-width: 60rem) { .quote { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); } }

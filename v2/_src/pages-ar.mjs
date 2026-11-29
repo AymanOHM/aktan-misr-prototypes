@@ -37,12 +37,12 @@ export function pages() {
     <div>
       <h2 id="pl-h">علامتك، تُصنع في مصنعنا</h2>
       <p class="lead">يرسل إلينا المستوردون والعلامات التجارية مواصفاتهم، فننسج ونصبغ ونجهّز ونغلّف باسمهم.</p>
-      <dl class="ruled" style="margin-top: var(--space-xl)">
+      <dl class="ruled ruled--pair" style="margin-top: var(--space-xl)">
         <div><dt>التصميم</dt><dd>تصميمك، يُرسم لأنوال الجاكار</dd></div>
         <div><dt>اللون</dt><dd>يُطابق في مصبغتنا</dd></div>
         <div><dt>الملصق والتغليف</dt><dd>ملصقاتك وأشرطتك وكراتينك</dd></div>
       </dl>
-      <div class="actions"><a class="link" href="/ar/private-label/">كيف تعمل العلامة الخاصة</a></div>
+      <div class="actions actions--repeat"><a class="link" href="/ar/private-label/">كيف تعمل العلامة الخاصة</a></div>
     </div>
   </div>
 </section>

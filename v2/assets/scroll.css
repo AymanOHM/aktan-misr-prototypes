@@ -8,7 +8,8 @@
    Without script, under 60rem wide or 40rem tall, or with reduced motion, .is-live is never set and the band is
    the plain four-step grid with no photos. */
 
-.chapter__pics, .chapter__rail, .step__pic { display: none; }
+/* .chapter__nav is the phone carousel's step rail (phone.css); .chapter__rail is the held stage's progress bar */
+.chapter__pics, .chapter__rail, .chapter__nav, .step__pic { display: none; }
 /* Below 60rem: each step shows its own photo above its number and text */
 @media (max-width: 60rem) {
   .chapter .steps li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); column-gap: var(--space-sm); align-content: start; border-top: 0; padding-top: 0; }
