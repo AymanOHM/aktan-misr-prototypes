@@ -76,27 +76,50 @@
     matchMedia('(min-width: 75.01rem)').addEventListener('change', (m) => { if (m.matches) set(false); });
   });
 
-  /* Reveal: below the fold, text blocks fade in once and photos unveil with a wipe in reading direction
-     (phone.css). Skipped for reduced motion. */
+  /* Unveil: motion is kept for the photographs that are meant to stop the reader, a lone large picture
+     (split, the woven band, a manufacturing stage) or the two halves of a pair, which wipe open in reading
+     direction like cloth unrolled across a table (phone.css). Everything a buyer scans, reads or compares
+     (headings, text, card grids, tables, FAQ, the catalogue) is simply there: on a reference site motion
+     there delays the content and turns the page into a show. A pair is one sweep, a single edge that
+     crosses both photos at one eased pace, timed from the live layout (LTR and RTL). Skipped for reduced
+     motion. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const below = (el) => !el.closest('.chapter.is-live') && el.getBoundingClientRect().top > innerHeight * 0.9;
-    const text = '.head, .split > :not([data-photo]), .steps li, .families h3, .families p, .buyers article > :not([data-photo]), .year > *, .evidence, .range, .faq, .cat > div, .plate, .stage__text';
-    const items = $$(text).filter(below);
-    const pics = $$('[data-photo], [data-slot]').filter((el) => below(el) && !el.closest('.chapter__pics, .hero'));
-    const stagger = (list) => list.forEach((el) => {
-      const sibs = [...el.parentElement.children].filter((c) => list.includes(c));
-      el.style.setProperty('--i', String(Math.max(0, sibs.indexOf(el)) % 3));
-    });
-    // cards: stagger by card, not by the photo's place inside it
-    const cardIndex = (el) => { const card = el.closest('.families > *, .buyers > *, .pair > *'); return card ? [...card.parentElement.children].indexOf(card) % 3 : null; };
-    stagger(items); stagger(pics);
-    [...items, ...pics].forEach((el) => { const i = cardIndex(el); if (i !== null) el.style.setProperty('--i', String(i)); });
-    items.forEach((el) => el.classList.add('reveal'));
-    pics.forEach((el) => el.classList.add('unveil'));
+    const CARD = '.pair > *';
+    const pics = $$('[data-photo], [data-slot]').filter((el) => below(el) && el.closest('.split, .bleed, .stage, .pair') && !el.closest('.chapter__pics, .hero, .families, .buyers'));
+    const rowPics = pics.filter((el) => el.closest(CARD));
+    const soloPics = pics.filter((el) => !rowPics.includes(el));
+    const cardOf = (el) => el.closest(CARD);
+    soloPics.forEach((el) => el.classList.add('unveil'));
+    rowPics.forEach((el) => el.classList.add('unveil', 'unveil--row'));
+
+    const SWEEP = 1700; // ms for the edge to cross a full row
+    // The edge's path is a soft ease (pace 0.55 at the ends, 1.45 mid-row), so no card in the middle of a row
+    // flashes by. at(x) inverts it: the time at which the edge reaches fraction x of the row.
+    const K = 0.45, path = (t) => t - (K * Math.sin(2 * Math.PI * t)) / (2 * Math.PI);
+    const at = (x) => { let lo = 0, hi = 1; for (let n = 0; n < 24; n++) { const m = (lo + hi) / 2; if (path(m) < x) lo = m; else hi = m; } return (lo + hi) / 2; };
+    const done = new WeakSet();
+    const sweep = (pic) => {
+      const grid = cardOf(pic).parentElement, top = cardOf(pic).offsetTop;
+      const row = rowPics.filter((p) => !done.has(p) && grid.contains(p) && Math.abs(cardOf(p).offsetTop - top) < 2);
+      const rects = row.map((p) => p.getBoundingClientRect());
+      const rtl = getComputedStyle(grid).direction === 'rtl';
+      const lo = Math.min(...rects.map((r) => r.left)), w = Math.max(...rects.map((r) => r.right)) - lo || 1;
+      row.forEach((p, k) => {
+        let a = (rects[k].left - lo) / w, b = (rects[k].right - lo) / w;
+        if (rtl) [a, b] = [1 - b, 1 - a];
+        const t0 = at(a) * SWEEP, t1 = at(b) * SWEEP;
+        p.style.setProperty('--wd', `${Math.round(t0)}ms`);
+        p.style.setProperty('--wt', `${Math.round(t1 - t0)}ms`);
+        done.add(p); io.unobserve(p); p.classList.add('is-in');
+      });
+    };
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      if (!e.isIntersecting) return;
+      if (e.target.classList.contains('unveil--row')) { if (!done.has(e.target)) sweep(e.target); return; }
+      e.target.classList.add('is-in'); io.unobserve(e.target);
     }), { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
-    [...items, ...pics].forEach((el) => io.observe(el));
+    [...soloPics, ...rowPics].forEach((el) => io.observe(el));
   }
 
   /* Photo-led swatch: each key photo's colour card slides out from behind it once, as it comes into view.

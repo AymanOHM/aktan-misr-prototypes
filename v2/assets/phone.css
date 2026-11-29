@@ -35,18 +35,21 @@ html { -webkit-tap-highlight-color: transparent; }
 .faq details[open] > div { animation: fade-in var(--dur-open) var(--ease-soft); }
 .form-status:not(:empty) { animation: fade-in var(--dur-open) var(--ease-soft); }
 
-/* Reveal (v2): text below the fold fades in once, with no rise. Photos unveil with a slow wipe in reading
+/* Unveil (v2): only lone large photos and pairs move (site.js says which). They wipe open in reading
    direction, left to right in English and right to left in Arabic, like cloth unrolled across a table.
-   The wipe clips the picture inside the slot, not the slot, so the swatch card behind it is never clipped
-   (and the observer, which counts the target's own clip, still sees the slot). The script adds .reveal and
-   .unveil, so without it nothing hides. */
+   Text, grids and tables never animate. The wipe clips the picture inside the slot, not the slot, so the
+   swatch card behind it is never clipped (and the observer, which counts the target's own clip, still sees
+   the slot). The slot's own tone is hidden while waiting, so a photo never shows as an empty box before it
+   fills. The script adds .unveil, so without it nothing hides. */
 :root { --dur-wipe: 1700ms; --ease-wipe: cubic-bezier(0.45, 0, 0.15, 1); }
-.js .reveal { opacity: 0; transition: opacity var(--dur-reveal) var(--ease-soft); transition-delay: calc(var(--i, 0) * 120ms); }
-.js .reveal.is-in { opacity: 1; }
-.js .unveil > picture, .js .unveil > img { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-wipe) var(--ease-wipe); transition-delay: calc(var(--i, 0) * 140ms); }
+.js .unveil { background: none; }
+.js .unveil > picture, .js .unveil > img { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-wipe) var(--ease-wipe); }
 .js[dir="rtl"] .unveil > picture, .js[dir="rtl"] .unveil > img { clip-path: inset(0 0 0 100%); }
 .js .unveil.is-in > picture, .js .unveil.is-in > img { clip-path: inset(0); }
-@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; } .js .unveil > picture, .js .unveil > img { clip-path: none !important; } .families a:active { transform: none; } }
+/* A pair sweeps as one (site.js sets --wd and --wt per photo): the edge runs at a steady pace inside each
+   photo and changes pace only in the gutter, so the eye reads one eased sweep. */
+.js .unveil--row > picture, .js .unveil--row > img { transition-duration: var(--wt, 500ms); transition-delay: var(--wd, 0ms); transition-timing-function: linear; }
+@media (prefers-reduced-motion: reduce) { .js .unveil > picture, .js .unveil > img { clip-path: none !important; } .families a:active { transform: none; } }
 
 /* Spec sheet: a changed line flashes once */
 @keyframes ink-in { from { opacity: 0.35; } to { opacity: 1; } }
