@@ -76,28 +76,20 @@
     matchMedia('(min-width: 75.01rem)').addEventListener('change', (m) => { if (m.matches) set(false); });
   });
 
-  /* Reveal: below the fold, text blocks fade in once and photos unveil with a wipe in reading direction
-     (phone.css). Photos in a grid of cards (families, buyers, pairs) do not wipe one by one: each row is
-     one sweep, a single edge that crosses the whole row at one eased pace, like one length of cloth
-     unrolled across it. The row and its timing are read from the layout when the row comes into view, so
-     one, two or three columns all sweep in true reading order. A card's caption fades in once the edge
-     has crossed its photo. Skipped for reduced motion. */
+  /* Unveil: motion is kept for the photographs that are meant to stop the reader, a lone large picture
+     (split, the woven band, a manufacturing stage) or the two halves of a pair, which wipe open in reading
+     direction like cloth unrolled across a table (phone.css). Everything a buyer scans, reads or compares
+     (headings, text, card grids, tables, FAQ, the catalogue) is simply there: on a reference site motion
+     there delays the content and turns the page into a show. A pair is one sweep, a single edge that
+     crosses both photos at one eased pace, timed from the live layout (LTR and RTL). Skipped for reduced
+     motion. */
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const below = (el) => !el.closest('.chapter.is-live') && el.getBoundingClientRect().top > innerHeight * 0.9;
-    const CARD = '.families > *, .buyers > *, .pair > *';
-    const text = '.head, .split > :not([data-photo]), .steps li, .families h3, .families p, .buyers article > :not([data-photo]), .year > *, .evidence, .range, .faq, .cat > div, .plate, .stage__text';
-    const items = $$(text).filter(below);
-    const pics = $$('[data-photo], [data-slot]').filter((el) => below(el) && !el.closest('.chapter__pics, .hero'));
+    const CARD = '.pair > *';
+    const pics = $$('[data-photo], [data-slot]').filter((el) => below(el) && el.closest('.split, .bleed, .stage, .pair') && !el.closest('.chapter__pics, .hero, .families, .buyers'));
     const rowPics = pics.filter((el) => el.closest(CARD));
     const soloPics = pics.filter((el) => !rowPics.includes(el));
     const cardOf = (el) => el.closest(CARD);
-    const cardItems = items.filter((el) => { const c = cardOf(el); return c && rowPics.some((p) => c.contains(p)); });
-    const soloItems = items.filter((el) => !cardItems.includes(el));
-    soloItems.forEach((el) => {
-      const sibs = [...el.parentElement.children].filter((c) => soloItems.includes(c));
-      el.style.setProperty('--i', String(Math.max(0, sibs.indexOf(el)) % 3));
-    });
-    items.forEach((el) => el.classList.add('reveal'));
     soloPics.forEach((el) => el.classList.add('unveil'));
     rowPics.forEach((el) => el.classList.add('unveil', 'unveil--row'));
 
@@ -120,10 +112,6 @@
         p.style.setProperty('--wd', `${Math.round(t0)}ms`);
         p.style.setProperty('--wt', `${Math.round(t1 - t0)}ms`);
         done.add(p); io.unobserve(p); p.classList.add('is-in');
-        cardItems.filter((el) => cardOf(p).contains(el)).forEach((el) => {
-          el.style.transitionDelay = `${Math.round(t0 + (t1 - t0) * 0.6)}ms`;
-          el.classList.add('is-in');
-        });
       });
     };
     const io = new IntersectionObserver((entries) => entries.forEach((e) => {
@@ -131,7 +119,7 @@
       if (e.target.classList.contains('unveil--row')) { if (!done.has(e.target)) sweep(e.target); return; }
       e.target.classList.add('is-in'); io.unobserve(e.target);
     }), { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
-    [...soloItems, ...soloPics, ...rowPics].forEach((el) => io.observe(el));
+    [...soloPics, ...rowPics].forEach((el) => io.observe(el));
   }
 
   /* Photo-led swatch: each key photo's colour card slides out from behind it once, as it comes into view.
