@@ -20,7 +20,8 @@ export const FAMILIES = [
     lead: 'Dobby and jacquard pareo with fringed ends.',
     spec: [['Sizes', fill('size list')], ['Weaves', 'Dobby, jacquard'], ['Finish', fill('fringe and hem options')], ['Minimum order', fill('MOQ per design')]] },
 ];
-const famCard = (f, sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw') => real(f.card[0], f.card[1], { pos: f.card[2], sizes });
+// Each card carries its cloth's swatch, shown only on hover (styles.css, "family cards").
+const famCard = (f, sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw') => real(f.card[0], f.card[1], { pos: f.card[2], sizes, tint: true });
 export { famCard };
 // Home hero: three close crops of woven cloth from the newer shoot, all in its bright kitchen light.
 // One swatch for the group: the chef towel's orange.
@@ -158,11 +159,13 @@ ${millChapter('en')}
 
 ${wovenBand('en')}
 
-<section aria-labelledby="ev-h">
-  <div class="container">
-    <div class="head head--split"><h2 id="ev-h">The evidence buyers ask for</h2><p class="lead">What we can show today, and what we are preparing to publish.</p></div>
-    ${evidenceRows(false)}
-    <p style="margin-top: var(--space-lg)"><a class="link" href="/quality/">Quality and evidence</a></p>
+<section class="field" aria-labelledby="ev-h">
+  <div class="container field__grid">
+    <div>
+      <div class="head head--split"><h2 id="ev-h">The evidence buyers ask for</h2><p class="lead">What we can show today, and what we are preparing to publish.</p></div>
+      <p><a class="link" href="/quality/">Quality and evidence</a></p>
+    </div>
+    <div class="sheet sheet--ev">${evidenceRows(false)}</div>
   </div>
 </section>
 
