@@ -414,6 +414,47 @@ fieldset[aria-invalid="true"] .chips label { border-color: var(--color-error); }
 .band .link:focus-visible, .foot a:focus-visible { outline-color: var(--color-on-colour); }
 .band + section { padding-top: var(--section-gap-s); }
 
+/* ---------- the middle of the home page (v2, 2026-11-29) ----------
+   With the scroll reveals cut, the middle read as one beat repeated: five sections opening the same way on the
+   same paper. The fix is pace, not motion: the evidence sits on its own field as a spec sheet (the quote page's
+   language, previewed), its heading beside it rather than above; the buyers row is uneven. */
+section.field { margin-top: var(--section-gap); padding-block: var(--space-3xl); background: var(--color-paper-3); }
+.field + section { padding-top: var(--section-gap-s); }
+.field__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: var(--space-3xl); align-items: start; }
+.field__grid .head { margin-bottom: var(--space-xl); }
+.field .head .lead { color: var(--color-ink-2); }
+.sheet--ev { position: static; padding: var(--space-lg) var(--space-xl) var(--space-sm); box-shadow: var(--shadow-card); }
+.sheet--ev .evidence tbody tr:last-child > * { border-bottom: 0; }
+.sheet--ev .status { white-space: nowrap; }
+@media (max-width: 60rem) { .field__grid { grid-template-columns: minmax(0, 1fr); } .field__grid > :first-child p { margin-bottom: var(--space-lg); } }
+/* phone: inside the sheet the rows are ruled, not tinted panels, so it reads as one card, not boxes in a box */
+@media (max-width: 40rem) {
+  .sheet--ev { padding: var(--space-xs) var(--space-md); }
+  .sheet--ev .evidence tr { background: none; margin: 0; padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); }
+  .sheet--ev .evidence tr:last-child { border-bottom: 0; }
+}
+
+.buyers { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; column-gap: var(--space-2xl); }
+.buyers article:nth-child(2) { margin-top: var(--space-4xl); }
+.buyers article:nth-child(1) .ph { aspect-ratio: 4 / 3; }
+.buyers article:nth-child(2) .ph { aspect-ratio: 1 / 1; }
+@media (max-width: 40rem) { .buyers { grid-template-columns: minmax(0, 1fr); } .buyers article:nth-child(2) { margin-top: 0; } .buyers article .ph { aspect-ratio: 3 / 2; } }
+
+/* Family cards: motion only where the reader points. The photo leans in slowly to show the cloth, and the
+   cloth's swatch card slides out from behind it, the hero's move answered on demand. Never on scroll. */
+.families [data-tint]::before { width: 34%; height: 30%; }
+.families .ph img, .js .families .ph img.is-loaded { transition: transform 900ms var(--ease-soft), opacity 260ms var(--ease-out); }
+@media (hover: hover) {
+  .families a:hover [data-tint]::before, .families a:focus-visible [data-tint]::before { transform: none; transition-duration: 700ms; }
+  .families a:hover .ph img, .families a:focus-visible .ph img { transform: scale(1.045); }
+}
+html:not(.js) .families [data-tint]::before { transform: translate(calc(var(--swatch-off) * -1 * var(--dir, 1)), calc(var(--swatch-off) * -1)); }
+
+/* Photos arrive softly as they finish loading (site.js), never held back for scroll position. */
+.js img.is-loading { opacity: 0; }
+.js img.is-loaded { opacity: 1; transition: opacity 260ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) { .families .ph img { transition: none; } .families a:hover .ph img { transform: none; } .js img.is-loading { opacity: 1; } }
+
 /* coloured footer */
 .foot { background: var(--color-thread); color: var(--color-on-colour); border-top: 0; }
 .foot__statement, .foot h2, .foot li a, .foot address, .foot b, .credits, .foot p { color: var(--color-on-colour); }

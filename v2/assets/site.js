@@ -122,13 +122,34 @@
     [...soloPics, ...rowPics].forEach((el) => io.observe(el));
   }
 
+  /* Photos fade in over a quarter second as they finish loading, so none pops in. Only photos still loading
+     are touched; one already decoded shows at once. Skipped for reduced motion. */
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $$('img').filter((img) => !img.complete && !img.closest('.hero')).forEach((img) => {
+      img.classList.add('is-loading');
+      const done = () => { img.classList.remove('is-loading'); img.classList.add('is-loaded'); };
+      img.addEventListener('load', done, { once: true });
+      img.addEventListener('error', done, { once: true });
+    });
+  }
+
+  /* A row that scrolls sideways (the phone mill chapter) is reachable by keyboard only while it overflows. */
+  const sideways = $$('.chapter .steps');
+  const markScrollable = () => sideways.forEach((ol) => {
+    if (ol.scrollWidth > ol.clientWidth + 1) { ol.tabIndex = 0; ol.setAttribute('aria-label', ol.closest('section').querySelector('h2').textContent); }
+    else { ol.removeAttribute('tabindex'); ol.removeAttribute('aria-label'); }
+  });
+  markScrollable();
+  addEventListener('resize', markScrollable, { passive: true });
+
   /* Photo-led swatch: each key photo's colour card slides out from behind it once, as it comes into view.
      Values are "hue chroma lightness" from the build (the dominant cloth colour, or a manual override). */
-  const hosts = $$('[data-tint]');
-  hosts.forEach((el) => {
+  $$('[data-tint]').forEach((el) => {
     const [h, c, l] = el.dataset.tint.split(' ').map(Number);
     el.style.setProperty('--bh', h); el.style.setProperty('--bc', c); el.style.setProperty('--bl', l);
   });
+  // family cards show their swatch on hover only (styles.css), so they stay out of the on-scroll slide
+  const hosts = $$('[data-tint]').filter((el) => !el.closest('.families'));
   if (hosts.length && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const tio = new IntersectionObserver((entries) => entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('is-tinted'); tio.unobserve(e.target); }

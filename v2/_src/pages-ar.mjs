@@ -61,18 +61,20 @@ ${millChapter('ar')}
 
 ${wovenBand('ar')}
 
-<section aria-labelledby="ev-h">
-  <div class="container">
-    <div class="head head--split"><h2 id="ev-h">الأدلة التي يطلبها المشترون</h2><p class="lead">ما يمكننا عرضه اليوم، وما نستعد لنشره.</p></div>
-    <table class="evidence"><caption class="visually-hidden">ما يمكننا عرضه للمشترين، وما لم يُنشر بعد</caption>
+<section class="field" aria-labelledby="ev-h">
+  <div class="container field__grid">
+    <div>
+      <div class="head head--split"><h2 id="ev-h">الأدلة التي يطلبها المشترون</h2><p class="lead">ما يمكننا عرضه اليوم، وما نستعد لنشره.</p></div>
+      <p><a class="link" href="/quality/" lang="en" hreflang="en">Quality and evidence (English)</a></p>
+    </div>
+    <div class="sheet sheet--ev"><table class="evidence"><caption class="visually-hidden">ما يمكننا عرضه للمشترين، وما لم يُنشر بعد</caption>
 <thead><tr><th scope="col">البند</th><th scope="col">ما يمكننا عرضه</th><th scope="col">الحالة</th></tr></thead>
 <tbody>${[
       ['الألياف', 'قطن مصري 100%، لجميع المنتجات', 'ok', 'مؤكد من المصنع'],
       ['ثبات اللون', `مُختبر في مصبغتنا؛ ${fill('معيار الاختبار ونتائجه')}`, 'todo', 'للنشر'],
       ['الشهادات', fill('الشهادات الحاصل عليها فعلاً'), 'todo', 'للنشر'],
       ['الطاقة الإنتاجية', 'نحو 10 أطنان من المنتجات التامة يومياً', 'ok', 'بحسب المصنع'],
-    ].map(([a, b, st, l]) => `<tr><th scope="row">${a}</th><td>${b}</td><td><span class="status status--${st}">${l}</span></td></tr>`).join('')}</tbody></table>
-    <p style="margin-top: var(--space-lg)"><a class="link" href="/quality/" lang="en" hreflang="en">Quality and evidence (English)</a></p>
+    ].map(([a, b, st, l]) => `<tr><th scope="row">${a}</th><td>${b}</td><td><span class="status status--${st}">${l}</span></td></tr>`).join('')}</tbody></table></div>
   </div>
 </section>
 
