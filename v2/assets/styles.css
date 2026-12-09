@@ -144,7 +144,7 @@ section { padding-top: var(--section-gap); }
 .split .ph { aspect-ratio: 4 / 5; }
 .split h2 { font-size: var(--text-section); max-width: 16ch; }
 .split .lead { margin-top: var(--space-md); }
-.split .actions { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; }
+.split .actions, .spec-solo .actions { margin-top: var(--space-xl); display: flex; flex-wrap: wrap; gap: var(--space-lg); align-items: center; }
 @media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } .split--flip > :first-child { order: 0; } .split .ph { aspect-ratio: 4 / 3; } }
 
 /* Steps: a numbered run with a rule */
@@ -466,3 +466,7 @@ html:not(.js) .families [data-tint]::before { transform: translate(calc(var(--sw
 .foot__statement a { text-decoration-color: var(--color-on-colour); }
 .foot li a:hover { color: var(--color-on-colour); text-decoration: underline; text-underline-offset: 0.25em; }
 .foot .fill { color: var(--color-on-colour); border-color: color-mix(in oklab, var(--color-on-colour) 70%, transparent); }
+
+/* Phase 2: the MOQ table under a spec list */
+.moq { margin-top: var(--space-md); }
+.spec-solo { max-width: 48rem; }

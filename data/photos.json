@@ -1,0 +1,1363 @@
+{
+ "_about": "Ruled photo set (plans/photo-ledger.md, ruled 2026-12-09). use: hero (full width, >=1600 px wide), card (>=800), thumb (<800, thumbnails only), logo. Originals live in photos-src/intake/ (git-ignored); web files come in the photos stage. No pool backdrops, no stock.",
+ "photos": [
+  {
+   "id": "A02",
+   "file": "photos-src/intake/A02.jpg",
+   "source": "Profile deck s.2",
+   "w": 1190,
+   "h": 623,
+   "use": "logo",
+   "family": "brand",
+   "owner": "logo",
+   "alt": {
+    "en": "Aktan Misr logo: a cotton boll with the AKTAN MISR Textile wordmark",
+    "ar": "شعار أقطان مصر: لوزة قطن مع اسم AKTAN MISR Textile"
+   }
+  },
+  {
+   "id": "A05",
+   "file": "photos-src/intake/A05.jpg",
+   "source": "Profile deck s.3",
+   "w": 600,
+   "h": 400,
+   "use": "thumb",
+   "family": "weaving",
+   "owner": "ours",
+   "alt": {
+    "en": "Red warp threads over orange cloth on a loom",
+    "ar": "خيوط سداء حمراء فوق قماش برتقالي على النول"
+   }
+  },
+  {
+   "id": "A07",
+   "file": "photos-src/intake/A07.jpg",
+   "source": "Profile deck s.6",
+   "w": 480,
+   "h": 321,
+   "use": "thumb",
+   "family": "dyeing",
+   "owner": "ours",
+   "alt": {
+    "en": "Cones of blue yarn entering the dryer in the dye house",
+    "ar": "بكرات غزل زرقاء تدخل المجفف في المصبغة"
+   }
+  },
+  {
+   "id": "A08",
+   "file": "photos-src/intake/A08.png",
+   "source": "Profile deck s.6",
+   "w": 840,
+   "h": 561,
+   "use": "card",
+   "family": "dyeing",
+   "owner": "ours",
+   "alt": {
+    "en": "Yarn-dyeing machine with its door open and cone carriers",
+    "ar": "ماكينة صباغة الغزل وبابها مفتوح وحوامل البكرات"
+   }
+  },
+  {
+   "id": "A09",
+   "file": "photos-src/intake/A09.jpg",
+   "source": "Profile deck s.6",
+   "w": 1080,
+   "h": 721,
+   "use": "card",
+   "family": "dyeing",
+   "owner": "ours",
+   "alt": {
+    "en": "Carriers loaded with blue yarn cones in the dye house",
+    "ar": "حوامل محمّلة ببكرات غزل زرقاء في المصبغة"
+   }
+  },
+  {
+   "id": "A10",
+   "file": "photos-src/intake/A10.jpg",
+   "source": "Profile deck s.7",
+   "w": 480,
+   "h": 320,
+   "use": "thumb",
+   "family": "warping",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink yarn cones on the warping creel",
+    "ar": "بكرات غزل وردية على حامل التسدية"
+   }
+  },
+  {
+   "id": "A11",
+   "file": "photos-src/intake/A11.jpg",
+   "source": "Profile deck s.7",
+   "w": 720,
+   "h": 540,
+   "use": "thumb",
+   "family": "warping",
+   "owner": "ours",
+   "alt": {
+    "en": "Warp beam wound with striped yarn in the warping hall",
+    "ar": "مطواة سداء ملفوفة بغزل مقلم في صالة التسدية"
+   }
+  },
+  {
+   "id": "A12",
+   "file": "photos-src/intake/A12.jpg",
+   "source": "Profile deck s.7",
+   "w": 1080,
+   "h": 810,
+   "use": "card",
+   "family": "warping",
+   "owner": "ours",
+   "alt": {
+    "en": "Threads running from the creel to the warp beam",
+    "ar": "خيوط تمتد من حامل البكرات إلى مطواة السداء"
+   }
+  },
+  {
+   "id": "A13",
+   "file": "photos-src/intake/A13.jpg",
+   "source": "Profile deck s.8",
+   "w": 480,
+   "h": 360,
+   "use": "thumb",
+   "family": "weaving",
+   "owner": "ours",
+   "alt": {
+    "en": "Jacquard loom weaving a black towel with a colour mandala",
+    "ar": "نول جاكار ينسج فوطة سوداء بزخرفة ملونة"
+   }
+  },
+  {
+   "id": "A14",
+   "file": "photos-src/intake/A14.jpg",
+   "source": "Profile deck s.8",
+   "w": 840,
+   "h": 561,
+   "use": "card",
+   "family": "weaving",
+   "owner": "ours",
+   "alt": {
+    "en": "Loom with a roll of white terry",
+    "ar": "نول عليه لفة من التيري الأبيض"
+   }
+  },
+  {
+   "id": "A15",
+   "file": "photos-src/intake/A15.jpg",
+   "source": "Profile deck s.8",
+   "w": 1080,
+   "h": 720,
+   "use": "card",
+   "family": "weaving",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of an orange and red weave on the loom",
+    "ar": "نسيج برتقالي وأحمر على النول عن قرب"
+   }
+  },
+  {
+   "id": "A16",
+   "file": "photos-src/intake/A16.jpg",
+   "source": "Profile deck s.9",
+   "w": 401,
+   "h": 600,
+   "use": "thumb",
+   "family": "shearing",
+   "owner": "ours",
+   "alt": {
+    "en": "Striped cloth running through the shearing rollers",
+    "ar": "قماش مقلم يمر بين بكرات القص"
+   }
+  },
+  {
+   "id": "A17",
+   "file": "photos-src/intake/A17.jpg",
+   "source": "Profile deck s.9",
+   "w": 840,
+   "h": 561,
+   "use": "card",
+   "family": "shearing",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue jacquard cloth after shearing",
+    "ar": "قماش جاكار أزرق بعد القص"
+   }
+  },
+  {
+   "id": "A18",
+   "file": "photos-src/intake/A18.jpg",
+   "source": "Profile deck s.9",
+   "w": 1080,
+   "h": 720,
+   "use": "card",
+   "family": "shearing",
+   "owner": "ours",
+   "alt": {
+    "en": "Shearing machine with pink cloth",
+    "ar": "ماكينة قص عليها قماش وردي"
+   }
+  },
+  {
+   "id": "A19",
+   "file": "photos-src/intake/A19.jpg",
+   "source": "Profile deck s.10",
+   "w": 480,
+   "h": 321,
+   "use": "thumb",
+   "family": "prewash",
+   "owner": "ours",
+   "alt": {
+    "en": "Pre-washing machines",
+    "ar": "ماكينات الغسيل المبدئي"
+   }
+  },
+  {
+   "id": "A20",
+   "file": "photos-src/intake/A20.jpg",
+   "source": "Profile deck s.10",
+   "w": 840,
+   "h": 561,
+   "use": "card",
+   "family": "prewash",
+   "owner": "ours",
+   "alt": {
+    "en": "White cloth leaving the washer",
+    "ar": "قماش أبيض يخرج من الغسالة"
+   }
+  },
+  {
+   "id": "A21",
+   "file": "photos-src/intake/A21.jpg",
+   "source": "Profile deck s.10",
+   "w": 1120,
+   "h": 630,
+   "use": "card",
+   "family": "prewash",
+   "owner": "ours",
+   "alt": {
+    "en": "White cloth running through the dryer",
+    "ar": "قماش أبيض يمر في المجفف"
+   }
+  },
+  {
+   "id": "A22",
+   "file": "photos-src/intake/A22.jpg",
+   "source": "Profile deck s.11",
+   "w": 480,
+   "h": 321,
+   "use": "thumb",
+   "family": "confection",
+   "owner": "ours",
+   "alt": {
+    "en": "Cutting and hemming machine with orange cloth",
+    "ar": "ماكينة قص وتشريج عليها قماش برتقالي"
+   }
+  },
+  {
+   "id": "A23",
+   "file": "photos-src/intake/A23.jpg",
+   "source": "Profile deck s.11",
+   "w": 720,
+   "h": 540,
+   "use": "thumb",
+   "family": "confection",
+   "owner": "ours",
+   "alt": {
+    "en": "Confection hall with printed towels",
+    "ar": "صالة التجهيز وفيها فوط مطبوعة"
+   }
+  },
+  {
+   "id": "A24",
+   "file": "photos-src/intake/A24.jpg",
+   "source": "Profile deck s.11",
+   "w": 1080,
+   "h": 721,
+   "use": "card",
+   "family": "confection",
+   "owner": "ours",
+   "alt": {
+    "en": "Striped beach towels on the cross-hemming line",
+    "ar": "فوط شاطئ مقلمة على خط التشريج العرضي"
+   }
+  },
+  {
+   "id": "B02",
+   "file": "photos-src/intake/B02.jpg",
+   "source": "Proposal deck s.1,18",
+   "w": 2097,
+   "h": 1398,
+   "use": "hero",
+   "family": "brand",
+   "owner": "ours",
+   "alt": {
+    "en": "Aktan Misr trade-fair stand with racks of beach towels",
+    "ar": "جناح أقطان مصر في المعرض ورفوف فوط الشاطئ"
+   }
+  },
+  {
+   "id": "B03",
+   "file": "photos-src/intake/B03.jpg",
+   "source": "Proposal deck s.2",
+   "w": 1641,
+   "h": 1094,
+   "use": "hero",
+   "family": "brand",
+   "owner": "ours",
+   "alt": {
+    "en": "Showroom shelves of folded towels sorted by colour",
+    "ar": "رفوف صالة العرض بفوط مطوية مرتبة حسب اللون"
+   }
+  },
+  {
+   "id": "B04",
+   "file": "photos-src/intake/B04.jpg",
+   "source": "Proposal deck s.3",
+   "w": 570,
+   "h": 852,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink jacquard beach towel on a hook beside a straw hat",
+    "ar": "فوطة شاطئ جاكار وردية على شماعة بجانب قبعة قش"
+   }
+  },
+  {
+   "id": "B05",
+   "file": "photos-src/intake/B05.jpg",
+   "source": "Proposal deck s.3",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Red and black beach towel on sand with flip-flops",
+    "ar": "فوطة شاطئ حمراء وسوداء على الرمل مع شبشب"
+   }
+  },
+  {
+   "id": "B06",
+   "file": "photos-src/intake/B06.jpg",
+   "source": "Proposal deck s.3",
+   "w": 550,
+   "h": 822,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue polka-dot beach towel over a rattan chair",
+    "ar": "فوطة شاطئ زرقاء منقطة على كرسي خيزران"
+   }
+  },
+  {
+   "id": "B07",
+   "file": "photos-src/intake/B07.jpg",
+   "source": "Proposal deck s.3",
+   "w": 582,
+   "h": 871,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of purple and white velour",
+    "ar": "قطيفة بنفسجية وبيضاء عن قرب"
+   }
+  },
+  {
+   "id": "B08",
+   "file": "photos-src/intake/B08.jpg",
+   "source": "Proposal deck s.4",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy beach towel with hibiscus flowers on a hook",
+    "ar": "فوطة شاطئ كحلية بزهور الكركديه على شماعة"
+   }
+  },
+  {
+   "id": "B09",
+   "file": "photos-src/intake/B09.jpg",
+   "source": "Proposal deck s.4",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy polka-dot beach towel on sand",
+    "ar": "فوطة شاطئ كحلية منقطة على الرمل"
+   }
+  },
+  {
+   "id": "B10",
+   "file": "photos-src/intake/B10.jpg",
+   "source": "Proposal deck s.4",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Black beach towel with a tree of life on sand",
+    "ar": "فوطة شاطئ سوداء بشجرة الحياة على الرمل"
+   }
+  },
+  {
+   "id": "B11",
+   "file": "photos-src/intake/B11.jpg",
+   "source": "Proposal deck s.4",
+   "w": 549,
+   "h": 822,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Black and pink beach towel with a moon on a rattan chair",
+    "ar": "فوطة شاطئ سوداء ووردية برسم قمر على كرسي خيزران"
+   }
+  },
+  {
+   "id": "B13",
+   "file": "photos-src/intake/B13.jpg",
+   "source": "Proposal deck s.4",
+   "w": 525,
+   "h": 786,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Two beach towels hanging on a rail",
+    "ar": "فوطتا شاطئ معلقتان على حامل"
+   }
+  },
+  {
+   "id": "B14",
+   "file": "photos-src/intake/B14.jpg",
+   "source": "Proposal deck s.4",
+   "w": 620,
+   "h": 928,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of a blue and white diagonal stripe",
+    "ar": "خطوط مائلة زرقاء وبيضاء عن قرب"
+   }
+  },
+  {
+   "id": "B15",
+   "file": "photos-src/intake/B15.jpg",
+   "source": "Proposal deck s.4",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Tribal-print beach towel on a rattan chair",
+    "ar": "فوطة شاطئ بنقوش قبلية على كرسي خيزران"
+   }
+  },
+  {
+   "id": "B16",
+   "file": "photos-src/intake/B16.jpg",
+   "source": "Proposal deck s.5",
+   "w": 498,
+   "h": 744,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Magenta velour towel on a stack of coloured towels",
+    "ar": "فوطة قطيفة أرجوانية فوق كومة فوط ملونة"
+   }
+  },
+  {
+   "id": "B18",
+   "file": "photos-src/intake/B18.jpg",
+   "source": "Proposal deck s.5",
+   "w": 578,
+   "h": 864,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of a pink jacquard weave",
+    "ar": "نسيج جاكار وردي عن قرب"
+   }
+  },
+  {
+   "id": "B19",
+   "file": "photos-src/intake/B19.jpg",
+   "source": "Proposal deck s.5",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue jacquard beach towel on a hook",
+    "ar": "فوطة شاطئ جاكار زرقاء على شماعة"
+   }
+  },
+  {
+   "id": "B21",
+   "file": "photos-src/intake/B21.jpg",
+   "source": "Proposal deck s.6",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy velour beach towel on sand",
+    "ar": "فوطة شاطئ قطيفة كحلية على الرمل"
+   }
+  },
+  {
+   "id": "B22",
+   "file": "photos-src/intake/B22.jpg",
+   "source": "Proposal deck s.6",
+   "w": 527,
+   "h": 788,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue jacquard beach towel on sand with flip-flops",
+    "ar": "فوطة شاطئ جاكار زرقاء على الرمل مع شبشب"
+   }
+  },
+  {
+   "id": "B23",
+   "file": "photos-src/intake/B23.jpg",
+   "source": "Proposal deck s.6",
+   "w": 564,
+   "h": 843,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink and blue velour towels",
+    "ar": "فوط قطيفة وردية وزرقاء"
+   }
+  },
+  {
+   "id": "B24",
+   "file": "photos-src/intake/B24.jpg",
+   "source": "Proposal deck s.6",
+   "w": 551,
+   "h": 824,
+   "use": "thumb",
+   "family": "pareo",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue and white pareo over a rattan chair",
+    "ar": "باريو أزرق وأبيض على كرسي خيزران"
+   }
+  },
+  {
+   "id": "B25",
+   "file": "photos-src/intake/B25.jpg",
+   "source": "Proposal deck s.6",
+   "w": 471,
+   "h": 640,
+   "use": "thumb",
+   "family": "pareo",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink striped pareo in a garden",
+    "ar": "باريو مقلم وردي في حديقة"
+   }
+  },
+  {
+   "id": "B26",
+   "file": "photos-src/intake/B26.jpg",
+   "source": "Proposal deck s.6",
+   "w": 621,
+   "h": 929,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Red velour towel on a bright stack of towels",
+    "ar": "فوطة قطيفة حمراء فوق كومة فوط زاهية"
+   }
+  },
+  {
+   "id": "B27",
+   "file": "photos-src/intake/B27.jpg",
+   "source": "Proposal deck s.6",
+   "w": 540,
+   "h": 807,
+   "use": "thumb",
+   "family": "pareo",
+   "owner": "ours",
+   "alt": {
+    "en": "Teal and sand pareo with a fringe",
+    "ar": "باريو فيروزي ورملي بأطراف معقودة"
+   }
+  },
+  {
+   "id": "B29",
+   "file": "photos-src/intake/B29.jpg",
+   "source": "Proposal deck s.7",
+   "w": 539,
+   "h": 806,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Lilac kitchen towel with a leaf print",
+    "ar": "فوطة مطبخ ليلكية بطبعة أوراق"
+   }
+  },
+  {
+   "id": "B30",
+   "file": "photos-src/intake/B30.jpg",
+   "source": "Proposal deck s.7",
+   "w": 576,
+   "h": 861,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Orange kitchen towel with a coffee print",
+    "ar": "فوطة مطبخ برتقالية بطبعة قهوة"
+   }
+  },
+  {
+   "id": "B31",
+   "file": "photos-src/intake/B31.jpg",
+   "source": "Proposal deck s.8",
+   "w": 530,
+   "h": 792,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Olive terry towel on a folded stack",
+    "ar": "فوطة تيري زيتونية فوق كومة مطوية"
+   }
+  },
+  {
+   "id": "B32",
+   "file": "photos-src/intake/B32.jpg",
+   "source": "Proposal deck s.8",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue terry towel on a hook",
+    "ar": "فوطة تيري زرقاء على شماعة"
+   }
+  },
+  {
+   "id": "B33",
+   "file": "photos-src/intake/B33.jpg",
+   "source": "Proposal deck s.8",
+   "w": 527,
+   "h": 789,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Kitchen towel with a bread print, laid flat",
+    "ar": "فوطة مطبخ بطبعة خبز، مفرودة"
+   }
+  },
+  {
+   "id": "B34",
+   "file": "photos-src/intake/B34.jpg",
+   "source": "Proposal deck s.8",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Grey zebra-print kitchen towel on a hook",
+    "ar": "فوطة مطبخ رمادية بطبعة حمار وحشي على شماعة"
+   }
+  },
+  {
+   "id": "B35",
+   "file": "photos-src/intake/B35.jpg",
+   "source": "Proposal deck s.8",
+   "w": 574,
+   "h": 858,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of blue terry",
+    "ar": "تيري أزرق عن قرب"
+   }
+  },
+  {
+   "id": "B36",
+   "file": "photos-src/intake/B36.jpg",
+   "source": "Proposal deck s.8",
+   "w": 564,
+   "h": 843,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Orange kitchen towel with a lobster",
+    "ar": "فوطة مطبخ برتقالية برسم كركند"
+   }
+  },
+  {
+   "id": "B37",
+   "file": "photos-src/intake/B37.jpg",
+   "source": "Proposal deck s.8",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of an orange butterfly jacquard",
+    "ar": "جاكار برتقالي بفراشات عن قرب"
+   }
+  },
+  {
+   "id": "B38",
+   "file": "photos-src/intake/B38.jpg",
+   "source": "Proposal deck s.9",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Peach terry towel on a hook",
+    "ar": "فوطة تيري خوخية على شماعة"
+   }
+  },
+  {
+   "id": "B39",
+   "file": "photos-src/intake/B39.jpg",
+   "source": "Proposal deck s.9",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy towel under a shelf of folded towels",
+    "ar": "فوطة كحلية تحت رف فوط مطوية"
+   }
+  },
+  {
+   "id": "B40",
+   "file": "photos-src/intake/B40.jpg",
+   "source": "Proposal deck s.9",
+   "w": 533,
+   "h": 798,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Rust jacquard towel on a folded stack",
+    "ar": "فوطة جاكار صدئية فوق كومة مطوية"
+   }
+  },
+  {
+   "id": "B41",
+   "file": "photos-src/intake/B41.jpg",
+   "source": "Proposal deck s.10",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Grey towel with a dotted border",
+    "ar": "فوطة رمادية بحافة منقطة"
+   }
+  },
+  {
+   "id": "B42",
+   "file": "photos-src/intake/B42.jpg",
+   "source": "Proposal deck s.10",
+   "w": 623,
+   "h": 932,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of pale blue terry",
+    "ar": "تيري أزرق فاتح عن قرب"
+   }
+  },
+  {
+   "id": "B43",
+   "file": "photos-src/intake/B43.jpg",
+   "source": "Proposal deck s.10",
+   "w": 554,
+   "h": 828,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Mauve towel under a shelf",
+    "ar": "فوطة بلون الخبيزة تحت رف"
+   }
+  },
+  {
+   "id": "B44",
+   "file": "photos-src/intake/B44.jpg",
+   "source": "Proposal deck s.10",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Orange towel with a Greek-key border",
+    "ar": "فوطة برتقالية بحافة زخرفة يونانية"
+   }
+  },
+  {
+   "id": "B45",
+   "file": "photos-src/intake/B45.jpg",
+   "source": "Proposal deck s.10",
+   "w": 636,
+   "h": 951,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of sand-coloured terry",
+    "ar": "تيري رملي اللون عن قرب"
+   }
+  },
+  {
+   "id": "B46",
+   "file": "photos-src/intake/B46.jpg",
+   "source": "Proposal deck s.10",
+   "w": 627,
+   "h": 938,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of red terry",
+    "ar": "تيري أحمر عن قرب"
+   }
+  },
+  {
+   "id": "B47",
+   "file": "photos-src/intake/B47.jpg",
+   "source": "Proposal deck s.10",
+   "w": 575,
+   "h": 860,
+   "use": "thumb",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Pale pink towel under a shelf",
+    "ar": "فوطة وردية فاتحة تحت رف"
+   }
+  },
+  {
+   "id": "B48",
+   "file": "photos-src/intake/B48.jpg",
+   "source": "Proposal deck s.11",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Kitchen towels with a fish print",
+    "ar": "فوط مطبخ بطبعة أسماك"
+   }
+  },
+  {
+   "id": "B49",
+   "file": "photos-src/intake/B49.jpg",
+   "source": "Proposal deck s.11",
+   "w": 556,
+   "h": 832,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Close-up of green and yellow waffle",
+    "ar": "نسيج وافل أخضر وأصفر عن قرب"
+   }
+  },
+  {
+   "id": "B50",
+   "file": "photos-src/intake/B50.jpg",
+   "source": "Proposal deck s.11",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Red and white check kitchen towel on a hook",
+    "ar": "فوطة مطبخ مربعات حمراء وبيضاء على شماعة"
+   }
+  },
+  {
+   "id": "B51",
+   "file": "photos-src/intake/B51.jpg",
+   "source": "Proposal deck s.12",
+   "w": 568,
+   "h": 849,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy and white check kitchen towel on a hook",
+    "ar": "فوطة مطبخ مربعات كحلية وبيضاء على شماعة"
+   }
+  },
+  {
+   "id": "B54",
+   "file": "photos-src/intake/B54.jpg",
+   "source": "Proposal deck s.12",
+   "w": 591,
+   "h": 884,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Kitchen towel with a fish print on a hook",
+    "ar": "فوطة مطبخ بطبعة أسماك على شماعة"
+   }
+  },
+  {
+   "id": "B55",
+   "file": "photos-src/intake/B55.jpg",
+   "source": "Proposal deck s.12",
+   "w": 517,
+   "h": 774,
+   "use": "thumb",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Blue gingham kitchen towel",
+    "ar": "فوطة مطبخ مربعات زرقاء صغيرة"
+   }
+  },
+  {
+   "id": "B67",
+   "file": "photos-src/intake/B67.jpg",
+   "source": "Proposal deck s.15",
+   "w": 721,
+   "h": 1082,
+   "use": "thumb",
+   "family": "poncho",
+   "owner": "ours",
+   "alt": {
+    "en": "Red velour poncho on a mannequin",
+    "ar": "بونشو قطيفة أحمر على مانيكان"
+   }
+  },
+  {
+   "id": "B68",
+   "file": "photos-src/intake/B68.jpg",
+   "source": "Proposal deck s.15",
+   "w": 1007,
+   "h": 1510,
+   "use": "card",
+   "family": "poncho",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink and cream striped poncho on a mannequin in the showroom",
+    "ar": "بونشو مقلم وردي وكريمي على مانيكان في صالة العرض"
+   }
+  },
+  {
+   "id": "B69",
+   "file": "photos-src/intake/B69.jpg",
+   "source": "Proposal deck s.15",
+   "w": 749,
+   "h": 1124,
+   "use": "thumb",
+   "family": "poncho",
+   "owner": "ours",
+   "alt": {
+    "en": "Red hooded poncho in the showroom",
+    "ar": "بونشو أحمر بغطاء رأس في صالة العرض"
+   }
+  },
+  {
+   "id": "B70",
+   "file": "photos-src/intake/B70.jpg",
+   "source": "Proposal deck s.15",
+   "w": 664,
+   "h": 996,
+   "use": "thumb",
+   "family": "poncho",
+   "owner": "ours",
+   "alt": {
+    "en": "Red poncho with a fringe in the showroom",
+    "ar": "بونشو أحمر بأطراف معقودة في صالة العرض"
+   }
+  },
+  {
+   "id": "B71",
+   "file": "photos-src/intake/B71.jpg",
+   "source": "Proposal deck s.15",
+   "w": 1124,
+   "h": 1685,
+   "use": "card",
+   "family": "poncho",
+   "owner": "ours",
+   "alt": {
+    "en": "Striped poncho on a mannequin, front view",
+    "ar": "بونشو مقلم على مانيكان، من الأمام"
+   }
+  },
+  {
+   "id": "B72",
+   "file": "photos-src/intake/B72.jpg",
+   "source": "Proposal deck s.15",
+   "w": 1124,
+   "h": 1685,
+   "use": "card",
+   "family": "poncho",
+   "owner": "ours",
+   "alt": {
+    "en": "Striped poncho on a mannequin, side view",
+    "ar": "بونشو مقلم على مانيكان، من الجانب"
+   }
+  },
+  {
+   "id": "B74",
+   "file": "photos-src/intake/B74.jpg",
+   "source": "Proposal deck s.16",
+   "w": 410,
+   "h": 615,
+   "use": "thumb",
+   "family": "bathrobe",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy jacquard bathrobe on a mannequin",
+    "ar": "برنس جاكار كحلي على مانيكان"
+   }
+  },
+  {
+   "id": "B76",
+   "file": "photos-src/intake/B76.jpg",
+   "source": "Proposal deck s.16",
+   "w": 572,
+   "h": 855,
+   "use": "thumb",
+   "family": "bathrobe",
+   "owner": "ours",
+   "alt": {
+    "en": "Red and navy geometric bathrobe",
+    "ar": "برنس بزخارف هندسية حمراء وكحلية"
+   }
+  },
+  {
+   "id": "B77",
+   "file": "photos-src/intake/B77.jpg",
+   "source": "Proposal deck s.16",
+   "w": 544,
+   "h": 814,
+   "use": "thumb",
+   "family": "bathrobe",
+   "owner": "ours",
+   "alt": {
+    "en": "Navy and red bathrobe",
+    "ar": "برنس كحلي وأحمر"
+   }
+  },
+  {
+   "id": "B78",
+   "file": "photos-src/intake/B78.jpg",
+   "source": "Proposal deck s.16",
+   "w": 563,
+   "h": 842,
+   "use": "thumb",
+   "family": "bathrobe",
+   "owner": "ours",
+   "alt": {
+    "en": "Grey geometric bathrobe on a hanger",
+    "ar": "برنس رمادي بزخارف هندسية على شماعة"
+   }
+  },
+  {
+   "id": "B79",
+   "file": "photos-src/intake/B79.jpg",
+   "source": "Proposal deck s.16",
+   "w": 569,
+   "h": 850,
+   "use": "thumb",
+   "family": "bathrobe",
+   "owner": "ours",
+   "alt": {
+    "en": "Beige patterned bathrobe on a hanger",
+    "ar": "برنس بيج منقوش على شماعة"
+   }
+  },
+  {
+   "id": "C01",
+   "file": "photos-src/intake/C01.jpg",
+   "source": "Collection PDF p.2",
+   "w": 733,
+   "h": 490,
+   "use": "thumb",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Orange beach towel with a daisy",
+    "ar": "فوطة شاطئ برتقالية برسم زهرة أقحوان"
+   }
+  },
+  {
+   "id": "C03",
+   "file": "photos-src/intake/C03.jpg",
+   "source": "Collection PDF p.3",
+   "w": 1199,
+   "h": 1652,
+   "use": "card",
+   "family": "beach",
+   "owner": "ours",
+   "alt": {
+    "en": "Striped beach towel with a toy sailboat",
+    "ar": "فوطة شاطئ مقلمة مع قارب شراعي لعبة"
+   }
+  },
+  {
+   "id": "C13",
+   "file": "photos-src/intake/C13.jpg",
+   "source": "Collection PDF p.8",
+   "w": 929,
+   "h": 1280,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Rolled towel with a rose border",
+    "ar": "فوطة ملفوفة بحافة ورود"
+   }
+  },
+  {
+   "id": "C14",
+   "file": "photos-src/intake/C14.jpg",
+   "source": "Collection PDF p.8",
+   "w": 853,
+   "h": 1280,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink jacquard towels with a loofah",
+    "ar": "فوط جاكار وردية مع ليفة"
+   }
+  },
+  {
+   "id": "C15",
+   "file": "photos-src/intake/C15.jpg",
+   "source": "Collection PDF p.9",
+   "w": 930,
+   "h": 1280,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "White towel with a green border on a stack of coloured towels",
+    "ar": "فوطة بيضاء بحافة خضراء فوق كومة فوط ملونة"
+   }
+  },
+  {
+   "id": "C16",
+   "file": "photos-src/intake/C16.jpg",
+   "source": "Collection PDF p.9",
+   "w": 835,
+   "h": 1280,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Mustard jacquard towel on a stack in several colours",
+    "ar": "فوطة جاكار خردلية فوق كومة بعدة ألوان"
+   }
+  },
+  {
+   "id": "C17",
+   "file": "photos-src/intake/C17.jpg",
+   "source": "Collection PDF p.10",
+   "w": 1000,
+   "h": 667,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Red bath towels with a circle jacquard",
+    "ar": "فوط حمام حمراء بجاكار دوائر"
+   }
+  },
+  {
+   "id": "C18",
+   "file": "photos-src/intake/C18.jpg",
+   "source": "Collection PDF p.11",
+   "w": 1000,
+   "h": 667,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Beige jacquard towels beside a basin",
+    "ar": "فوط جاكار بيج بجانب حوض"
+   }
+  },
+  {
+   "id": "C19",
+   "file": "photos-src/intake/C19.jpg",
+   "source": "Collection PDF p.12",
+   "w": 1573,
+   "h": 1496,
+   "use": "card",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Check kitchen towels with a cooking pot",
+    "ar": "فوط مطبخ مربعات مع قدر طهي"
+   }
+  },
+  {
+   "id": "C20",
+   "file": "photos-src/intake/C20.jpg",
+   "source": "Collection PDF p.12",
+   "w": 1163,
+   "h": 1649,
+   "use": "card",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Orange kitchen towels hanging",
+    "ar": "فوط مطبخ برتقالية معلقة"
+   }
+  },
+  {
+   "id": "C22",
+   "file": "photos-src/intake/C22.jpg",
+   "source": "Collection PDF p.13",
+   "w": 1104,
+   "h": 1280,
+   "use": "card",
+   "family": "pareo",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink pareo with sunglasses",
+    "ar": "باريو وردي مع نظارة شمسية"
+   }
+  },
+  {
+   "id": "C23",
+   "file": "photos-src/intake/C23.jpg",
+   "source": "Collection PDF p.14",
+   "w": 1131,
+   "h": 1029,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Towels with woven borders carrying the Sehely logo",
+    "ar": "فوط بحواف منسوجة تحمل شعار سهيلي"
+   }
+  },
+  {
+   "id": "C24",
+   "file": "photos-src/intake/C24.jpg",
+   "source": "Collection PDF p.14",
+   "w": 1131,
+   "h": 1029,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Pink bath set",
+    "ar": "طقم حمام وردي"
+   }
+  },
+  {
+   "id": "C25",
+   "file": "photos-src/intake/C25.jpg",
+   "source": "Collection PDF p.15",
+   "w": 1131,
+   "h": 1029,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Grey and pastel towels with lace borders",
+    "ar": "فوط رمادية وبألوان هادئة بحواف دانتيل"
+   }
+  },
+  {
+   "id": "C26",
+   "file": "photos-src/intake/C26.jpg",
+   "source": "Collection PDF p.15",
+   "w": 1131,
+   "h": 1029,
+   "use": "card",
+   "family": "bath",
+   "owner": "ours",
+   "alt": {
+    "en": "Bath set with flowers",
+    "ar": "طقم حمام مع زهور"
+   }
+  },
+  {
+   "id": "C27",
+   "file": "photos-src/intake/C27.jpg",
+   "source": "Collection PDF p.16",
+   "w": 1181,
+   "h": 791,
+   "use": "card",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Yellow jacquard napkin in a table setting",
+    "ar": "مفرش جاكار أصفر على مائدة"
+   }
+  },
+  {
+   "id": "C28",
+   "file": "photos-src/intake/C28.jpg",
+   "source": "Collection PDF p.17",
+   "w": 896,
+   "h": 1280,
+   "use": "card",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Three kitchen towels hanging",
+    "ar": "ثلاث فوط مطبخ معلقة"
+   }
+  },
+  {
+   "id": "C29",
+   "file": "photos-src/intake/C29.jpg",
+   "source": "Collection PDF p.17",
+   "w": 834,
+   "h": 1280,
+   "use": "card",
+   "family": "kitchen",
+   "owner": "ours",
+   "alt": {
+    "en": "Brown and cream kitchen towels hanging",
+    "ar": "فوط مطبخ بنية وكريمية معلقة"
+   }
+  }
+ ]
+}

@@ -4,7 +4,7 @@
 / page_id=16 /about/ 301
 / page_id=24 /about/ 301
 / page_id=22 /contact/ 301
-/ post_type=job /about/ 301
+/ post_type=job /contact/ 301
 / cat=3 /about/ 301
 / post_type=product /products/ 301
 / product=hotel-towels /hotels/ 301
@@ -13,3 +13,7 @@
 / product=beach-towels1 /products/beach-towels/ 301
 / product=kitchen-towels1 /products/kitchen-towels/ 301
 / product=pareo /products/pareo/ 301
+
+# Moved pages (Phase 2)
+/private-label/ /customer-label/ 301
+/ar/private-label/ /ar/customer-label/ 301

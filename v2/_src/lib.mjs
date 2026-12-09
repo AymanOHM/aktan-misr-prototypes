@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { company, certificates, customerLabel, email, directory } from '../../data/index.mjs';
 // Shared layout and helpers for the Aktan Misr static site.
 // Pages are plain functions returning { path, lang, title, description, body, ... }.
 // Run: node v2/_src/build.mjs  (writes HTML into v2/). v2 is the looks-first demo; www/ stays as it was for comparison.
@@ -70,13 +71,37 @@ function preloadTag(pre) {
 
 export const fill = (t) => `<span class="fill">${esc(t)}</span>`;
 
+// ---- Facts from site/data (Phase 2). Missing facts (null) keep their dashed placeholder. ----
+export const tx = (o, lang) => (o == null ? o : typeof o === 'string' ? o : o[lang]);
+export const orFill = (v, label) => (v == null ? fill(label) : v);
+export const num = (n) => Number(n).toLocaleString('en-US');
+// "a, b and c" / "أ، ب وج"
+export function listText(items, lang) {
+  if (items.length < 2) return items.join('');
+  const head = items.slice(0, -1).join(lang === 'ar' ? '، ' : ', ');
+  return lang === 'ar' ? `${head} و${items.at(-1)}` : `${head} and ${items.at(-1)}`;
+}
+export const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const cm = ([w, h], lang) => `${w}×${h} ${lang === 'ar' ? 'سم' : 'cm'}`;
+export const sizeList = (sizes, lang) => `${sizes.map(([w, h]) => `${w}×${h}`).join(lang === 'ar' ? '، ' : ', ')} ${lang === 'ar' ? 'سم' : 'cm'}`;
+// One reference line from the deck: "50×100 cm, 500 g/m², 250 g a piece".
+export const refLine = (r, lang) => (lang === 'ar'
+  ? `${cm(r.size, lang)}، ${r.gsm} جم/م²، ${r.grams} جم للقطعة`
+  : `${cm(r.size, lang)}, ${r.gsm} g/m², ${r.grams} g a piece`);
+export const published = certificates.filter((c) => c.publish);
+export const certText = (lang) => listText(published.map((c) => c.name[lang]), lang);
+// schema.org credentials for the Organization (hasCredential), one per published certificate.
+export const credentialsLd = () => published.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name.en, credentialCategory: 'certificate' }));
+export const mailto = (e) => `<a href="mailto:${e}" dir="ltr">${e}</a>`;
+export const CL = customerLabel;
+
 const NAV = {
   en: [
-    ['/private-label/', 'Private label'], ['/products/', 'Products'], ['/hotels/', 'Hotels'],
+    ['/customer-label/', 'Customer label'], ['/products/', 'Products'], ['/hotels/', 'Hotels'],
     ['/manufacturing/', 'Manufacturing'], ['/quality/', 'Quality'], ['/about/', 'About'],
   ],
   ar: [
-    ['/ar/private-label/', 'العلامة الخاصة'], ['/ar/#products', 'المنتجات'], ['/ar/#mill', 'المصنع'],
+    ['/ar/customer-label/', 'علامة العميل'], ['/ar/#products', 'المنتجات'], ['/ar/#mill', 'المصنع'],
   ],
 };
 
@@ -84,7 +109,7 @@ const T = {
   en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', quoteShort: 'Quote', home: 'Aktan Misr Textile and Dyeing, home', sub: 'Textile &amp; Dyeing, previously Sehely',
     statement: 'Write to export sales about <a href="/quote/">your next order</a>.',
     photos: 'Stand-in photographs', photoNote: 'to be replaced by photographs of the mill', unsplash: 'on Unsplash' },
-  ar: { skip: 'انتقل إلى المحتوى', menu: 'القائمة', quote: 'اطلب عرض سعر', quoteShort: 'عرض سعر', home: 'أكتان مصر للنسيج والصباغة، الصفحة الرئيسية', sub: 'للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً',
+  ar: { skip: 'انتقل إلى المحتوى', menu: 'القائمة', quote: 'اطلب عرض سعر', quoteShort: 'عرض سعر', home: `${company.name.short.ar} للنسيج والصباغة، الصفحة الرئيسية`, sub: 'للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً',
     statement: 'راسل قسم التصدير بشأن <a href="/ar/quote/">طلبيتك القادمة</a>.',
     photos: 'صور مؤقتة', photoNote: 'تُستبدل بصور المصنع', unsplash: 'على Unsplash' },
 };
@@ -103,7 +128,7 @@ function header(page) {
   <div class="container">
     <a class="wordmark" href="${homeHref}" aria-label="${t.home}">
       <img src="/assets/mark.png" width="140" height="128" alt="">
-      <span class="wordmark-name"><b class="wordmark-text">${page.lang === 'ar' ? 'أكتان مصر' : 'AKTAN MISR'}</b><span>${t.sub}</span></span>
+      <span class="wordmark-name"><b class="wordmark-text">${company.name.wordmark[page.lang]}</b><span>${t.sub}</span></span>
     </a>
     ${page.path === homeHref ? `<a class="btn btn--solid bar__quote" href="${quoteHref}" aria-label="${t.quote}">${t.quoteShort}</a>\n    ` : ''}<button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">${t.menu}</button>
     <nav id="site-nav" aria-label="${page.lang === 'ar' ? 'الرئيسية' : 'Main'}">
@@ -128,14 +153,14 @@ function footer(page) {
     <p class="foot__statement">${t.statement}</p>
     <div class="foot__grid">
       <div>
-        <p><b>${en ? 'Aktan Misr Textile &amp; Dyeing S.A.E.' : 'أكتان مصر للنسيج والصباغة ش.م.م'}</b><br>${en ? 'Previously Sehely Textile &amp; Dyeing' : 'سهيلي للنسيج والصباغة سابقاً'}</p>
-        <address>${en ? 'Industrial Zone, El-Mahalla El-Kubra 31911, Egypt' : 'المنطقة الصناعية، المحلة الكبرى 31911، مصر'}<br>${fill(en ? 'export sales email' : 'بريد قسم التصدير')}<br>${fill(en ? 'WhatsApp number' : 'رقم واتساب')}</address>
+        <p><b>${esc(company.name.legal[page.lang])}</b><br>${esc(company.formerLine[page.lang])}</p>
+        <address>${esc(company.address[page.lang])}<br>${mailto(email)}<br>${orFill(directory[0].whatsapp, en ? 'WhatsApp number' : 'رقم واتساب')}</address>
       </div>
-      ${en ? `${foldOpen('buyers', 'Buyers and the mill')}<div><h2>Buyers</h2><ul><li><a href="/private-label/">Private label</a></li><li><a href="/hotels/">Hotels</a></li><li><a href="/distributors/">Distributors</a></li></ul></div>
+      ${en ? `${foldOpen('buyers', 'Buyers and the mill')}<div><h2>Buyers</h2><ul><li><a href="/customer-label/">Customer label</a></li><li><a href="/hotels/">Hotels</a></li><li><a href="/distributors/">Distributors</a></li></ul></div>
       <div><h2>The mill</h2><ul><li><a href="/manufacturing/">Manufacturing</a></li><li><a href="/quality/">Quality</a></li><li><a href="/about/">About</a></li></ul></div></div></div>
-      ${foldOpen('range', 'Range and company')}<div><h2>Range</h2><ul><li><a href="/products/">Products</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
+      ${foldOpen('range', 'Range and company')}<div><h2>Range</h2><ul><li><a href="/products/">Products</a></li><li><a href="/products/ponchos/">Ponchos</a></li><li><a href="/products/ihram/">Ihram</a></li><li><a href="/catalogue/">Catalogue</a></li><li><a href="/quote/">Request a quote</a></li></ul></div>
       <div><h2>Company</h2><ul><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://www.linkedin.com/company/aktan-misr-textile-dyeing-s-a-e-sehely-textile-dyeing/">LinkedIn</a></li></ul></div></div></div>`
-      : `<div><h2>الصفحات</h2><ul><li><a href="/ar/private-label/">العلامة الخاصة</a></li><li><a href="/ar/quote/">اطلب عرض سعر</a></li><li><a href="/" lang="en">English site</a></li></ul></div>`}
+      : `<div><h2>الصفحات</h2><ul><li><a href="/ar/customer-label/">علامة العميل</a></li><li><a href="/ar/products/ihram/">ملابس الإحرام</a></li><li><a href="/ar/quote/">اطلب عرض سعر</a></li><li><a href="/" lang="en">English site</a></li></ul></div>`}
     </div>
     ${credits ? `<p class="credits">${t.photos} (${t.photoNote}): ${credits} ${t.unsplash}.</p>` : ''}
   </div>
