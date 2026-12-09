@@ -35,6 +35,10 @@ export function real(name, alt, { cls = 'ph', eager = false, pos = '', sizes = '
   return `<div class="${cls}" data-photo="${esc(name)}"${tintAttr}><picture><source type="image/avif" srcset="${srcset(name, 'avif')}" sizes="${sizes}"><img src="${dir(name)}${name}-1600.webp" srcset="${srcset(name, 'webp')}" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(alt)}"${eager ? (eager === 'lcp' ? ' fetchpriority="high"' : '') : ' loading="lazy" decoding="async"'}${pos ? ` style="object-position:${pos}"` : ''}></picture></div>`;
 }
 
+// A photo's absolute URL for structured data (JSON-LD is not rewritten by withBase). At launch the site root holds
+// www's img/ (sized photos in img/s/) and v2's own crops and intake photos in img/.
+export const photoUrl = (name) => `${SITE}/img/${COLORS[name].v2 ? '' : 's/'}${name}-1600.webp`;
+
 // One of the ruled intake photos (data/photos.json, made by crops.mjs --intake), with its ledger alt text.
 export const intake = (id, lang, opts) => real(id, ruledPhoto(id).alt[lang], opts);
 

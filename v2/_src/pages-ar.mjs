@@ -1,7 +1,7 @@
 // Arabic pages for Gulf / MENA / Morocco buyers. Draft translation: to be reviewed by a native trade writer.
 // Trade terms chosen for search: فوط / بشاكير (towels), برانس (bathrobes).
 import { real, intake, placeholder, fill, pageHead, newPage, listText, orFill, certText, CL } from './lib.mjs';
-import { quoteForm, heroMosaic, M1_SIZES, millChapter, wovenBand, sehelyStamp, FAMILIES, NEW_LINES, FAM8, weaveText, packingLine, moqTable } from './pages-en.mjs';
+import { quoteForm, heroMosaic, M1_SIZES, millChapter, wovenBand, sehelyStamp, FAMILIES, NEW_LINES, FAM8, weaveText, packingLine, moqTable, ORG, productLd } from './pages-en.mjs';
 import { company, capacity, fibre, weaves as WEAVES, custom, moq, terms, colourCopy, families as DATA } from '../../data/index.mjs';
 
 // Card alt text for the Arabic home, in the English order; names and weaves come from site/data, photos are shared.
@@ -20,7 +20,7 @@ export function pages() {
   {
     const p = newPage({ path: '/ar/', lang: 'ar', nav: '/ar/', title: `مصنع فوط مصري لعلامتك التجارية | ${NAME}`,
       description: 'مصنع فوط وبرانس من القطن 100% في المحلة الكبرى منذ 1956. ننسج ونصبغ ونجهّز باسم علامتك التجارية للتصدير.',
-      alternates: { en: '/' }, preload: ['c-chef', M1_SIZES], css: ['/assets/scroll.css'] });
+      alternates: { en: '/' }, ld: ORG, preload: ['c-chef', M1_SIZES], css: ['/assets/scroll.css'] });
     p.body = `
 <section class="hero hero--mosaic" aria-labelledby="hero-h">
   <div class="container grid">
@@ -155,7 +155,8 @@ ${wovenBand('ar')}
     const f = DATA.find((d) => d.key === 'ihram');
     const p = newPage({ path: '/ar/products/ihram/', lang: 'ar', nav: '/ar/#products', title: `ملابس الإحرام من القطن 100% | ${NAME}`,
       description: 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك في مصنع متكامل بالمحلة الكبرى. الحد الأدنى 500 طقم لكل تصميم.',
-      alternates: { en: '/products/ihram/' }, crumbs: [['الرئيسية', '/ar/'], ['المنتجات', '/ar/#products'], [f.name.ar, '/ar/products/ihram/']] });
+      alternates: { en: '/products/ihram/' },
+      ld: productLd({ name: f.name.ar, description: 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك.', path: '/ar/products/ihram/', category: 'ملابس الإحرام' }, 'ar'), crumbs: [['الرئيسية', '/ar/'], ['المنتجات', '/ar/#products'], [f.name.ar, '/ar/products/ihram/']] });
     p.body = `${pageHead(f.name.ar, 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك.', p.crumbs)}
 <section class="s-s" aria-labelledby="sp-h">
   <div class="container split">

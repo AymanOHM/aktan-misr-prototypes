@@ -1,4 +1,4 @@
-import { intake, placeholder, real, fill, pageHead, newPage, SITE, esc, swatch, tx, orFill, num, listText, sentence, cm, sizeList, refLine, published, certText, credentialsLd, mailto, CL } from './lib.mjs';
+import { intake, placeholder, photoUrl, real, fill, pageHead, newPage, SITE, esc, swatch, tx, orFill, num, listText, sentence, cm, sizeList, refLine, published, certText, credentialsLd, mailto, CL } from './lib.mjs';
 import { company, capacity, departments, people, fibre, weaves as WEAVES, colouring, custom, packing, families as DATA, moq, terms, email, phones, directory, hours, visits, colourCopy } from '../../data/index.mjs';
 
 // Product families: facts from site/data (ruled ledger); the photos and buyer lines are v2's own.
@@ -139,9 +139,17 @@ export function millChapter(lang) {
 </section>`;
 }
 
-// Organization data: CO1–CO14, CE1–CE5 (hasCredential), PE5.
+// Organization data: CO1–CO14, CE1–CE5 (hasCredential), PE5. Product data points at it by @id.
+export const ORG_ID = SITE + '/#organization';
+// Product data for one line (EN or AR). No offers: prices are quoted per order, so these are plain schema.org
+// Product items, not merchant listings.
+export function productLd({ name, description, path, image, category }, lang = 'en') {
+  return { '@context': 'https://schema.org', '@type': 'Product', name, description, url: SITE + path, ...(image ? { image } : {}),
+    category, material: lang === 'ar' ? fibre.ar : sentence(fibre.en), countryOfOrigin: { '@type': 'Country', name: lang === 'ar' ? 'مصر' : 'Egypt' },
+    manufacturer: { '@type': 'Organization', '@id': ORG_ID, name: company.name.legal.en, url: SITE + '/' } };
+}
 export const ORG = {
-  '@context': 'https://schema.org', '@type': 'Organization', name: company.name.legal.en, alternateName: [company.name.short.en, company.name.short.ar, company.formerName.en, 'Sehely Textile'],
+  '@context': 'https://schema.org', '@type': 'Organization', '@id': ORG_ID, name: company.name.legal.en, alternateName: [company.name.short.en, company.name.short.ar, company.formerName.en, 'Sehely Textile'],
   url: SITE + '/', logo: SITE + '/assets/mark.png', foundingDate: String(company.founded),
   founder: { '@type': 'Person', name: company.founder.en },
   address: { '@type': 'PostalAddress', streetAddress: `Industrial Zone, ${company.address.street}`, addressLocality: company.address.locality, postalCode: company.address.postalCode, addressCountry: company.address.country },
@@ -168,6 +176,9 @@ export function evidenceRows(full) {
 }
 
 const ALL_PRODUCTS = [...FAMILIES, ...NEW_LINES];
+const CATEGORY = { bathrobes: 'Bathrobes', pareo: 'Pareo', poncho: 'Ponchos', ihram: 'Ihram garments' };
+// "Bath and face towels" -> "Bath and Face Towels" for titles.
+const titleCase = (s) => s.replace(/\b([a-z])(\w*)/g, (m, a, b) => (/^(and|in|of|or|for|from)$/.test(m) ? m : a.toUpperCase() + b));
 // The eight-card grid: four across on wide screens (styles.css, .families--8).
 export const FAM8 = '(min-width: 90rem) 330px, (min-width: 60rem) 23vw, 50vw';
 const allWeaves = Object.keys(WEAVES);
@@ -253,7 +264,7 @@ ${wovenBand('en')}
   // ---------------- CUSTOMER LABEL (was /private-label/, PR18) ----------------
   {
     const p = newPage({ path: CL.path.en, lang: 'en', nav: CL.path.en, title: 'Customer Label Towels from an Egyptian Mill | Aktan Misr',
-      description: 'Customer-label (private label) towels and bathrobes in 100% cotton from a vertical mill in Egypt: your design, colour, label and packing. See how it works and request a quote.',
+      description: 'Customer-label (private label) towels and bathrobes in 100% cotton from a vertical mill in Egypt: your design, colour, label and packing.',
       alternates: { ar: CL.path.ar }, crumbs: [['Home', '/'], ['Customer label', CL.path.en]] });
     p.body = `${pageHead('Towels under your label', `Towels and bathrobes made to your brief, woven, dyed and packed in our own mill. ${CL.alsoCalled.en}`, p.crumbs)}
 
@@ -326,7 +337,7 @@ ${wovenBand('en')}
   // ---------------- PRODUCTS ----------------
   {
     const p = newPage({ path: '/products/', lang: 'en', nav: '/products/', title: '100% Cotton Towels and Bathrobes: the Range | Aktan Misr',
-      description: 'Towels and bathrobes in 100% cotton from an Egyptian mill: bath, face and hand towels, bathrobes, hotel, kitchen and beach towels, pareo, ponchos and Ihram. Made to your design, colour and label.',
+      description: 'Towels and bathrobes in 100% cotton from an Egyptian mill: bath, hotel, kitchen and beach towels, bathrobes, pareo, ponchos and Ihram, to your design.',
       crumbs: [['Home', '/'], ['Products', '/products/']] });
     p.body = `${pageHead('Eight families, one cotton', `Every family is ${fibre.en} and takes your design, colour and label. ${custom.en}.`, p.crumbs)}
 <section class="s-s" aria-labelledby="fam-h">
@@ -353,7 +364,7 @@ ${wovenBand('en')}
   // ---------------- PRODUCT DETAIL PAGES ----------------
   for (const f of [...FAMILIES.filter((x) => !x.href), ...NEW_LINES]) {
     const path = `/products/${f.slug}/`;
-    const p = newPage({ path, lang: 'en', nav: '/products/', title: `${f.name} in 100% Cotton from Egypt | Aktan Misr`,
+    const p = newPage({ path, lang: 'en', nav: '/products/', title: `${titleCase(f.name)} in 100% Cotton from Egypt | Aktan Misr`, ld: productLd({ name: f.name, description: f.lead, path, category: CATEGORY[f.d.key] || 'Towels', image: f.page ? photoUrl(f.page[0]) : f.intake ? photoUrl(f.intake[0]) : undefined }),
       description: `${f.lead} Made by a vertical mill in El-Mahalla El-Kubra, Egypt.`,
       alternates: f.ar ? { ar: f.ar } : {}, crumbs: [['Home', '/'], ['Products', '/products/'], [f.name, path]] });
     const rows = specRows(f.d, f.extra);
@@ -398,7 +409,8 @@ ${wovenBand('en')}
     const h = data('hotel-towels');
     const p = newPage({ path: '/hotels/', lang: 'en', nav: '/hotels/', title: 'Hotel Towels Supplier in Egypt, 100% Cotton | Aktan Misr',
       description: 'Hotel towels and bathrobes in 100% cotton, white or dyed to your house colours, double stitched for laundering. Direct from a mill in El-Mahalla El-Kubra.',
-      crumbs: [['Home', '/'], ['Hotels', '/hotels/']] });
+      crumbs: [['Home', '/'], ['Hotels', '/hotels/']],
+      ld: productLd({ name: 'Hotel towels', description: 'Hotel towels and bathrobes in 100% cotton, white or dyed to your house colours, double stitched for laundering.', path: '/hotels/', category: 'Towels', image: photoUrl('stock-hotel-jacquard') }) });
     p.body = `${pageHead('Hotel towels from the mill', 'White or house-colour towels and robes, double stitched to last through laundering.', p.crumbs)}
 <section class="s-s" aria-labelledby="ht-h">
   <div class="container split">
@@ -433,7 +445,7 @@ ${wovenBand('en')}
 
   // ---------------- DISTRIBUTORS ----------------
   {
-    const p = newPage({ path: '/distributors/', lang: 'en', nav: '', title: 'Wholesale Towels from an Egyptian Mill, for Distributors | Aktan Misr',
+    const p = newPage({ path: '/distributors/', lang: 'en', nav: '', title: 'Wholesale Towels for Distributors, from Egypt | Aktan Misr',
       description: 'Wholesale 100% cotton towels, bathrobes, kitchen and beach towels for distributors: catalogue lines or your own, in volume, from one mill in Egypt.',
       crumbs: [['Home', '/'], ['Distributors', '/distributors/']] });
     p.body = `${pageHead('Wholesale towels for distributors', 'Catalogue lines or your own, in volume, from one mill.', p.crumbs)}
@@ -461,7 +473,7 @@ ${wovenBand('en')}
   // ---------------- MANUFACTURING ----------------
   {
     const p = newPage({ path: '/manufacturing/', lang: 'en', nav: '/manufacturing/', title: 'Egyptian Towel Factory: How Our Towels Are Made | Aktan Misr',
-      description: 'From yarn to packed carton in one mill in El-Mahalla El-Kubra: our own dye house, warping, 68 jacquard looms, shearing, pre-washing, sewing, inspection and packing.',
+      description: `From yarn to packed carton in one mill in El-Mahalla El-Kubra: our own dye house, warping, ${capacity.looms.value} jacquard looms, shearing, washing, sewing and packing.`,
       crumbs: [['Home', '/'], ['Manufacturing', '/manufacturing/']] });
     // One department per row, in the mill's own order (CA6): a large photo, and beside it the text and spec rows in a
     // sticky column. The photo is the department's first ruled factory photo (data/company.mjs, departments).
@@ -489,7 +501,7 @@ ${departments.map((d, i) => stage(i + 1, d, d.name.en, d.line.en, FACTS[d.key]))
   // ---------------- QUALITY ----------------
   {
     const p = newPage({ path: '/quality/', lang: 'en', nav: '/quality/', title: 'Quality and Certificates: Towels from Egypt | Aktan Misr',
-      description: `Certificates held by the Aktan Misr mill (${certText('en')}), our own lab and colour control, and the test results we are preparing to publish.`,
+      description: `Aktan Misr mill certificates: ${certText('en')}. Our own lab and colour control.`,
       ld: { ...ORG }, crumbs: [['Home', '/'], ['Quality', '/quality/']] });
     p.body = `${pageHead('The evidence buyers ask for', 'What we can show today, and what we are preparing to publish. We list nothing we cannot back.', p.crumbs)}
 <section class="s-s" aria-labelledby="cert-h">
@@ -563,7 +575,7 @@ ${departments.map((d, i) => stage(i + 1, d, d.name.en, d.line.en, FACTS[d.key]))
 
   // ---------------- QUOTE ----------------
   {
-    const p = newPage({ path: '/quote/', lang: 'en', nav: '/quote/', title: 'Request a Quote | Aktan Misr', description: 'Build a specification for towels, bathrobes, pareo, ponchos or Ihram in 100% cotton and send it to export sales.',
+    const p = newPage({ path: '/quote/', lang: 'en', nav: '/quote/', title: 'Request a Towel Quote from the Mill | Aktan Misr', description: 'Build a specification for towels, bathrobes, pareo, ponchos or Ihram in 100% cotton and send it to export sales.',
       alternates: { ar: '/ar/quote/' }, crumbs: [['Home', '/'], ['Request a quote', '/quote/']] });
     p.body = `${pageHead('Request a quote', `Choose what you need; the specification fills in as you go. Export sales replies by email. ${terms.samples.en}.`, p.crumbs)}
 <section class="s-s" aria-label="Quote request">
@@ -606,7 +618,7 @@ ${departments.map((d, i) => stage(i + 1, d, d.name.en, d.line.en, FACTS[d.key]))
 
   // ---------------- PRIVACY ----------------
   {
-    const p = newPage({ path: '/privacy/', lang: 'en', nav: '', title: 'Privacy | Aktan Misr', description: 'How Aktan Misr handles the details you send through the quote form.', crumbs: [['Home', '/'], ['Privacy', '/privacy/']] });
+    const p = newPage({ path: '/privacy/', lang: 'en', nav: '', title: 'Privacy Policy | Aktan Misr', description: 'How Aktan Misr handles the details you send through the quote form.', crumbs: [['Home', '/'], ['Privacy', '/privacy/']] });
     p.body = `${pageHead('Privacy', 'Draft for review before launch.', p.crumbs)}
 <section class="s-s"><div class="container prose">
   <p>${fill('Privacy notice to be written and approved by the company before launch: controller details, what the quote form collects, why, how long it is kept, who receives it, and how to ask for deletion.')}</p>
