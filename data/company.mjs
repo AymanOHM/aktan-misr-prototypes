@@ -73,7 +73,7 @@ export const capacity = {
 
 // CA6: the mill's own order. One line each from the 2026 profile deck (s.6–s.11); CA10 adds the confection detail.
 export const departments = [
-  { key: 'dyeing', photo: ['A08', 'A09', 'A07'],
+  { key: 'dyeing', photo: ['A09', 'A08', 'A07'], // A09 first: A08 is the lab sample dyer, not the dye house
     name: { en: 'Dye house', ar: 'المصبغة' },
     line: { en: 'Yarn and fabric dyeing in a 2,000 m² dye house: 15 tons a day, 200 kg to 1 ton a batch, with our own lab and colour control.',
             ar: 'صباغة الغزل والقماش في مصبغة مساحتها 2,000 م²: 15 طناً يومياً، من 200 كجم إلى طن للدفعة، مع معمل خاص ومراقبة للألوان.' } },
@@ -81,7 +81,7 @@ export const departments = [
     name: { en: 'Warping', ar: 'التسدية' },
     line: { en: 'Yarns are prepared and arranged for the loom to the fabric specification, so every beam is consistent.',
             ar: 'تُجهّز الخيوط وتُرتّب للنول حسب مواصفات القماش، لتأتي كل مطواة متسقة.' } },
-  { key: 'weaving', photo: ['A14', 'A15', 'A13', 'A05'],
+  { key: 'weaving', photo: ['A15', 'A14', 'A13', 'A05'], // A15 first: the brighter loom close-up
     name: { en: 'Weaving', ar: 'النسيج' },
     line: { en: '68 jacquard looms weave your own designs, with about 10 tons a day of weaving capacity.',
             ar: '68 نول جاكار تنسج تصاميمك الخاصة، بطاقة نسيج تبلغ نحو 10 أطنان يومياً.' } },

@@ -4,6 +4,7 @@
 // Boxes are in pixels of the source's 1600 px file. A crop is never upscaled: its largest file is the
 // crop's own width, so a slot wider than that must take a looser crop. Sharp 2x crops need the originals.
 // Image work runs in Pillow (python3), which the build container already has; no npm dependency.
+// node v2/_src/crops.mjs --intake  converts the ruled intake photos (photos-src/intake, git-ignored) the same way.
 // node v2/_src/crops.mjs --swatch  re-samples the swatch colour (`cloth`) of every photo in colors.json.
 // The swatch is the photo's dominant cloth colour, not its average: a manual `tint` ({hue, chroma, light})
 // on an entry overrides it, and survives both re-crops and re-sampling.
@@ -37,7 +38,7 @@ export const CROPS = {
 
 const PY = String.raw`
 import sys, json, math
-from PIL import Image
+from PIL import Image, ImageOps
 job = json.load(sys.stdin)
 def oklch(rgb):
     def lin(c):
@@ -71,11 +72,8 @@ def cloth(im):
 out = {}
 for name, path in job.get('swatch', {}).items():
     out[name] = {'cloth': cloth(Image.open(path).convert('RGB'))}
-for name, c in job.get('crops', {}).items():
-    x, y, w, h = c['box']
-    src = Image.open(job['src'] + c['of'] + '-1600.webp').convert('RGB')
-    if x + w > src.width or y + h > src.height: raise SystemExit(f'{name}: box outside {c["of"]} ({src.width}x{src.height})')
-    im = src.crop((x, y, x + w, y + h))
+def save(name, im):
+    w, h = im.size
     widths = [min(800, w), min(1600, w)]
     for slot, width in zip((800, 1600), widths):
         r = im if width == w else im.resize((width, round(h * width / w)), Image.LANCZOS)
@@ -83,7 +81,14 @@ for name, c in job.get('crops', {}).items():
         r.save(f"{job['out']}{name}-{slot}.avif", quality=62, speed=4)
     small = im.resize((64, max(1, round(64 * h / w))))
     L, C, H = oklch(tuple(sum(p[i] for p in small.getdata()) / (small.width * small.height) for i in range(3)))
-    out[name] = {'w': w, 'h': h, 'widths': widths, 'hue': round(H), 'chroma': round(C, 3), 'light': round(L, 3), 'cloth': cloth(im)}
+    return {'w': w, 'h': h, 'widths': widths, 'hue': round(H), 'chroma': round(C, 3), 'light': round(L, 3), 'cloth': cloth(im)}
+for name, path in job.get('intake', {}).items():
+    out[name] = save(name, ImageOps.exif_transpose(Image.open(path)).convert('RGB'))
+for name, c in job.get('crops', {}).items():
+    x, y, w, h = c['box']
+    src = Image.open(job['src'] + c['of'] + '-1600.webp').convert('RGB')
+    if x + w > src.width or y + h > src.height: raise SystemExit(f'{name}: box outside {c["of"]} ({src.width}x{src.height})')
+    out[name] = save(name, src.crop((x, y, x + w, y + h)))
 print(json.dumps(out))
 `;
 
@@ -92,7 +97,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = here('../img/colors.json');
   const colors = JSON.parse(readFileSync(file, 'utf8'));
   const run = (job) => {
-    const r = spawnSync('python3', ['-I', '-c', PY], { input: JSON.stringify({ src: here('../../www/img/s/'), out: here('../img/'), ...job }), encoding: 'utf8', maxBuffer: 1 << 24 });
+    const r = spawnSync(process.env.PYTHON || 'python3', ['-I', '-c', PY], { input: JSON.stringify({ src: here('../../www/img/s/'), out: here('../img/'), ...job }), encoding: 'utf8', maxBuffer: 1 << 24 });
     if (r.status) { process.stderr.write(r.stderr || r.stdout); process.exit(1); }
     return JSON.parse(r.stdout);
   };
@@ -101,6 +106,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const made = run({ swatch });
     for (const [n, m] of Object.entries(made)) colors[n].cloth = m.cloth;
     console.log(`sampled ${Object.keys(made).length} swatch colours`);
+  } else if (process.argv[2] === '--intake') {
+    // The ruled intake photos (data/photos.json, use hero or card) at their own size: no crop, never upscaled.
+    // Named by their ledger ID (A09, B71, ...). Thumbs, logos and dropped photos are not made.
+    const ruled = JSON.parse(readFileSync(here('../../data/photos.json'), 'utf8')).photos.filter((p) => p.use === 'hero' || p.use === 'card');
+    const made = run({ intake: Object.fromEntries(ruled.map((p) => [p.id, here('../../' + p.file)])) });
+    for (const [n, m] of Object.entries(made)) colors[n] = { ...m, ...(colors[n]?.tint ? { tint: colors[n].tint } : {}), intake: true, v2: true };
+    console.log(`converted ${Object.keys(made).length}: ${Object.entries(made).map(([n, m]) => `${n} ${m.widths.join('/')}`).join(', ')}`);
   } else {
     const only = process.argv.slice(2);
     const crops = Object.fromEntries(Object.entries(CROPS).filter(([n]) => !only.length || only.includes(n)));

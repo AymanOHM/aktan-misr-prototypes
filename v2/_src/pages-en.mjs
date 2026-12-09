@@ -1,4 +1,4 @@
-import { pic, real, fill, pageHead, newPage, SITE, esc, swatch, tx, orFill, num, listText, sentence, cm, sizeList, refLine, published, certText, credentialsLd, mailto, CL } from './lib.mjs';
+import { intake, placeholder, real, fill, pageHead, newPage, SITE, esc, swatch, tx, orFill, num, listText, sentence, cm, sizeList, refLine, published, certText, credentialsLd, mailto, CL } from './lib.mjs';
 import { company, capacity, departments, people, fibre, weaves as WEAVES, colouring, custom, packing, families as DATA, moq, terms, email, phones, directory, hours, visits, colourCopy } from '../../data/index.mjs';
 
 // Product families: facts from site/data (ruled ledger); the photos and buyer lines are v2's own.
@@ -53,17 +53,21 @@ export const FAMILIES = [
     extra: [['Finish', fill('fringe and hem options')]] },
 ];
 for (const f of FAMILIES) f.weaves = weaveText(f.d.weaves, 'en');
-// The new lines (PR10, PR11): no card photos yet (the poncho photos come in the photos stage; Ihram has none: Q12).
+// The extra lines (PR10, PR11): long-standing products, new only to the site. They sit in the range grids with the six
+// families. Ponchos: the three showroom shots (B71 on the card and page, B68 and B72 below it). Ihram has no photo yet
+// (Q13), so its card and page show a marked placeholder tile.
 export const NEW_LINES = [
-  { slug: 'ponchos', d: data('poncho'), name: 'Ponchos', for: 'Retail brands, resorts',
+  { slug: 'ponchos', d: data('poncho'), name: 'Ponchos', for: 'Retail brands, resorts', intake: ['B71', '50% 25%'], views: [['B68', '50% 25%'], ['B72', '50% 20%']],
     lead: 'Ponchos in 100% cotton, made to order in your design and colours.' },
-  { slug: 'ihram', d: data('ihram'), name: 'Ihram', for: 'Distributors, Hajj and Umrah suppliers', ar: '/ar/products/ihram/',
+  { slug: 'ihram', d: data('ihram'), name: 'Ihram', for: 'Distributors, Hajj and Umrah suppliers', ar: '/ar/products/ihram/', placeholder: true,
     lead: 'Ihram sets in 100% cotton for Hajj and Umrah, made to your specification.',
     extra: [['Pieces per set', fill('to confirm')]] },
 ];
 for (const f of NEW_LINES) f.weaves = f.d.madeToOrder ? f.d.madeToOrder.en : 'To your specification';
 // Each card carries its cloth's swatch, shown only on hover (styles.css, "family cards").
-const famCard = (f, sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw') => real(f.card[0], f.card[1], { pos: f.card[2], sizes, tint: true });
+const famCard = (f, sizes = '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw') => (f.card
+  ? real(f.card[0], f.card[1], { pos: f.card[2], sizes, tint: true })
+  : f.intake ? intake(f.intake[0], 'en', { pos: f.intake[1], sizes, tint: true }) : placeholder('en', f.name));
 export { famCard };
 // Home hero: three close crops of woven cloth from the newer shoot, all in its bright kitchen light.
 // One swatch for the group: the chef towel's orange.
@@ -81,8 +85,9 @@ export const heroMosaic = (alts) => `<div class="hero__mosaic" data-tint="${swat
     </div>`;
 export const famHref = (f) => f.href || `/products/${f.slug}/`;
 
-// The mill chapter: four steps held on the teal band while the photos change (scroll.css). The photos are
-// cloth crops that stand for each step until the factory shoot replaces them. Below 60rem the band is a plain
+// The mill chapter: four steps held on the teal band while the photos change (scroll.css). The photos are the
+// mill's own: the dye house, a loom and the hemming line from the 2026 profile deck (intake A09, A15, A24), and a
+// packed gift stack from the product shoot. The professional factory shoot replaces them when it comes. Below 60rem the band is a plain
 // list and each step shows its own photo (the held stage's photos are not loaded there).
 // 1956 with the old Sehely mark beside it, in one ink, as a heritage stamp (the alpha of the old logo, used as a mask).
 export const sehelyStamp = (lang) => `<span class="stamp" role="img" aria-label="${lang === 'ar' ? 'شعار سهيلي للنسيج، الاسم الذي عُرف به المصنع لعقود' : 'The Sehely Textile mark, the name the mill went by for decades'}"></span>`;
@@ -110,7 +115,7 @@ const CHAPTER = {
     more: '<a class="link" href="/manufacturing/" lang="en" hreflang="en">Manufacturing (English)</a>',
     steps: [['الصباغة', `صباغة الغزل أو القماش في مصبغتنا التي تبلغ مساحتها ${num(capacity.dyeHouse.areaM2)} م²، بطاقة ${capacity.dyeHouse.tonsPerDay} طناً يومياً.`], ['النسيج', `${capacity.looms.value} نول جاكار: ${weaveText(ALL_WEAVES, 'ar')}.`], ['التجهيز', 'قص الوبر والغسيل والخياطة والتقفيل.'], ['التغليف', 'فحص وتغليف وشحن إليك مباشرة.']] },
 };
-const CHAPTER_PICS = [['c-dye-stack', '50% 70%'], ['c-palm', '50% 45%'], ['pareo-lilac-fringe', '50% 60%'], ['c-banded-stack', '45% 40%']];
+const CHAPTER_PICS = [['A09', '50% 50%'], ['A15', '50% 50%'], ['A24', '50% 60%'], ['c-banded-stack', '45% 40%']];
 export function millChapter(lang) {
   const t = CHAPTER[lang];
   return `<section id="mill" class="band chapter" aria-labelledby="mill-h" data-chapter>
@@ -163,6 +168,8 @@ export function evidenceRows(full) {
 }
 
 const ALL_PRODUCTS = [...FAMILIES, ...NEW_LINES];
+// The eight-card grid: four across on wide screens (styles.css, .families--8).
+export const FAM8 = '(min-width: 90rem) 330px, (min-width: 60rem) 23vw, 50vw';
 const allWeaves = Object.keys(WEAVES);
 
 export function pages() {
@@ -205,11 +212,10 @@ ${millChapter('en')}
 
 <section aria-labelledby="range-h">
   <div class="container">
-    <div class="head head--split"><h2 id="range-h">Six families to start from</h2><p class="lead">Each one takes your design, colour and label.</p></div>
-    <div class="families">
-      ${FAMILIES.map((f) => `<a href="${famHref(f)}">${famCard(f)}<h3>${f.name}</h3><p>${f.weaves}</p></a>`).join('\n      ')}
+    <div class="head head--split"><h2 id="range-h">Eight families to start from</h2><p class="lead">Each one takes your design, colour and label.</p></div>
+    <div class="families families--8">
+      ${ALL_PRODUCTS.map((f) => `<a href="${famHref(f)}">${famCard(f, FAM8)}<h3>${f.name}</h3><p>${f.weaves}</p></a>`).join('\n      ')}
     </div>
-    <p style="margin-top: var(--space-xl)">New to the range: <a class="link" href="/products/ponchos/">Ponchos</a> and <a class="link" href="/products/ihram/">Ihram</a></p>
   </div>
 </section>
 
@@ -322,12 +328,12 @@ ${wovenBand('en')}
     const p = newPage({ path: '/products/', lang: 'en', nav: '/products/', title: '100% Cotton Towels and Bathrobes: the Range | Aktan Misr',
       description: 'Towels and bathrobes in 100% cotton from an Egyptian mill: bath, face and hand towels, bathrobes, hotel, kitchen and beach towels, pareo, ponchos and Ihram. Made to your design, colour and label.',
       crumbs: [['Home', '/'], ['Products', '/products/']] });
-    p.body = `${pageHead('Six families, one cotton', `Every family is ${fibre.en} and takes your design, colour and label. ${custom.en}.`, p.crumbs)}
+    p.body = `${pageHead('Eight families, one cotton', `Every family is ${fibre.en} and takes your design, colour and label. ${custom.en}.`, p.crumbs)}
 <section class="s-s" aria-labelledby="fam-h">
   <div class="container">
     <h2 id="fam-h" class="visually-hidden">Product families</h2>
-    <div class="families">
-      ${FAMILIES.map((f) => `<a href="${famHref(f)}">${famCard(f)}<h3>${f.name}</h3><p>${f.weaves}</p></a>`).join('\n      ')}
+    <div class="families families--8">
+      ${ALL_PRODUCTS.map((f) => `<a href="${famHref(f)}">${famCard(f, FAM8)}<h3>${f.name}</h3><p>${f.weaves}</p></a>`).join('\n      ')}
     </div>
   </div>
 </section>
@@ -355,17 +361,27 @@ ${wovenBand('en')}
       ${ruled(rows)}
       ${f.d.moq.includes('byWidth') ? `<h3 style="margin-top: var(--space-xl)">Minimum order by towel width</h3>${moqTable('en')}` : ''}
       <div class="actions">${quoteCta('product=' + f.d.key, `Request a quote for ${f.name.toLowerCase()}`)}<a class="link" href="${CL.path.en}">How customer label works</a></div>`;
+    const lead = f.page ? real(f.page[0], f.page[1], { pos: f.page[2], eager: 'lcp', tint: true })
+      : f.intake ? intake(f.intake[0], 'en', { pos: f.intake[1], eager: 'lcp', tint: true })
+      : f.placeholder ? placeholder('en', f.name) : '';
     p.body = `${pageHead(f.name, f.lead, p.crumbs)}
 <section class="s-s" aria-labelledby="sp-h">
-  ${f.page ? `<div class="container split">
-    ${real(f.page[0], f.page[1], { pos: f.page[2], eager: 'lcp', tint: true })}
+  ${lead ? `<div class="container split">
+    ${lead}
     <div>
       ${spec}
     </div>
   </div>` : `<div class="container"><div class="spec-solo">
       ${spec}
   </div></div>`}
-</section>
+</section>${f.views ? `
+<section aria-label="${f.name}: more views">
+  <div class="container">
+    <div class="pair">
+      ${f.views.map(([id, pos]) => intake(id, 'en', { pos, sizes: '(min-width: 90rem) 640px, 50vw' })).join('\n      ')}
+    </div>
+  </div>
+</section>` : ''}
 <section aria-labelledby="more-h">
   <div class="container">
     <div class="head"><h2 id="more-h">Other families</h2></div>
@@ -427,7 +443,7 @@ ${wovenBand('en')}
     <div>
       <h2 id="ds-h">What distributors get</h2>
       <dl class="ruled" style="margin-top: var(--space-lg)">
-        <div><dt>Range</dt><dd>Six families across bath, hotel, kitchen and beach, plus ponchos and Ihram</dd></div>
+        <div><dt>Range</dt><dd>Eight families: bath and face, bathrobes, hotel, kitchen and beach towels, pareo, ponchos and Ihram</dd></div>
         <div><dt>Lines</dt><dd>Our catalogue designs, or your own</dd></div>
         <div><dt>Volume</dt><dd>${capacity.weaving.en}; ${capacity.dyeHouse.en.charAt(0).toLowerCase() + capacity.dyeHouse.en.slice(1)}</dd></div>
         <div><dt>Minimum order</dt><dd>By towel width, from ${num(moq.byWidth.rows.at(-1).pieces)} to ${num(moq.byWidth.rows[0].pieces)} pieces</dd></div>
@@ -448,23 +464,15 @@ ${wovenBand('en')}
       description: 'From yarn to packed carton in one mill in El-Mahalla El-Kubra: our own dye house, warping, 68 jacquard looms, shearing, pre-washing, sewing, inspection and packing.',
       crumbs: [['Home', '/'], ['Manufacturing', '/manufacturing/']] });
     // One department per row, in the mill's own order (CA6): a large photo, and beside it the text and spec rows in a
-    // sticky column. Stand-ins (Unsplash) and the mill's cloth crops until the factory photos come in (next stage).
-    const photo = (img, alt, brief) => (brief ? pic(p, img, alt, brief, { cls: 'ph stage__pic' }) : real(img, alt, { cls: 'ph stage__pic', sizes: '(min-width: 90rem) 760px, (min-width: 60rem) 55vw, 100vw' }));
-    const stage = (n, [img, alt, brief], h, text, facts) => `
+    // sticky column. The photo is the department's first ruled factory photo (data/company.mjs, departments).
+    const stage = (n, d, h, text, facts) => `
 <section class="stage${n === 1 ? ' s-s' : ''}" aria-labelledby="m${n}-h">
   <div class="container stage__row">
-    ${photo(img, alt, brief)}
+    ${intake(d.photo[0], 'en', { cls: 'ph stage__pic', pos: POS[d.key] || '50% 50%', sizes: '(min-width: 90rem) 760px, (min-width: 60rem) 55vw, 100vw', eager: n === 1 ? 'lcp' : false })}
     <div class="stage__text"><p class="stage__n" aria-hidden="true">${String(n).padStart(2, '0')}</p><h2 id="m${n}-h">${h}</h2><p class="lead">${text}</p>${facts ? `<dl class="ruled">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}</div>
   </div>
 </section>`;
-    const PICS = {
-      dyeing: ['dyed-rolls', 'Rolled towels in deep blue and green', 'Your own: the dye house, a dyeing machine and lab-dip bench'],
-      warping: ['yarn', 'Cones of cream cotton yarn stacked together', 'Your own: the warping machines and yarn creel'],
-      weaving: ['loom-threads', 'Close-up of warp threads on an industrial loom', 'Your own: a jacquard loom weaving a border, close'],
-      shearing: ['finishing', 'Industrial textile finishing machinery in a large hall', 'Your own: the shearing machines'],
-      prewash: ['white-stack', 'A stack of folded white towels', 'Your own: the pre-washing line'],
-      confection: ['c-banded-stack', 'Checked aloe jacquard kitchen towels folded and tied with a printed band as a gift set'],
-    };
+    const POS = { warping: '60% 50%', shearing: '45% 50%', prewash: '60% 50%', confection: '50% 40%' };
     const FACTS = {
       dyeing: [['Dye house', `${num(capacity.dyeHouse.areaM2)} m², ${capacity.dyeHouse.tonsPerDay} tons a day`], ['Batches', '200 kg to 1 ton'], ['Methods', 'Yarn-dyed and piece-dyed'], ['Lab', capacity.lab.en], ['Commission dyeing', capacity.commission.en]],
       warping: [['Yarn', `${sentence(fibre.en)}`], ['Yarn counts', fill('to confirm')]],
@@ -474,7 +482,7 @@ ${wovenBand('en')}
       confection: [['Packing', packingText('en')], ['Inspection method', fill('to confirm')]],
     };
     p.body = `${pageHead('From yarn to packed carton, in one mill', `${company.integrated.en}, in El-Mahalla El-Kubra.`, p.crumbs)}
-${departments.map((d, i) => stage(i + 1, PICS[d.key], d.name.en, d.line.en, FACTS[d.key])).join('\n')}`;
+${departments.map((d, i) => stage(i + 1, d, d.name.en, d.line.en, FACTS[d.key])).join('\n')}`;
     out.push(p);
   }
 
