@@ -165,7 +165,6 @@ html { -webkit-tap-highlight-color: transparent; }
   .foot__toggle:focus-visible { outline: 2px solid var(--color-on-colour); outline-offset: 2px; }
   .js .foot__toggle[aria-expanded="false"] + .foot__panel { display: none; }
   .foot__toggle[aria-expanded="true"] + .foot__panel { animation: fade-in var(--dur-open) var(--ease-soft); }
-  .credits { margin-top: var(--space-lg); }
 
   /* Quote in the header once the hero's button has gone under it (site.js). It keeps its place while hidden, so
      nothing shifts. The wordmark is a little smaller under 24rem to make room (360px phones); under 21.5rem there

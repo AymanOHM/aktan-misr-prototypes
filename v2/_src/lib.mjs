@@ -1,5 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
-import { company, certificates, customerLabel, email, directory } from '../../data/index.mjs';
+import { company, certificates, customerLabel, email, directory, photo as ruledPhoto } from '../../data/index.mjs';
 // Shared layout and helpers for the Aktan Misr static site.
 // Pages are plain functions returning { path, lang, title, description, body, ... }.
 // Run: node v2/_src/build.mjs  (writes HTML into v2/). v2 is the looks-first demo; www/ stays as it was for comparison.
@@ -12,32 +12,7 @@ export const BASE = (process.env.BASE ?? '/aktan-misr-prototypes/v2').replace(/\
 export const WWW = (process.env.WWW_BASE ?? BASE.replace(/\/v2$/, '/www')).replace(/\/$/, '');
 const withBase = (html) => html.replace(/\b(href|src|srcset|imagesrcset)="([^"]*)"/g, (m, a, v) => `${a}="${v.replace(/(^|,\s*)\/(?!\/)/g, `$1${BASE}/`).replace(/~www\//g, `${WWW}/`)}"`);
 
-// Stand-in photographs (Unsplash licence, self-hosted). Replace with the mill's own shoot.
-export const PHOTOS = {
-  'towels-shelf': { w: 1600, h: 2406, by: 'Florencia Simonini', u: 'florenciasimonini' },
-  monogram: { w: 1600, h: 1067, by: 'Antonio Araújo', u: 'antonioaaaraujo' },
-  'white-stack': { w: 1600, h: 1067, by: 'Mads Leif Hansen', u: 'mads_leif_hansen' },
-  bathrobes: { w: 1600, h: 2400, by: 'Grace Anne Fully', u: 'graceannefully' },
-  kitchen: { w: 1600, h: 1280, by: 'Hudson Crafted', u: 'hudsoncrafted' },
-  'striped-sea': { w: 1600, h: 2400, by: 'Philipp Hubert', u: 'philipphubert' },
-  'striped-stack': { w: 1600, h: 2322, by: 'Setyaki', u: 'setyaki' },
-  colours: { w: 1600, h: 1021, by: 'Candelarms', u: 'candelarms' },
-  'dyed-rolls': { w: 1600, h: 1067, by: 'Lensyfoxography', u: 'lensyfoxography' },
-  'loom-threads': { w: 1600, h: 1061, by: 'Bergstrand', u: 'bergstrand' },
-  yarn: { w: 1600, h: 2400, by: 'Atmos', u: '___atmos' },
-  finishing: { w: 1600, h: 755, by: 'Lalit Kumar', u: 'klalit' },
-};
-
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-// A picture in a slot. `brief` names the real shot that replaces the stand-in.
-export function pic(page, name, alt, brief, { cls = 'ph', eager = false, pos = '' } = {}) {
-  const p = PHOTOS[name];
-  if (!p) throw new Error('unknown photo ' + name);
-  page.photos.add(name);
-  const sizes = cls.includes('bleed') ? '100vw' : '(min-width: 90rem) 660px, (min-width: 60rem) 45vw, 100vw';
-  return `<div class="${cls}" data-slot="${esc(name)}" data-alt="${esc(brief)}"><img src="~www/img/${name}-1600.webp" srcset="~www/img/${name}-800.webp 800w, ~www/img/${name}-1600.webp 1600w" sizes="${sizes}" width="${p.w}" height="${p.h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}${pos ? ` style="object-position:${pos}"` : ''}></div>`;
-}
 
 // The mill's own photographs (old sehely.com shoot), sized by the photo script into www/img/s/ and reused here.
 // v2/img/colors.json holds each photo's size, the widths made and its sampled hue and chroma for the photo-led tint.
@@ -60,13 +35,22 @@ export function real(name, alt, { cls = 'ph', eager = false, pos = '', sizes = '
   return `<div class="${cls}" data-photo="${esc(name)}"${tintAttr}><picture><source type="image/avif" srcset="${srcset(name, 'avif')}" sizes="${sizes}"><img src="${dir(name)}${name}-1600.webp" srcset="${srcset(name, 'webp')}" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(alt)}"${eager ? (eager === 'lcp' ? ' fetchpriority="high"' : '') : ' loading="lazy" decoding="async"'}${pos ? ` style="object-position:${pos}"` : ''}></picture></div>`;
 }
 
-// Preload the LCP photo (a real photo: [name, sizes]; a stand-in: its name).
-function preloadTag(pre) {
-  if (Array.isArray(pre)) {
-    const [name, sizes] = pre;
-    return `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(name, 'avif')}" imagesizes="${sizes}" fetchpriority="high">\n`;
-  }
-  return `<link rel="preload" as="image" type="image/webp" imagesrcset="~www/img/${pre}-800.webp 800w, ~www/img/${pre}-1600.webp 1600w" imagesizes="(min-width: 90rem) 660px, (min-width: 60rem) 45vw, 100vw">\n`;
+// A photo's absolute URL for structured data (JSON-LD is not rewritten by withBase). At launch the site root holds
+// www's img/ (sized photos in img/s/) and v2's own crops and intake photos in img/.
+export const photoUrl = (name) => `${SITE}/img/${COLORS[name].v2 ? '' : 's/'}${name}-1600.webp`;
+
+// One of the ruled intake photos (data/photos.json, made by crops.mjs --intake), with its ledger alt text.
+export const intake = (id, lang, opts) => real(id, ruledPhoto(id).alt[lang], opts);
+
+// A photo still to come (Ihram, Q12): a dashed tile the size of the photo slot, named, never a stand-in picture.
+export const placeholder = (lang, name, { cls = 'ph' } = {}) => {
+  const t = lang === 'ar' ? 'صورة قريباً' : 'Photo to come';
+  return `<div class="${cls} ph--todo" role="img" aria-label="${esc(`${name}: ${t}`)}"><span aria-hidden="true">${t}</span></div>`;
+};
+
+// Preload the LCP photo: [name, sizes].
+function preloadTag([name, sizes]) {
+  return `<link rel="preload" as="image" type="image/avif" imagesrcset="${srcset(name, 'avif')}" imagesizes="${sizes}" fetchpriority="high">\n`;
 }
 
 export const fill = (t) => `<span class="fill">${esc(t)}</span>`;
@@ -106,12 +90,10 @@ const NAV = {
 };
 
 const T = {
-  en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', quoteShort: 'Quote', home: 'Aktan Misr Textile and Dyeing, home', sub: 'Textile &amp; Dyeing, previously Sehely',
-    statement: 'Write to export sales about <a href="/quote/">your next order</a>.',
-    photos: 'Stand-in photographs', photoNote: 'to be replaced by photographs of the mill', unsplash: 'on Unsplash' },
+  en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', quoteShort: 'Quote', home: 'Aktan Misr Textile &amp; Dyeing, previously Sehely, home', sub: 'Textile &amp; Dyeing, previously Sehely',
+    statement: 'Write to export sales about <a href="/quote/">your next order</a>.' },
   ar: { skip: 'انتقل إلى المحتوى', menu: 'القائمة', quote: 'اطلب عرض سعر', quoteShort: 'عرض سعر', home: `${company.name.short.ar} للنسيج والصباغة، الصفحة الرئيسية`, sub: 'للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً',
-    statement: 'راسل قسم التصدير بشأن <a href="/ar/quote/">طلبيتك القادمة</a>.',
-    photos: 'صور مؤقتة', photoNote: 'تُستبدل بصور المصنع', unsplash: 'على Unsplash' },
+    statement: 'راسل قسم التصدير بشأن <a href="/ar/quote/">طلبيتك القادمة</a>.' },
 };
 
 function header(page) {
@@ -128,7 +110,7 @@ function header(page) {
   <div class="container">
     <a class="wordmark" href="${homeHref}" aria-label="${t.home}">
       <img src="/assets/mark.png" width="140" height="128" alt="">
-      <span class="wordmark-name"><b class="wordmark-text">${company.name.wordmark[page.lang]}</b><span>${t.sub}</span></span>
+      <span class="wordmark-name"><b class="wordmark-text">${company.name.wordmark[page.lang]}</b> <span>${t.sub}</span></span>
     </a>
     ${page.path === homeHref ? `<a class="btn btn--solid bar__quote" href="${quoteHref}" aria-label="${t.quote}">${t.quoteShort}</a>\n    ` : ''}<button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">${t.menu}</button>
     <nav id="site-nav" aria-label="${page.lang === 'ar' ? 'الرئيسية' : 'Main'}">
@@ -146,7 +128,6 @@ const foldOpen = (id, label) => `<div class="foot__fold"><button class="foot__to
 
 function footer(page) {
   const t = T[page.lang];
-  const credits = [...page.photos].map((n) => { const p = PHOTOS[n]; return `<a href="https://unsplash.com/@${p.u}">${esc(p.by)}</a>`; }).join(', ');
   const en = page.lang === 'en';
   return `<footer class="foot">
   <div class="container">
@@ -162,7 +143,6 @@ function footer(page) {
       <div><h2>Company</h2><ul><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="https://www.linkedin.com/company/aktan-misr-textile-dyeing-s-a-e-sehely-textile-dyeing/">LinkedIn</a></li></ul></div></div></div>`
       : `<div><h2>الصفحات</h2><ul><li><a href="/ar/customer-label/">علامة العميل</a></li><li><a href="/ar/products/ihram/">ملابس الإحرام</a></li><li><a href="/ar/quote/">اطلب عرض سعر</a></li><li><a href="/" lang="en">English site</a></li></ul></div>`}
     </div>
-    ${credits ? `<p class="credits">${t.photos} (${t.photoNote}): ${credits} ${t.unsplash}.</p>` : ''}
   </div>
 </footer>`;
 }
@@ -182,7 +162,7 @@ function renderRaw(page) {
     : '<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>\n<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">\n<link rel="stylesheet" href="/assets/fonts.css">';
   const crumbsLd = page.crumbs ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: page.crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })) } : null;
   const ld = [page.ld, crumbsLd].filter(Boolean).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
-  const body = page.body; // body is built before header/footer so photo credits are known
+  const body = page.body;
   return `<!doctype html>
 <html lang="${page.lang}" dir="${page.lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>
@@ -223,4 +203,4 @@ export function pageHead(h1, lead, crumbs) {
   return `<div class="page-head"><div class="container grid">${c}<h1>${h1}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</div></div>`;
 }
 
-export function newPage(o) { return { photos: new Set(), alternates: {}, ...o }; }
+export function newPage(o) { return { alternates: {}, ...o }; }

@@ -1,7 +1,7 @@
 // Arabic pages for Gulf / MENA / Morocco buyers. Draft translation: to be reviewed by a native trade writer.
 // Trade terms chosen for search: فوط / بشاكير (towels), برانس (bathrobes).
-import { real, fill, pageHead, newPage, listText, orFill, certText, CL } from './lib.mjs';
-import { quoteForm, heroMosaic, M1_SIZES, millChapter, wovenBand, sehelyStamp, FAMILIES, weaveText, packingLine, moqTable } from './pages-en.mjs';
+import { real, intake, placeholder, fill, pageHead, newPage, listText, orFill, certText, CL } from './lib.mjs';
+import { quoteForm, heroMosaic, M1_SIZES, millChapter, wovenBand, sehelyStamp, FAMILIES, NEW_LINES, FAM8, weaveText, packingLine, moqTable, ORG, productLd } from './pages-en.mjs';
 import { company, capacity, fibre, weaves as WEAVES, custom, moq, terms, colourCopy, families as DATA } from '../../data/index.mjs';
 
 // Card alt text for the Arabic home, in the English order; names and weaves come from site/data, photos are shared.
@@ -20,7 +20,7 @@ export function pages() {
   {
     const p = newPage({ path: '/ar/', lang: 'ar', nav: '/ar/', title: `مصنع فوط مصري لعلامتك التجارية | ${NAME}`,
       description: 'مصنع فوط وبرانس من القطن 100% في المحلة الكبرى منذ 1956. ننسج ونصبغ ونجهّز باسم علامتك التجارية للتصدير.',
-      alternates: { en: '/' }, preload: ['c-chef', M1_SIZES], css: ['/assets/scroll.css'] });
+      alternates: { en: '/' }, ld: ORG, preload: ['c-chef', M1_SIZES], css: ['/assets/scroll.css'] });
     p.body = `
 <section class="hero hero--mosaic" aria-labelledby="hero-h">
   <div class="container grid">
@@ -53,12 +53,17 @@ ${millChapter('ar')}
 
 <section id="products" aria-labelledby="range-h">
   <div class="container">
-    <div class="head head--split"><h2 id="range-h">ست عائلات منتجات</h2><p class="lead">كل منها بتصميمك ولونك وعلامتك.</p></div>
-    <div class="families">
-      ${FAMILIES.map((f) => `<div>${real(f.card[0], ALT_AR[f.slug], { pos: f.card[2], sizes: '(min-width: 90rem) 440px, (min-width: 60rem) 30vw, (min-width: 40rem) 50vw, 100vw' })}<h3>${f.d.name.ar}</h3><p>${weaveText(f.d.weaves, 'ar')}</p></div>`).join('\n      ')}
+    <div class="head head--split"><h2 id="range-h">ثماني عائلات منتجات</h2><p class="lead">كل منها بتصميمك ولونك وعلامتك.</p></div>
+    <div class="families families--8">
+      ${FAMILIES.map((f) => `<div>${real(f.card[0], ALT_AR[f.slug], { pos: f.card[2], sizes: FAM8 })}<h3>${f.d.name.ar}</h3><p>${weaveText(f.d.weaves, 'ar')}</p></div>`).join('\n      ')}
+      ${NEW_LINES.map((f) => {
+        // Ponchos have no Arabic page yet (full AR parity is Phase 4); Ihram links to its Arabic page.
+        const pic = f.intake ? intake(f.intake[0], 'ar', { pos: f.intake[1], sizes: FAM8 }) : placeholder('ar', f.d.name.ar);
+        const inner = `${pic}<h3>${f.d.name.ar}</h3><p>${f.d.madeToOrder ? f.d.madeToOrder.ar : 'حسب مواصفاتك'}</p>`;
+        return f.ar ? `<a href="${f.ar}">${inner}</a>` : `<div>${inner}</div>`;
+      }).join('\n      ')}
     </div>
     <p style="margin-top: var(--space-xl)">${custom.ar}. ${colourCopy.ar}</p>
-    <p style="margin-top: var(--space-md)">جديد في التشكيلة: <a class="link" href="/ar/products/ihram/">ملابس الإحرام</a></p>
     <p style="margin-top: var(--space-md)">لكل عائلة صفحة مواصفات بالإنجليزية. <a class="link" href="/products/" lang="en" hreflang="en">Products (English)</a></p>
   </div>
 </section>
@@ -114,7 +119,7 @@ ${wovenBand('ar')}
       <li><h3>التصميم</h3><p>${capacity.graphics.ar}.</p></li>
       <li><h3>العينة</h3><p>مطابقة درجة اللون في مصبغتنا ومعملنا؛ ${terms.samples.ar}.</p></li>
       <li><h3>الموافقة</h3><p>توافق على العينة واللون والملصق قبل الإنتاج.</p></li>
-      <li><h3>الإنتاج</h3><p>في مصنع واحد؛ مدة الإنتاج ${orFill(terms.leadTime, 'مدة الإنتاج')}.</p></li>
+      <li><h3>الإنتاج</h3><p>في مصنع واحد؛ مدة الإنتاج ${orFill(terms.leadTime, 'قيد التأكيد')}.</p></li>
       <li><h3>التغليف والشحن</h3><p>${packingLine('ar')}؛ ${terms.shipping.ar}.</p></li>
     </ol>
   </div>
@@ -150,10 +155,13 @@ ${wovenBand('ar')}
     const f = DATA.find((d) => d.key === 'ihram');
     const p = newPage({ path: '/ar/products/ihram/', lang: 'ar', nav: '/ar/#products', title: `ملابس الإحرام من القطن 100% | ${NAME}`,
       description: 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك في مصنع متكامل بالمحلة الكبرى. الحد الأدنى 500 طقم لكل تصميم.',
-      alternates: { en: '/products/ihram/' }, crumbs: [['الرئيسية', '/ar/'], ['المنتجات', '/ar/#products'], [f.name.ar, '/ar/products/ihram/']] });
+      alternates: { en: '/products/ihram/' },
+      ld: productLd({ name: f.name.ar, description: 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك.', path: '/ar/products/ihram/', category: 'ملابس الإحرام' }, 'ar'), crumbs: [['الرئيسية', '/ar/'], ['المنتجات', '/ar/#products'], [f.name.ar, '/ar/products/ihram/']] });
     p.body = `${pageHead(f.name.ar, 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك.', p.crumbs)}
 <section class="s-s" aria-labelledby="sp-h">
-  <div class="container"><div class="spec-solo">
+  <div class="container split">
+    ${placeholder('ar', f.name.ar)}
+    <div>
     <h2 id="sp-h">المواصفات</h2>
     <dl class="ruled" style="margin-top: var(--space-lg)">
       <div><dt>الألياف</dt><dd>${fibre.ar}</dd></div>
@@ -163,7 +171,8 @@ ${wovenBand('ar')}
       <div><dt>الحد الأدنى للطلب</dt><dd>${moq.ihram.ar}</dd></div>
     </dl>
     <div class="actions"><a class="btn btn--solid" href="/ar/quote/?product=ihram">اطلب عرض سعر لملابس الإحرام</a></div>
-  </div></div>
+    </div>
+  </div>
 </section>`;
     out.push(p);
   }

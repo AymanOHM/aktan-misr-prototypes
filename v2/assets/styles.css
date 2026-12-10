@@ -173,7 +173,7 @@ section { padding-top: var(--section-gap); }
   .range td:last-child { grid-row: 1; grid-column: 2; }
 }
 
-/* Gallery of six families */
+/* Gallery of the product families (six, or all eight with .families--8: four across on wide screens) */
 .families { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
 .families a { color: inherit; text-decoration: none; display: block; }
 .families .ph { aspect-ratio: 4 / 5; }
@@ -183,6 +183,9 @@ section { padding-top: var(--section-gap); }
 .families p { font-size: var(--text-sm); color: var(--color-muted); }
 @media (max-width: 60rem) { .families { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .families { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 60rem) { .families--8 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* A photo still to come: a dashed tile in the photo's slot, in the dashed style of the missing-fact placeholders. */
+.ph--todo { display: grid; place-items: center; padding: var(--space-md); border: 1px dashed color-mix(in oklch, var(--color-muted) 70%, transparent); background: color-mix(in oklch, var(--color-muted) 7%, transparent); color: var(--color-muted); font: 400 var(--text-sm)/1.5 var(--font-body); text-align: center; }
 
 /* Ruled facts: spec rows, evidence */
 .ruled { margin: 0; border-top: 1px solid var(--color-ink); }
@@ -293,8 +296,6 @@ section { padding-top: var(--section-gap); }
 .foot li a { color: var(--color-ink-2); min-height: 36px; display: inline-flex; align-items: center; }
 .foot li a:hover { color: var(--color-accent); }
 .foot address { font-style: normal; }
-.credits { margin-top: var(--space-2xl); font-size: var(--text-xs); color: var(--color-muted); max-width: none; }
-.credits a { color: inherit; }
 @media (max-width: 60rem) { .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot__grid > :first-child { grid-column: 1 / -1; } }
 
 /* phone-only parts (phone.css): the footer folds and the header quote button */
@@ -461,8 +462,8 @@ html:not(.js) .families [data-tint]::before { transform: translate(calc(var(--sw
 
 /* coloured footer */
 .foot { background: var(--color-thread); color: var(--color-on-colour); border-top: 0; }
-.foot__statement, .foot h2, .foot li a, .foot address, .foot b, .credits, .foot p { color: var(--color-on-colour); }
-.foot h2, .credits { opacity: 1; }
+.foot__statement, .foot h2, .foot li a, .foot address, .foot b, .foot p { color: var(--color-on-colour); }
+.foot h2 { opacity: 1; }
 .foot__statement a { text-decoration-color: var(--color-on-colour); }
 .foot li a:hover { color: var(--color-on-colour); text-decoration: underline; text-underline-offset: 0.25em; }
 .foot .fill { color: var(--color-on-colour); border-color: color-mix(in oklab, var(--color-on-colour) 70%, transparent); }
