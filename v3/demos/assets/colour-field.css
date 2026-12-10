@@ -1,0 +1,117 @@
+/* Hallmark · shape: Colour Field (half-and-half fields: hero, figures beside a mill photo, chapters, range, label field, proof, quote) · genre: editorial · theme: custom · job: enquire (request a quote) · idea: "the yarn card as architecture: every section a flat field in a card shade, the photo filling the other half" · vibe: "flat, colour-led, square, confident, calm"
+ * paper: white between fields · accent: yarn 299 sky field with 7000 slate deep field (palette picker) · display: Lexend 500 · body: Lexend · hero: text half on the light field, our photo filling the other half edge to edge · nav: on the field, underlined quote link · footer: light field · imagery: our photographs only · signature: the halves, field shade beside a mill photo, swapping together with the palette
+ * axes: mid/grotesk-geometric/chromatic-blue · posture: colour fields declared as surfaces (not accent) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V5 · weakest: S, flat fields are a known look; the fields are the mill's own yarn shades with their codes, and the photos are matched to each */
+
+:root {
+  --color-paper: #ffffff; --color-ink: #16181c;
+  --color-field: #a0bade; --color-deep: #566173;
+  --color-on-field: #16181c; --color-on-deep: #ffffff;
+  --color-on-field-2: color-mix(in oklab, var(--color-on-field) 80%, var(--color-field));
+  --color-on-deep-2: color-mix(in oklab, var(--color-on-deep) 84%, var(--color-deep));
+  --color-paper-2: color-mix(in oklab, var(--color-field) 30%, var(--color-paper));
+  --color-muted: #4b5058; --color-rule: color-mix(in oklab, var(--color-ink) 22%, var(--color-paper));
+  --color-accent: var(--color-ink); --color-accent-ink: var(--color-paper); --color-focus: var(--color-ink);
+  --color-surface: var(--color-paper);
+  --font-display: "Lexend"; --fw-display: 500; --fs-display: 100%; --tr-display: -0.02em;
+  --font-body: "Lexend"; --font-ar-display: "Alexandria"; --font-ar-body: "Alexandria"; --fw-ar-display: 600;
+  --radius-btn: 0px; --radius-box: 0px; --line: 1.5px; --btn-h: 52px; --field-edge: var(--color-ink);
+  --b-bg: var(--color-ink); --b-fg: var(--color-paper); --b-line: var(--color-ink); --b-ln-fg: var(--color-paper);
+}
+body { font-weight: 400; }
+h1, h2, h3 { line-height: 1.08; }
+.fig { font-weight: 500; letter-spacing: -0.02em; }
+[data-photo="fill"], [data-photo="framed"] { --radius-ph: 0px; }
+[data-photo="rounded"] { --radius-ph: 16px; }
+.ph { background: transparent; }
+
+.field-1 { background: var(--color-field); color: var(--color-on-field); --color-muted: var(--color-on-field-2); --color-focus: var(--color-on-field); --color-rule: color-mix(in oklab, var(--color-on-field) 30%, var(--color-field)); --b-bg: var(--color-on-field); --b-fg: var(--color-field); --b-line: var(--color-on-field); --b-ln-fg: var(--color-field); --field-edge: var(--color-on-field); }
+.field-2, .proof, .sheet { background: var(--color-deep); color: var(--color-on-deep); --color-muted: var(--color-on-deep-2); --color-focus: var(--color-on-deep); --color-rule: color-mix(in oklab, var(--color-on-deep) 34%, var(--color-deep)); --b-bg: var(--color-on-deep); --b-fg: var(--color-deep); --b-line: var(--color-on-deep); --b-ln-fg: var(--color-deep); }
+
+/* Links: 2 px underline */
+a:not(.btn):not(.brand) { text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.more, .tile-a:hover h3 { text-decoration-thickness: 2px; }
+
+/* Header sits on the light field */
+.hd { background: var(--color-field); color: var(--color-on-field); --color-focus: var(--color-on-field); }
+.brand--word .wm { font-weight: 600; font-size: 1.05rem; letter-spacing: 0.04em; }
+.nav a { font-weight: 500; }
+.hd-q { --b-bg: transparent; background: transparent; border-color: transparent; color: var(--color-on-field); padding-inline: var(--space-xs); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.hd-q:hover { background: transparent; text-decoration-thickness: 3px; }
+.menu-btn { border-color: var(--color-on-field); }
+
+/* Halves */
+.hero--field, .band--split, .d-colour-field .label { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-block: 0; }
+.half-tx { display: flex; flex-direction: column; justify-content: center; padding: var(--sp-section) var(--gutter); }
+.half-tx > * { max-width: 620px; }
+.half-ph { min-height: 560px; }
+[data-photo="framed"] .half-ph, [data-photo="rounded"] .half-ph { margin: var(--sp-block); min-height: 460px; }
+.hero--field { min-height: min(calc(100svh - var(--hd-h)), 820px); }
+.hero--field h1 { font-size: calc(var(--text-display) * 1.08); }
+.hero--field .half-tx { padding-block: var(--sp-block); }
+.band--split .half-ph { order: -1; }
+.band--split .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-block) var(--gap); }
+.band--split .fig { font-size: calc(var(--text-fig) * 0.9); }
+.band--split .figs span { color: var(--color-on-deep-2); }
+.band-note { margin-top: var(--sp-block); color: var(--color-on-deep-2); max-width: 46ch; }
+[data-band="light"] .band--split { grid-template-columns: minmax(0, 1fr); }
+[data-band="light"] .band--split .half-ph { display: none; }
+[data-band="light"] .band--split .half-tx { padding-block: var(--sp-block); max-width: var(--container); margin-inline: auto; width: 100%; }
+[data-band="light"] .band--split .half-tx > * { max-width: none; }
+[data-band="light"] .band--split .figs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+[data-band="off"] .band--split { background: var(--color-paper); color: var(--color-ink); --color-on-deep-2: var(--color-muted); }
+@media (max-width: 52rem) {
+  .hero--field, .band--split, .d-colour-field .label { grid-template-columns: minmax(0, 1fr); }
+  .half-ph { min-height: 340px; }
+  .hero--field .half-ph { order: -1; min-height: 300px; }
+  [data-band="light"] .band--split .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mill on white */
+.chapters li + li { margin-top: var(--space-2xs); }
+.chap { padding-inline: var(--space-md); color: var(--color-ink); transition: background-color var(--dur) var(--ease-soft); }
+.chap[aria-pressed="true"] { background: var(--color-field); color: var(--color-on-field); }
+.chap-name { font-weight: 500; }
+.chap-line { padding: var(--space-sm) var(--space-md) var(--space-md); background: var(--color-field); color: var(--color-on-field); }
+.mill-ph { aspect-ratio: 5 / 4; }
+
+/* Range */
+.tile-ph { aspect-ratio: 1; }
+.tile h3 { font-weight: 500; }
+
+/* Label field, photo filling the other half */
+.d-colour-field .label > .label-grid { display: contents; }
+.label .label-tx { padding: var(--sp-section) var(--gutter); max-width: 760px; }
+.label-ph { aspect-ratio: auto; min-height: 100%; }
+[data-photo="framed"] .label-ph, [data-photo="rounded"] .label-ph { margin: var(--sp-block); }
+.label .rows > div { border-top-width: 0; padding-block: var(--space-sm); }
+.sw { border-radius: 0; box-shadow: none; }
+
+/* Proof on the deep field */
+.proof-grid h3 { font-weight: 500; }
+.certs li { border-width: 1.5px; }
+.roll { font-weight: 500; }
+.proof-ph { aspect-ratio: 4 / 5; }
+
+/* Quote: open underlined fields */
+.qf :is(input, select, textarea) { border-width: 0 0 var(--line); border-radius: 0; padding-inline: 0; background: transparent; }
+.qf select { padding-inline-end: var(--space-lg); }
+.rm { border-color: transparent; }
+.q-aside { padding: var(--space-xl); background: var(--color-field); color: var(--color-on-field); margin-top: var(--sp-block); --color-rule: color-mix(in oklab, var(--color-on-field) 30%, var(--color-field)); }
+[data-fill="solid"] .add { border-color: var(--color-ink); }
+
+/* Product page */
+.p-bath .phead { background: var(--color-field); color: var(--color-on-field); --color-muted: var(--color-on-field-2); --color-focus: var(--color-on-field); --b-bg: var(--color-on-field); --b-fg: var(--color-field); --b-line: var(--color-on-field); --b-ln-fg: var(--color-field); }
+.ref-fig .fig { display: inline; font-size: calc(var(--text-fig) * 0.72); }
+.ph-a, .ph-b { aspect-ratio: 1; }
+.sizes { --color-rule: color-mix(in oklab, var(--color-on-field) 30%, var(--color-field)); }
+.faq details { border-color: transparent; }
+
+/* Footer on the light field */
+.ft { background: var(--color-field); color: var(--color-on-field); --color-muted: var(--color-on-field-2); --color-focus: var(--color-on-field); --color-rule: color-mix(in oklab, var(--color-on-field) 30%, var(--color-field)); }
+
+/* Phone sheet: deep field, big links, a light-field quote bar at the foot */
+.sheet-nav a { font-size: 1.625rem; font-weight: 500; }
+.sheet-q { margin-inline: calc(var(--gutter) * -1); margin-bottom: calc(var(--space-xl) * -1); min-height: 72px; justify-content: flex-start; padding-inline: var(--gutter); background: var(--color-field); color: var(--color-on-field); border: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.sheet-q:hover { background: var(--color-field); }
+[data-cards="cards"] .tile { background: var(--color-paper-2); }

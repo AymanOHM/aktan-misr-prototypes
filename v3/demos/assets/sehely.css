@@ -1,0 +1,129 @@
+/* Hallmark · shape: Heritage Sehely (split hero, rounded ink block of figures, mill pills, range, label, proof, quote) · genre: editorial · theme: custom · job: enquire (request a quote) · idea: "the old Sehely mark set as the whole system: one ink, stadium pills and 2 px lines with round ends" · vibe: "one ink, wide, rounded, outlined, steady"
+ * paper: white or pale grey f2f3f4 · accent: none, one ink (black, indigo, aubergine, graphite, petrol) · display: Saira wdth 125 500 · body: Albert Sans · hero: head and pills on the inline-start, a wide 28 px-cornered mill photo beside · nav: solid white, current page ringed in a 2 px pill, solid ink quote pill · footer: 2 px rule, mark, legal name, address · imagery: our photographs only · signature: the rounded ink block carrying 68 / 10 t / 15 t / 1956 in wide Saira with the white boll
+ * axes: light/grotesk-wide/neutral · posture: one ink, no accent · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, all-outline UI can flatten hierarchy; the quote pill and the ink block are the only solid fills, so the eye lands on them */
+
+:root {
+  --color-paper: #ffffff; --color-ink: #161616; --color-on-deep: #ffffff;
+  --color-paper-2: color-mix(in oklab, var(--color-ink) 6%, var(--color-paper));
+  --color-deep: var(--color-ink);
+  --color-muted: color-mix(in oklab, var(--color-ink) 74%, var(--color-paper));
+  --color-rule: var(--color-ink);
+  --color-on-deep-2: color-mix(in oklab, var(--color-on-deep) 80%, var(--color-deep));
+  --color-accent: var(--color-ink); --color-accent-ink: var(--color-paper); --color-focus: var(--color-ink);
+  --color-surface: var(--color-paper);
+  --font-display: "Saira"; --fw-display: 500; --fs-display: 125%; --tr-display: 0.01em;
+  --font-body: "Albert Sans"; --font-ar-display: "Changa"; --font-ar-body: "Noto Kufi Arabic"; --fw-ar-display: 500;
+  --radius-btn: 999px; --radius-box: 28px; --radius-field: var(--radius-btn); --line: 2px; --btn-h: 50px;
+  --b-bg: var(--color-ink); --b-fg: var(--color-paper); --b-line: var(--color-ink); --b-ln-fg: var(--color-paper);
+}
+h1 { font-size: calc(var(--text-display) * 0.86); line-height: 1.12; }
+h2 { font-size: calc(var(--text-section) * 0.9); line-height: 1.15; }
+h3 { font-size: calc(var(--text-title) * 0.95); }
+.fig { font-weight: 500; letter-spacing: 0.01em; }
+[data-photo="rounded"] { --radius-ph: 28px; }
+[data-photo="square"] { --radius-ph: 0px; }
+[data-photo="bleed"] { --radius-ph: 0px; }
+.tile-ph { --radius-ph-tile: min(var(--radius-ph), 24px); border-radius: var(--radius-ph-tile); aspect-ratio: 1; }
+
+/* Round-ended 2 px rules in place of hairlines */
+.rows > div, .chapters li, .q-facts li, .pack-list li, .ref, th, td, .faq details, .ft-note { border-top: 0; border-bottom: 0; background-image: linear-gradient(var(--color-rule), var(--color-rule)); background-size: 100% var(--line); background-repeat: no-repeat; background-position: top; }
+.faq details:last-child { border-bottom: 0; }
+th, td { background-position: bottom; }
+.rows > div, .chapters li, .q-facts li, .pack-list li { border-radius: 0; }
+
+/* Header: current page ringed in a pill */
+.hd { border-bottom: 0; }
+.hd-in { gap: var(--space-md); }
+.nav a { border: var(--line) solid transparent; border-radius: 999px; min-height: 40px; transition: border-color var(--dur) var(--ease-soft); }
+.nav a:hover { text-decoration: none; border-color: color-mix(in oklab, var(--color-ink) 40%, transparent); }
+.nav a[aria-current="page"] { border-color: var(--color-ink); }
+.lang { border-radius: 999px; }
+[data-header="sticky"] .hd { box-shadow: 0 var(--line) 0 var(--color-ink); }
+
+/* Hero */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr); gap: var(--gap) calc(var(--gap) * 1.6); align-items: center; }
+.ph-hero { aspect-ratio: 4 / 3; }
+[data-photo="bleed"] .hero--split .hero-grid { max-width: none; padding-inline-end: 0; }
+[data-photo="bleed"][dir="rtl"] .hero--split .hero-grid { padding-inline-end: 0; }
+.hero--split { padding-block: var(--sp-block) var(--sp-section); }
+@media (max-width: 60rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); } .ph-hero { aspect-ratio: 16 / 11; } }
+
+/* Deep band: a rounded 28 px ink block inside the margins */
+main > .band { padding-block: 0; }
+.band .wrap { position: relative; }
+.band .wrap::before { content: ""; position: absolute; inset: 0 var(--gutter); background: var(--color-deep); border-radius: var(--radius-box); z-index: -1; }
+.band { position: relative; z-index: 0; color: var(--color-on-deep); --color-focus: var(--color-on-deep); }
+.band .figs, .band .band-note { position: relative; padding-inline: clamp(24px, 4vw, 64px); }
+.band .figs { padding-top: clamp(40px, 5vw, 80px); gap: var(--space-lg); }
+.band .fig { font-size: calc(var(--text-fig) * 0.9); }
+.band .figs span { color: var(--color-on-deep-2); }
+.band-note { padding-block: var(--space-xl) clamp(40px, 5vw, 72px); color: var(--color-on-deep-2); max-width: 70ch; }
+.band .wrap::after { content: ""; position: absolute; inset-block-end: 28px; inset-inline-end: calc(var(--gutter) + 28px); width: clamp(80px, 10vw, 150px); aspect-ratio: 240 / 220; background: var(--color-on-deep); opacity: 0.2; -webkit-mask: url("img/boll.png") center / contain no-repeat; mask: url("img/boll.png") center / contain no-repeat; }
+[data-band="light"] .band { color: var(--color-ink); }
+[data-band="light"] .band .wrap::before, [data-band="light"] .band .wrap::after, [data-band="off"] .band .wrap::before, [data-band="off"] .band .wrap::after { display: none; }
+[data-band="light"] .band .figs { padding: 0 var(--gutter); display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+[data-band="light"] .band .figs li { display: inline-flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-xs) var(--space-lg); border: var(--line) solid var(--color-ink); border-radius: 999px; }
+[data-band="light"] .band .fig { font-size: var(--text-title); }
+[data-band="light"] .band .figs span { margin: 0; color: var(--color-ink); }
+[data-band="light"] .band-note { display: none; }
+[data-band="off"] .band { color: var(--color-ink); }
+[data-band="off"] .band .figs { padding-inline: var(--gutter); }
+[data-band="off"] .band .figs span, [data-band="off"] .band-note { color: var(--color-muted); padding-inline: var(--gutter); }
+
+/* Mill chapters as pills */
+.mill-ph { aspect-ratio: 16 / 10; }
+.chapters { display: flex; flex-direction: column; gap: var(--space-sm); }
+.chapters li { background: none; }
+.chap { padding: var(--space-sm) var(--space-lg); border: var(--line) solid var(--color-ink); border-radius: var(--radius-btn); color: var(--color-ink); transition: background-color var(--dur) var(--ease-soft), color var(--dur) var(--ease-soft); }
+.chap:hover { background: var(--color-paper-2); }
+.chap[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.chap-name { font-weight: 500; font-size: var(--text-md); }
+.chap-stat { font-family: var(--font-display), sans-serif; font-stretch: var(--fs-display); font-size: var(--text-sm); }
+[lang="ar"] .chap-stat { font-family: var(--font-ar-display), sans-serif; font-stretch: 100%; }
+.chap-line { padding: var(--space-sm) var(--space-lg) var(--space-xs); color: var(--color-muted); }
+
+/* Label: pill tags, round chips */
+.sw { border-radius: 999px; }
+.certs li { border-radius: 999px; padding-inline: var(--space-lg); }
+.roll { font-size: calc(var(--text-title) * 1.15); }
+.label-ph { aspect-ratio: 4 / 3; }
+.proof-ph { aspect-ratio: 4 / 3; }
+
+/* Quote items: one pill split product | size | quantity, with a round remove */
+.row { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 0; align-items: stretch; border: var(--line) solid var(--color-ink); border-radius: 999px; padding-inline-end: 6px; }
+.row .f { padding: var(--space-xs) var(--space-lg); }
+.row .f + .f { box-shadow: inset calc(var(--line) * 1) 0 0 var(--color-ink); }
+[dir="rtl"] .row .f + .f { box-shadow: inset calc(var(--line) * -1) 0 0 var(--color-ink); }
+.row label { font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); }
+.row :is(input, select) { border: 0; min-height: 36px; padding: 0; border-radius: 0; }
+.rm { align-self: center; width: 44px; height: 44px; border-radius: 999px; border-color: var(--color-ink); }
+@media (max-width: 40rem) {
+  .row { border-radius: var(--radius-box); padding: var(--space-xs); }
+  .row .f + .f { box-shadow: none; }
+  .row .f { padding: var(--space-xs) var(--space-sm); }
+}
+.q-aside { padding: var(--space-xl); border: var(--line) solid var(--color-ink); border-radius: var(--radius-box); margin-top: var(--sp-block); }
+.q-facts li { background-position: top; }
+
+/* Product page */
+.ref-fig .fig { display: inline; font-size: calc(var(--text-fig) * 0.62); }
+.ph-a { aspect-ratio: 4 / 3; } .ph-b { aspect-ratio: 1; }
+.phead-ph { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.faq summary::after { content: ""; width: 26px; height: 26px; border: var(--line) solid currentColor; border-radius: 999px; background: linear-gradient(currentColor, currentColor) center / 12px var(--line) no-repeat, linear-gradient(currentColor, currentColor) center / var(--line) 12px no-repeat; flex: none; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+
+/* Footer */
+.ft-grid { padding-top: var(--space-xl); background-image: linear-gradient(var(--color-ink), var(--color-ink)); background-size: 100% var(--line); background-repeat: no-repeat; background-position: top; background-origin: content-box; }
+.ft-logo .logo-sehely { height: 44px; }
+
+/* Phone sheet: outlined pill links, a faint boll, a solid quote pill at the foot */
+.sheet { background: var(--color-paper); }
+.sheet-nav { display: grid; gap: var(--space-sm); }
+.sheet-nav a { justify-content: flex-start; min-height: 52px; padding-inline: var(--space-lg); border: var(--line) solid var(--color-ink); border-radius: 999px; font-size: 1.125rem; font-weight: 500; }
+.sheet-in { position: relative; }
+.sheet-in::after { content: ""; position: absolute; inset-block-end: 120px; inset-inline-end: var(--gutter); width: 120px; aspect-ratio: 240 / 220; background: var(--color-ink); opacity: 0.08; -webkit-mask: url("img/boll.png") center / contain no-repeat; mask: url("img/boll.png") center / contain no-repeat; pointer-events: none; }
+.sheet-q { width: 100%; }
+
+[data-cards="cards"] :is(.tile, .ref, .q-aside, .faq details) { background: var(--color-paper); border: var(--line) solid var(--color-ink); }
+[data-cards="cards"] .rows > div { background-image: none; }

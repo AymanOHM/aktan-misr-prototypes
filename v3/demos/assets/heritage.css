@@ -1,0 +1,102 @@
+/* Hallmark · shape: Heritage Aktan Misr (head beside two arch-topped photos, navy figure block, chapters, range, label, proof, quote) · genre: editorial · theme: custom · job: enquire (request a quote) · idea: "the Aktan Misr mark as the only ornament: one navy ink on pure white, Marcellus in sentence case, arches" · vibe: "heritage, calm authority, white, navy, arched"
+ * paper: pure white · accent: none, one ink (navy, deep green, oxblood) · display: Marcellus · body: Red Hat Text · hero: head on the inline-start, two arch-topped photos stepped beside it · nav: solid white over a double rule, mark and wordmark · footer: double rule, mark, legal name, address · imagery: our photographs only · signature: the stepped pair of arch-topped mill photos beside the sentence-case Marcellus head
+ * axes: light/roman-serif-display/neutral · posture: one ink, no accent · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: P, heritage can read as quiet; made the navy figure block full width and the figures large so it carries strength */
+
+:root {
+  --color-paper: #ffffff; --color-ink: #1f2a4d; --color-on-deep: #ffffff;
+  --color-deep: var(--color-ink);
+  --color-paper-2: color-mix(in oklab, var(--color-ink) 5%, var(--color-paper));
+  --color-muted: color-mix(in oklab, var(--color-ink) 76%, var(--color-paper));
+  --color-rule: color-mix(in oklab, var(--color-ink) 26%, var(--color-paper));
+  --color-on-deep-2: color-mix(in oklab, var(--color-on-deep) 80%, var(--color-deep));
+  --color-accent: var(--color-ink); --color-accent-ink: var(--color-paper); --color-focus: var(--color-ink);
+  --color-surface: var(--color-paper-2);
+  --font-display: "Marcellus"; --fw-display: 400; --fs-display: 100%; --tr-display: 0em;
+  --font-body: "Red Hat Text"; --font-ar-display: "Reem Kufi"; --font-ar-body: "Noto Sans Arabic"; --fw-ar-display: 500;
+  --radius-btn: 2px; --radius-box: 0px; --line: 1px; --btn-h: 50px; --field-edge: var(--color-ink);
+  --b-bg: var(--color-ink); --b-fg: var(--color-paper); --b-line: var(--color-ink); --b-ln-fg: var(--color-paper);
+}
+h1, h2, h3 { line-height: 1.1; }
+h1 { font-size: calc(var(--text-display) * 0.98); }
+.fig { font-weight: 400; letter-spacing: 0; }
+.btn { font-weight: 500; border-width: 2px; }
+[data-photo="arch"] { --radius-ph: 0px; }
+[data-photo="arch"] :is(.arch, .tile-ph, .mill-ph, .label-ph, .proof-ph, .ph-a, .ph-b, .pack-ph) { border-radius: 999px 999px 0 0 / 34% 34% 0 0; }
+[data-photo="arch"] .mill-ph { border-radius: 999px 999px 0 0 / 46% 46% 0 0; }
+[data-photo="rounded"] { --radius-ph: 18px; }
+[data-photo="square"] { --radius-ph: 0px; }
+
+/* Header: mark + wordmark, double rule */
+.hd { border-bottom: 3px double var(--color-ink); }
+[data-header="sticky"] .hd { background: var(--color-paper); }
+.brand--boll { gap: var(--space-sm); }
+.brand--boll .boll { width: 38px; }
+.wm { display: grid; line-height: 1; }
+.wm-name { font-family: "Marcellus", serif; font-size: 1.3rem; letter-spacing: 0.04em; }
+.wm-sub { font-size: 0.625rem; letter-spacing: 0.55em; margin-top: 5px; padding-inline-start: 0.2em; }
+.nav a { color: var(--color-muted); }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--color-ink); }
+
+/* Hero: two stepped arches */
+.hero--arch { padding-block: var(--sp-block) var(--sp-section); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 2); align-items: center; }
+.arches { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--gap); align-items: end; }
+.arch { aspect-ratio: 3 / 4; }
+.arch-b { margin-bottom: 18%; }
+@media (max-width: 60rem) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Deep band: full-width navy block */
+.band { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); position: relative; overflow: hidden; }
+.band .figs li { padding-inline: var(--space-lg); border-inline-start: 1px solid color-mix(in oklab, var(--color-on-deep) 30%, var(--color-deep)); }
+.band .figs li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+.band .figs span { color: var(--color-on-deep-2); }
+.band-note { margin-top: var(--sp-block); color: var(--color-on-deep-2); max-width: 60ch; }
+.band::after { content: ""; position: absolute; inset-block-start: 50%; inset-inline-end: -40px; translate: 0 -50%; width: clamp(160px, 22vw, 320px); aspect-ratio: 240 / 220; background: var(--color-on-deep); opacity: 0.07; -webkit-mask: url("img/boll.png") center / contain no-repeat; mask: url("img/boll.png") center / contain no-repeat; pointer-events: none; }
+[data-band="light"] .band { background: var(--color-paper); color: var(--color-ink); border-block: 3px double var(--color-ink); padding-block: var(--sp-block); --color-on-deep-2: var(--color-muted); }
+[data-band="light"] .band .figs li { border-inline-start-color: var(--color-rule); }
+[data-band="light"] .band::after, [data-band="light"] .band-note { display: none; }
+[data-band="off"] .band { background: var(--color-paper); color: var(--color-ink); --color-on-deep-2: var(--color-muted); }
+[data-band="off"] .band .figs li { border-inline-start-color: var(--color-rule); }
+[data-band="off"] .band::after { display: none; }
+@media (max-width: 52rem) { .band .figs li:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; } }
+
+/* Chapters */
+.chapters li { border-top: 1px solid var(--color-rule); }
+.chapters li:last-child { border-bottom: 1px solid var(--color-rule); }
+.chap { color: var(--color-ink); }
+.chap-name { font-family: var(--font-display), serif; font-weight: 400; font-size: calc(var(--text-title) * 1.15); }
+[lang="ar"] .chap-name { font-family: var(--font-ar-display), sans-serif; }
+.chap[aria-pressed="true"] .chap-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+.chap-stat { color: var(--color-muted); }
+.chap-line { color: var(--color-muted); }
+.mill-ph { aspect-ratio: 4 / 5; }
+.mill-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); }
+
+/* Range: arch-topped portrait tiles */
+.tile-ph { aspect-ratio: 3 / 4; }
+.tile h3 { font-weight: 400; }
+
+/* Label, proof */
+.sw { border-radius: 2px; }
+.certs li { border-color: var(--color-ink); font-weight: 500; }
+.roll { font-size: calc(var(--text-title) * 1.3); }
+
+/* Quote: underlined fields */
+.qf :is(input, select, textarea) { border-width: 0 0 1px; border-radius: 0; padding-inline: 0; background: transparent; }
+.q-aside { padding: var(--space-xl); border: 1px solid var(--color-rule); border-top: 3px double var(--color-ink); margin-top: var(--sp-block); }
+.rm { border-color: var(--color-rule); }
+
+/* Product page */
+.ref-fig .fig { display: inline; font-size: calc(var(--text-fig) * 0.7); }
+.ph-a { aspect-ratio: 3 / 4; }
+
+/* Footer */
+.ft { border-top: 3px double var(--color-ink); }
+
+/* Phone sheet: ink sheet, Marcellus links on hairlines, an outlined quote at the foot */
+.sheet { background: var(--color-ink); color: var(--color-paper); --color-focus: var(--color-paper); --b-line: var(--color-paper); --b-ln-fg: var(--color-ink); }
+.sheet-nav li { border-bottom: 1px solid color-mix(in oklab, var(--color-paper) 22%, var(--color-ink)); }
+.sheet-nav a { font-family: var(--font-display), serif; font-size: 1.6rem; }
+[lang="ar"] .sheet-nav a { font-family: var(--font-ar-display), sans-serif; }
+.sheet-q { background: transparent; color: var(--color-paper); border-color: var(--color-paper); }
