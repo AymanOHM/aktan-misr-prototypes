@@ -42,7 +42,7 @@ export const photoUrl = (name) => `${SITE}/img/${COLORS[name].v2 ? '' : 's/'}${n
 // One of the ruled intake photos (data/photos.json, made by crops.mjs --intake), with its ledger alt text.
 export const intake = (id, lang, opts) => real(id, ruledPhoto(id).alt[lang], opts);
 
-// A photo still to come (Ihram, Q13): a dashed tile the size of the photo slot, named, never a stand-in picture.
+// A photo still to come (Ihram, Q12): a dashed tile the size of the photo slot, named, never a stand-in picture.
 export const placeholder = (lang, name, { cls = 'ph' } = {}) => {
   const t = lang === 'ar' ? 'صورة قريباً' : 'Photo to come';
   return `<div class="${cls} ph--todo" role="img" aria-label="${esc(`${name}: ${t}`)}"><span aria-hidden="true">${t}</span></div>`;
@@ -90,7 +90,7 @@ const NAV = {
 };
 
 const T = {
-  en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', quoteShort: 'Quote', home: 'Aktan Misr Textile and Dyeing, home', sub: 'Textile &amp; Dyeing, previously Sehely',
+  en: { skip: 'Skip to content', menu: 'Menu', quote: 'Request a quote', quoteShort: 'Quote', home: 'Aktan Misr Textile &amp; Dyeing, previously Sehely, home', sub: 'Textile &amp; Dyeing, previously Sehely',
     statement: 'Write to export sales about <a href="/quote/">your next order</a>.' },
   ar: { skip: 'انتقل إلى المحتوى', menu: 'القائمة', quote: 'اطلب عرض سعر', quoteShort: 'عرض سعر', home: `${company.name.short.ar} للنسيج والصباغة، الصفحة الرئيسية`, sub: 'للنسيج والصباغة ش.م.م | سهيلي للنسيج سابقاً',
     statement: 'راسل قسم التصدير بشأن <a href="/ar/quote/">طلبيتك القادمة</a>.' },
@@ -110,7 +110,7 @@ function header(page) {
   <div class="container">
     <a class="wordmark" href="${homeHref}" aria-label="${t.home}">
       <img src="/assets/mark.png" width="140" height="128" alt="">
-      <span class="wordmark-name"><b class="wordmark-text">${company.name.wordmark[page.lang]}</b><span>${t.sub}</span></span>
+      <span class="wordmark-name"><b class="wordmark-text">${company.name.wordmark[page.lang]}</b> <span>${t.sub}</span></span>
     </a>
     ${page.path === homeHref ? `<a class="btn btn--solid bar__quote" href="${quoteHref}" aria-label="${t.quote}">${t.quoteShort}</a>\n    ` : ''}<button class="menu-toggle" type="button" data-menu-toggle aria-controls="site-nav" aria-expanded="false">${t.menu}</button>
     <nav id="site-nav" aria-label="${page.lang === 'ar' ? 'الرئيسية' : 'Main'}">

@@ -276,7 +276,7 @@ ${wovenBand('en')}
       <li><h3>Design</h3><p>${capacity.graphics.en}.</p></li>
       <li><h3>Lab dip and sample</h3><p>Your shade matched in our dye house and lab; samples in under ${terms.samples.days} working days.</p></li>
       <li><h3>Approval</h3><p>You approve the sample, shade and label before production.</p></li>
-      <li><h3>Production</h3><p>Woven, dyed and finished in one mill; lead time ${orFill(terms.leadTime, 'production lead time')}.</p></li>
+      <li><h3>Production</h3><p>Woven, dyed and finished in one mill; lead time ${orFill(terms.leadTime, 'to confirm')}.</p></li>
       <li><h3>Label, pack and ship</h3><p>${packingText('en')}; ${terms.shipping.en.charAt(0).toLowerCase() + terms.shipping.en.slice(1)}.</p></li>
     </ol>
     <p style="margin-top: var(--space-xl)">${quoteCta('buyer=customer-label', 'Send us your brief')}</p>

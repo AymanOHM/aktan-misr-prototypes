@@ -119,7 +119,7 @@ ${wovenBand('ar')}
       <li><h3>التصميم</h3><p>${capacity.graphics.ar}.</p></li>
       <li><h3>العينة</h3><p>مطابقة درجة اللون في مصبغتنا ومعملنا؛ ${terms.samples.ar}.</p></li>
       <li><h3>الموافقة</h3><p>توافق على العينة واللون والملصق قبل الإنتاج.</p></li>
-      <li><h3>الإنتاج</h3><p>في مصنع واحد؛ مدة الإنتاج ${orFill(terms.leadTime, 'مدة الإنتاج')}.</p></li>
+      <li><h3>الإنتاج</h3><p>في مصنع واحد؛ مدة الإنتاج ${orFill(terms.leadTime, 'قيد التأكيد')}.</p></li>
       <li><h3>التغليف والشحن</h3><p>${packingLine('ar')}؛ ${terms.shipping.ar}.</p></li>
     </ol>
   </div>
