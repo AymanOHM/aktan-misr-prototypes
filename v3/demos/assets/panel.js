@@ -1,6 +1,6 @@
 // Settings panel for the Step 4 demos. Loaded in <head>: applies saved settings before first paint, then builds
 // the panel when the DOM is ready. Settings persist in localStorage (when the frame allows it) and travel as a
-// share code in the hash (#look-...). Colour pickers measure WCAG contrast and refuse pairs that fail AA.
+// share code in the hash (#look-...). Colour pickers measure WCAG contrast and flag (never block) pairs that fail AA.
 {
   const root = document.documentElement;
   const cfg = JSON.parse(document.getElementById('demo-config').textContent);
@@ -183,8 +183,7 @@
         const msg = h('p', { class: 'dp-msg', role: 'status' });
         const use = h('button', { class: 'dp-btn dp-sm', type: 'button', onclick: () => {
           const r = check(c, pick.value);
-          if (!r.ok) { msg.textContent = `Not applied. ${r.text}.`; return; }
-          state[c.id] = pick.value.toLowerCase(); msg.textContent = `Applied. ${r.text}.`; changed();
+          state[c.id] = pick.value.toLowerCase(); msg.textContent = r.ok ? `Applied. ${r.text}.` : `Applied, but flagged. ${r.text}.`; changed();
         } }, 'Use this colour');
         fs.append(h('div', { class: 'dp-free' }, pick, use), msg);
       } else {
@@ -226,7 +225,7 @@
     panel.addEventListener('change', (e) => {
       const t = e.target; if (!t.dataset || !t.dataset.c) return;
       const c = ctl(t.dataset.c);
-      if (c.type === 'colour') { if (t.value && !check(c, t.value).ok) { refresh(); return; } state[c.id] = t.value || null; }
+      if (c.type === 'colour') { state[c.id] = t.value || null; }
       else { state[c.id] = t.value; if (c.type === 'preset') cfg.controls.filter((x) => x.type === 'colour').forEach((x) => { state[x.id] = null; }); }
       changed();
     });
@@ -242,7 +241,7 @@
         const c = ctl(r.dataset.c);
         r.checked = c.type === 'colour' ? (state[c.id] || '') === r.value : state[c.id] === r.value;
         if (c.type === 'colour' && r.value) {
-          const res = check(c, r.value); r.disabled = !res.ok;
+          const res = check(c, r.value);
           const out = document.getElementById(r.id + 'r'); if (out) { out.textContent = res.text; out.classList.toggle('bad', !res.ok); }
         }
       });

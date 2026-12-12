@@ -35,7 +35,8 @@
 .dp-pre { flex-direction: column; }
 .dp-pre .dp-opt label { width: 100%; }
 .dp-r { display: block; padding: 2px 2px 0; font-size: 12px; color: var(--dp-ok); }
-.dp-r.bad { color: var(--dp-bad); }
+.dp-r.bad { color: var(--dp-bad); font-weight: 700; }
+.dp-chip:has(.dp-r.bad) label { border-color: var(--dp-bad); border-style: dashed; }
 .dp-free { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .dp-free input[type="color"] { width: 48px; height: 40px; padding: 2px; border: 1px solid var(--dp-rule); border-radius: 8px; background: var(--dp-bg); cursor: pointer; }
 .dp-free .dp-sm { margin-top: 0; }
