@@ -65,7 +65,7 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
 <main id="main">
 <section class="top deep" aria-labelledby="h1"><div class="wrap">
   <h1 id="h1">The Flagship system</h1>
-  <p class="lede">Midnight, pale grey and one orange signal; Archivo Condensed for heads and figures, Cairo for Arabic. Built from the picked look, share code look-01610100201100000.</p>
+  <p class="lede">Midnight, pale grey and one red signal; Archivo Condensed for heads and figures, Cairo for Arabic. Built from the picked look, share code look-01610100201100000.</p>
   <p class="note">Source: <code>v3/assets/tokens.css</code> (tokens) and <code>v3/assets/site.css</code> (components), bundled into <code>v3/assets/v3.css</code> by <code>v3/_src/build.mjs</code>.</p>
 </div></section>
 
@@ -81,8 +81,8 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
     <div class="sw-card"><span class="chip-lg c-deep-2"></span><b>Deep 2</b><code>--color-deep-2 #162a44</code><p>A raised panel on midnight.</p></div>
     <div class="sw-card"><span class="chip-lg c-on-deep-2"></span><b>On deep 2</b><code>--color-on-deep-2 #cdd1d6</code><p>Secondary text on midnight, 11.4:1.</p></div>
     <div class="sw-card"><span class="chip-lg c-rule-deep"></span><b>Rule on deep</b><code>--color-rule-deep #4b5663</code><p>Hairlines on midnight.</p></div>
-    <div class="sw-card"><span class="chip-lg c-accent"></span><b>Accent</b><code>--color-accent #fd6d20</code><p>Yarn card 161343. Button fills, figure units and the active chapter on midnight. Never text, a focus ring or the only cue on light.</p></div>
-    <div class="sw-card"><span class="chip-lg c-accent-hover"></span><b>Accent hover</b><code>--color-accent-hover #fe8a4c</code><p>Lighter on hover, so the midnight label gains contrast.</p></div>
+    <div class="sw-card"><span class="chip-lg c-accent"></span><b>Accent</b><code>--color-accent #d21735</code><p>Yarn card 181660. Button fills with a white label; on midnight, large figure units, the active chapter and the current-page underline. Never body text on midnight.</p></div>
+    <div class="sw-card"><span class="chip-lg c-accent-hover"></span><b>Accent hover</b><code>--color-accent-hover #b5122c</code><p>Darker on hover, so the white label gains contrast.</p></div>
     <div class="sw-card"><span class="chip-lg c-error"></span><b>Error</b><code>--color-error #a92321</code><p>Field errors on light; <code>#fb988d</code> on midnight.</p></div>
   </div>
   <h3>Contrast, measured</h3>
@@ -93,12 +93,14 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
       <tr><th scope="row">Muted on paper</th><td class="num">8.1:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
       <tr><th scope="row">White on midnight</th><td class="num">17.2:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
       <tr><th scope="row">On deep 2 on midnight</th><td class="num">11.4:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
-      <tr><th scope="row">Midnight label on orange</th><td class="num">6.2:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
-      <tr><th scope="row">Midnight label on orange hover</th><td class="num">7.5:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
-      <tr><th scope="row">Orange on midnight (units, marker, focus)</th><td class="num">6.2:1</td><td>3:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">White label on red</th><td class="num">5.3:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">White label on red hover</th><td class="num">6.7:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Red on midnight (large figure units, markers)</th><td class="num">3.3:1</td><td>3:1</td><td class="pass">Pass</td></tr>
       <tr><th scope="row">Midnight focus ring on paper</th><td class="num">15.7:1</td><td>3:1</td><td class="pass">Pass</td></tr>
       <tr><th scope="row">Field edge (2 px midnight) on paper 2</th><td class="num">17.2:1</td><td>3:1</td><td class="pass">Pass</td></tr>
-      <tr><th scope="row">Orange on paper</th><td class="num">2.6:1</td><td>3:1</td><td>Not used for text, rings or cues</td></tr>
+      <tr><th scope="row">Red on paper</th><td class="num">4.8:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">White focus ring on midnight</th><td class="num">17.2:1</td><td>3:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Panel label #16181c on red</th><td class="num">3.3:1</td><td>4.5:1</td><td>Fails: replaced by white</td></tr>
     </tbody></table></div>
 </div></section>
 
@@ -106,15 +108,15 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
   <h2 id="type-h">Type scale, English and Arabic</h2>
   <p>Heads and figures: Archivo at width 62, weight 800, sentence case, line height 0.92 to 1.1. Text: Archivo 400 and 600 at 17 px, line height 1.6. Arabic: Cairo 800 for heads (74% of the English size, line height 1.25) and 400 and 600 for text at 18 px, line height 1.8. Three weights in all: 400, 600, 800.</p>
   <h3>English</h3>
-  <div class="scale-row"><span>Hero, to 134 px</span><p class="disp s-hero">68 jacquard looms</p></div>
-  <div class="scale-row"><span>Display, to 106 px</span><p class="disp s-display">Bath and face towels</p></div>
-  <div class="scale-row"><span>Section, to 78 px</span><p class="disp s-section">Six towel families</p></div>
-  <div class="scale-row"><span>Title, to 34 px</span><p class="disp s-title">Dye house</p></div>
-  <div class="scale-row"><span>Lead, to 26 px</span><p class="s-lead">Terry, velour and jacquard in 100% cotton.</p></div>
+  <div class="scale-row"><span>Hero, to 124 px</span><p class="disp s-hero">68 jacquard looms</p></div>
+  <div class="scale-row"><span>Page head, to 110 px</span><p class="disp s-display">Bath and face towels</p></div>
+  <div class="scale-row"><span>Section, to 70 px</span><p class="disp s-section">Six towel families</p></div>
+  <div class="scale-row"><span>Title, to 30 px</span><p class="disp s-title">Dye house</p></div>
+  <div class="scale-row"><span>Lead, to 27 px</span><p class="s-lead">Terry, velour and jacquard in 100% cotton.</p></div>
   <div class="scale-row"><span>Body, 17 px</span><p class="s-md">Yarn and fabric dyed 200 kg to 1 ton a batch, and checked in our own lab.</p></div>
   <div class="scale-row"><span>Small, 15 px</span><p class="s-sm">Labels, nav, captions, table heads</p></div>
   <div class="scale-row"><span>Extra small, 13 px</span><p class="s-xs">Colour codes and legal lines</p></div>
-  <div class="scale-row"><span>Figure, to 168 px</span><p><b class="fig">15<small>t</small></b></p></div>
+  <div class="scale-row"><span>Figure, to 138 px</span><p><b class="fig">15<small>t</small></b></p></div>
   <h3>Arabic</h3>
   <div class="ar" lang="ar" dir="rtl">
     <div class="scale-row"><span>العنوان الرئيسي</span><p class="disp s-hero">فوط مصرية للتصدير</p></div>
@@ -140,7 +142,7 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
       <div class="space-row"><i class="w-4xl"></i><code class="mono">4xl 144</code></div>
     </div>
     <ul class="do">
-      <li>Sections: 80 to 144 px apart (<code>--sp-section</code>); blocks inside a section 32 to 56 px (<code>--sp-block</code>).</li>
+      <li>Sections: 72 to 136 px apart (<code>--sp-section</code>); blocks inside a section 32 to 56 px (<code>--sp-block</code>).</li>
       <li>Container 1360 px, gutters 16 to 64 px; the measure holds at 1920.</li>
       <li>Radius: 4 px on buttons, fields and boxes; photos square-cornered.</li>
       <li>Lines: 2 px for structure (field edges, section rules, table heads), 1 px hairlines between rows.</li>
@@ -157,9 +159,9 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
   <h3>Buttons on midnight</h3>
   <div class="panel deep"><div class="row-demo"><a class="btn" href="#controls">Request a quote</a><a class="btn btn-s" href="#controls">See the mill</a><a class="more" href="#controls">All six departments</a></div></div>
   <ul class="do" style="margin-top:var(--space-xl)">
-    <li>One primary: orange fill, midnight label, 52 px, 4 px corners. It always asks for a quote.</li>
+    <li>One primary: red fill, white label, 52 px, 4 px corners. It always asks for a quote.</li>
     <li>Secondary: a 2 px outline in the surface's ink; fills with that ink on hover over 0.45 s.</li>
-    <li>Press moves 1 px down; focus is a 3 px ring, midnight on light and orange on midnight, shown at once.</li>
+    <li>Press moves 1 px down; focus is a 3 px ring, midnight on light and white on midnight, shown at once.</li>
   </ul>
   <h3>Fields</h3>
   <form class="qf fields" novalidate onsubmit="return false">
@@ -190,12 +192,13 @@ table.ct td, table.ct th { font-size: var(--text-sm); }
 
 <section class="sys" id="changes" aria-labelledby="changes-h"><div class="wrap">
   <h2 id="changes-h">What changed from the picked look</h2>
-  <p>The panel flagged no AA failure for look-01610100201100000. These pairs pass its checks but fail or blur in use, so the system changes them:</p>
+  <p>One pair in look-01610100201100000 fails AA, and the rest pass but blur in use, so the system changes them:</p>
   <ol class="changes">
-    <li><b>Orange is never a focus ring or the only cue on light.</b> Orange on the grey page is 2.6:1, under the 3:1 a ring or state marker needs. On light the focus ring is midnight (15.7:1); orange stays a fill with a midnight label, or a marker on midnight (6.2:1).</li>
+    <li><b>The button label is white.</b> The panel set it to near-black #16181c, which is 3.3:1 on red and fails AA. White on red is 5.3:1.</li>
+    <li><b>Hover darkens.</b> With a white label, a darker red (#b5122c) raises contrast to 6.7:1.</li>
+    <li><b>Focus on midnight is white, not red.</b> Red on midnight is 3.3:1, just over the 3:1 a ring needs; white is 17.2:1. On light the ring is midnight (15.7:1).</li>
+    <li><b>Red on midnight stays large.</b> At 3.3:1 it is used only for the big figure units, the active chapter bar and the current-page underline, never for body text.</li>
     <li><b>The raised surface is white again.</b> In the pick, paper 2 (#f1f3f5) was the same as the grey ground (#f2f3f4), so wells and fields vanished. Paper 2 is now #fbfdfe.</li>
-    <li><b>One label colour on orange.</b> The panel set the button label to near-black #16181c; it is now midnight, so the page uses one ink (6.2:1).</li>
-    <li><b>Hover lightens.</b> The demo hover darkened orange toward its label, which lowers contrast; it now lightens to #fe8a4c (7.5:1).</li>
     <li><b>The ground keeps a hint of midnight.</b> #f2f3f4 had no hue; #f1f3f6 is the same lightness tinted toward the ink, so the greys belong to one family.</li>
     <li><b>Tokens ship as hex with their OKLCH values noted,</b> because older Safari and the axe checker misread <code>oklch()</code>.</li>
   </ol>

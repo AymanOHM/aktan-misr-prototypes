@@ -12,7 +12,7 @@ const bath = families.find((f) => f.key === 'bath-towels');
 const to = (s, l) => s.replace(/(\d+)\s*[–-]\s*(\d+)/g, l === 'ar' ? '$1 إلى $2' : '$1 to $2');
 const NB = '‑'; // non-breaking hyphen for El‑Mahalla
 
-// Range tiles: the photo is the most beautiful of ours that fits the family on midnight and orange.
+// Range tiles: the photo is the most beautiful of ours that fits the family on midnight and red.
 const TILES = [
   { key: 'bath-towels', photo: 'C14', pos: '50% 40%' },
   { key: 'beach-towels', photo: 'C03', pos: '50% 45%' },

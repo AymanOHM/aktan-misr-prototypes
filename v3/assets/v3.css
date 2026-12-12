@@ -1,5 +1,5 @@
 /* Hallmark · shape: Flagship (full-bleed scale photo, figure wall, mill chapters, range, label and colour, proof, the quote) · genre: editorial · theme: custom · job: enquire (request a quote) · idea: "the mill at full scale: its own fair stand full bleed, its figures huge on a midnight band" · vibe: "power, scale, export, condensed, exact"
- * paper: oklch(96.4% 0.005 255) · accent: oklch(70.3% 0.193 43.6), yarn card 161343, fills only · display: Archivo Condensed 800 · body: Archivo · hero: B02 full bleed under a midnight scrim, head, one sentence and two actions on the inline-start foot · nav: transparent over the photo, midnight on scroll, quote button at the end · footer: midnight block, legal name, address, links · imagery: our photographs only · signature: 68 / 10 t / 15 t / 1956 set huge on the midnight band
+ * paper: oklch(96.4% 0.005 255) · accent: oklch(55.3% 0.213 21.6), yarn card 181660 red, fills and markers · display: Archivo Condensed 800 · body: Archivo · hero: B02 full bleed under a midnight scrim, head, one sentence and two actions on the inline-start foot · nav: transparent over the photo, midnight on scroll, quote button at the end · footer: midnight block, legal name, address, links · imagery: our photographs only · signature: 68 / 10 t / 15 t / 1956 set huge on the midnight band
  * axes: light/display-condensed/warm · posture: deep band declared (midnight is a surface, not accent) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a scale-led mill page could be any big mill; every figure, photo and head is Aktan Misr's own (its fair stand, its looms, its dye house, its yarn card), nothing generic */
 /* Hallmark · waive 39b · chapter rows hold a title-size name and its fact, 56px minimum, list items not buttons in a bar · the five mill departments read as rows, as on the v2 mill chapter */
@@ -8,7 +8,7 @@
 /* Hallmark · dismissed 49 · chapter buttons are two-part rows (department and its fact) meant to wrap on a phone */
 /* Hallmark · dismissed 58 · the quote screen counts field labels and hints, all needed to fill the form; the bath FAQ screen counts answers inside closed items, which are not painted until opened */
 /* Hallmark · dismissed 77 · the quote page is a form page: head, form, footer */
-/* Hallmark · answered F4 · two filled orange buttons can share a screen only in the header and the hero, both the same action (request a quote) */
+/* Hallmark · answered F4 · two filled red buttons can share a screen only in the header and the hero, both the same action (request a quote) */
 /* Built by v3/_src/build.mjs from site.css, fonts.css, tokens.css and yarn.css; edit those, not this. */
 /* Self-hosted faces (SIL Open Font License): Archivo (variable width 62 to 100, weight 400 to 800) and Cairo (variable weight).
  * Fetched from Google Fonts; only the subsets the demo uses. */
@@ -51,12 +51,12 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 /* Aktan Misr v3 design tokens: the Flagship system, from the picked look look-01610100201100000 (Step 5a, 2026-12-12).
- * Midnight deep colour, pale grey ground, orange 161343 accent (fills only), Archivo Condensed 800 + Archivo, Cairo for Arabic,
+ * Midnight deep colour, pale grey ground, red 181660 accent, Archivo Condensed 800 + Archivo, Cairo for Arabic,
  * Huge type scale, huge figures, medium density, 4 px buttons and boxes, 2 px boxed fields, soft shadows, open containers,
  * full-bleed photos, header over the photo, heavy deep band, slow motion. Documented at /v3/system/.
  * Contrast notes (WCAG 2.2): ink on paper 15.7:1, muted on paper 8.1:1, white on deep 17.2:1, on-deep-2 on deep 11.4:1,
- * deep label on accent 6.2:1, accent on deep 6.2:1. Accent on paper is 2.6:1, so the accent is never text, a focus ring
- * or the only state cue on a light ground. */
+ * white label on accent 5.3:1 (6.7:1 on hover), accent on paper 4.8:1, accent on deep 3.3:1. On midnight the accent is
+ * only a large figure unit, a marker or an underline (3:1 is enough), never body text or the focus ring. */
 :root {
   /* Colour: grounds */
   --color-paper: #f1f3f6;        /* oklch(96.4% 0.005 255) · pale grey #f2f3f4, tinted toward midnight */
@@ -73,10 +73,10 @@
   --color-on-deep-2: #cdd1d6;      /* oklch(86% 0.008 255) · secondary text on deep, 11.4:1 */
   --color-rule-deep: #4b5663;  /* oklch(44.9% 0.025 252.7) · hairlines on deep, decorative only */
   /* Colour: the signal */
-  --color-accent: #fd6d20;      /* oklch(70.3% 0.193 43.6) · yarn card 161343 orange #fd6d20: button fills, figure units on deep, the active chapter on deep */
-  --color-accent-hover: #fe8a4c;     /* oklch(75% 0.16 47) · lighter on hover, so the label gains contrast (7.5:1) */
-  --color-accent-ink: #0c1a2c; /* oklch(21.5% 0.041 255.4) · midnight on orange, 6.2:1 */
-  --color-focus: #0c1a2c;      /* oklch(21.5% 0.041 255.4) · on light; deep surfaces switch it to the accent */
+  --color-accent: #d21735;      /* oklch(55.3% 0.213 21.6) · yarn card 181660 red #d21735: button fills, figure units and markers on deep */
+  --color-accent-hover: #b5122c;     /* oklch(49.5% 0.191 21.7) · darker on hover, so the white label gains contrast (6.7:1) */
+  --color-accent-ink: #fbfdfe; /* oklch(99.2% 0.003 255) · white on red, 5.3:1 (the panel's #16181c was 3.3:1, an AA fail) */
+  --color-focus: #0c1a2c;      /* oklch(21.5% 0.041 255.4) · on light; deep surfaces switch it to white */
   --color-scrim: #0c1a2c; /* oklch(21.5% 0.041 255.4) */
   --color-error: #a92321;            /* oklch(48% 0.17 27) · 6.4:1 on paper */
   --color-error-on-deep: #fb988d; /* oklch(78% 0.12 27) · errors on midnight, 8.3:1 */
@@ -91,21 +91,21 @@
   --text-xs: 0.8125rem;                         /* 13 px: chip codes, legal */
   --text-sm: 0.9375rem;                         /* 15 px: labels, nav, captions */
   --text-md: 1.0625rem;                         /* 17 px: body */
-  --text-lead: clamp(1.25rem, 0.45vw + 1.05rem, 1.6rem);
-  --text-title: clamp(1.45rem, 0.8vw + 1.1rem, 2.1rem);
-  --text-section: clamp(2.6rem, 3.2vw + 1.2rem, 4.9rem);
-  --text-display: clamp(3.2rem, 5vw + 1.4rem, 6.6rem);
-  --text-hero: clamp(3.6rem, 6.4vw + 1.2rem, 8.4rem);
-  --text-fig: clamp(4.4rem, 7.4vw + 1rem, 10.5rem);
+  --text-lead: clamp(1.42rem, 0.44vw + 1.26rem, 1.7rem);     /* demo lead x 1.26 (Huge) */
+  --text-title: clamp(1.51rem, 0.76vw + 1.26rem, 1.89rem);  /* demo title x 1.26 (Huge) */
+  --text-section: clamp(2.68rem, 2.82vw + 1.41rem, 4.375rem); /* demo h2: section x 1.26 (Huge) x 1.12 */
+  --text-display: clamp(3.62rem, 5.22vw + 1.45rem, 6.88rem); /* demo page head: display x 1.26 x 1.15 */
+  --text-hero: clamp(4.1rem, 5.9vw + 1.64rem, 7.78rem);      /* demo hero head: display x 1.26 x 1.3 */
+  --text-fig: clamp(3.91rem, 6.44vw + 1.15rem, 8.625rem);    /* demo band figure: Huge (k 1) x 1.15 */
   /* Arabic: Cairo is wide and tall, so heads step down and lines open up */
   --ar-scale: 0.74; --lh-ar-head: 1.25; --lh-ar-body: 1.8; --text-ar-body: 1.125rem;
 
   /* Space: one scale; sections at 120 px or more on desktop */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
   --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --sp-section: clamp(80px, 9vw, 144px);
-  --sp-block: clamp(32px, 3.6vw, 56px);
-  --container: 1360px; --gutter: clamp(16px, 4.4vw, 64px); --gap: clamp(16px, 2.4vw, 36px);
+  --sp-section: clamp(72px, 8vw, 136px);   /* Medium density (k 1) */
+  --sp-block: clamp(32px, 3.4vw, 56px);
+  --container: 1360px; --gutter: clamp(16px, 4vw, 64px); --gap: clamp(16px, 2.4vw, 36px);
 
   /* Shape */
   --radius-btn: 4px; --radius-box: 4px; --radius-ph: 0px;
@@ -209,13 +209,13 @@ h3 { font-size: var(--text-title); line-height: 1.1; }
 /* Layout */
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 main > section { padding-block: var(--sp-section); }
-.deep { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-accent); --color-muted: var(--color-on-deep-2); --color-rule: var(--color-rule-deep); --color-error: var(--color-error-on-deep); }
+.deep { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); --color-muted: var(--color-on-deep-2); --color-rule: var(--color-rule-deep); --color-error: var(--color-error-on-deep); }
 .well { background: var(--color-paper-2); }
 .skip { position: absolute; inset-inline-start: var(--space-md); top: -200px; z-index: 400; background: var(--color-ink); color: var(--color-on-deep); padding: var(--space-sm) var(--space-md); }
 .skip:focus { top: var(--space-md); }
 
 /* Header: transparent over the photo or the deep head, midnight once the page scrolls */
-.hd { position: fixed; top: 0; inset-inline: 0; z-index: var(--z-nav); background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-accent); transition: background-color var(--dur-ui) var(--ease-soft), box-shadow var(--dur-ui) var(--ease-soft); }
+.hd { position: fixed; top: 0; inset-inline: 0; z-index: var(--z-nav); background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); transition: background-color var(--dur-ui) var(--ease-soft), box-shadow var(--dur-ui) var(--ease-soft); }
 .p-home .hd:not(.is-solid):not(.is-open) { background: linear-gradient(color-mix(in oklab, var(--color-scrim) 88%, transparent), color-mix(in oklab, var(--color-scrim) 60%, transparent)); }
 .hd.is-solid, .hd.is-open { box-shadow: 0 1px 0 var(--color-rule-deep); }
 .hd-in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--hd-h); max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
@@ -238,13 +238,13 @@ main > section { padding-block: var(--sp-section); }
 .sheet-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-top: auto; padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); }
 .sheet-figs b { display: block; font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: 2.4rem; line-height: 1; }
 :lang(ar) .sheet-figs b { font-family: var(--font-ar); font-stretch: 100%; font-size: 1.9rem; }
-.sheet-figs small { font-size: 0.5em; color: var(--color-accent); }
+.sheet-figs small { font-size: 0.5em; color: var(--color-on-deep-2); } /* red on midnight is 3.3:1, kept for large units only */
 .sheet-figs span { font-size: var(--text-xs); color: var(--color-on-deep-2); }
 .sheet .btn { justify-content: center; min-height: 56px; }
 @media (max-width: 75rem) { .nav, .hd-in > .lang { display: none; } .menu-btn { display: inline-flex; } }
 @media (max-width: 40rem) { .hd-in > .hd-q { display: none; } }
 
-/* Buttons: one primary style (orange fill, midnight label), one secondary (2 px outline in the surface's ink) */
+/* Buttons: one primary style (red fill, white label), one secondary (2 px outline in the surface's ink) */
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-xl); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--btn-h); padding: 0 var(--space-lg); border: var(--line) solid var(--color-accent); border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-body); font-weight: var(--fw-strong); font-size: var(--text-md); line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-ui) var(--ease-soft), border-color var(--dur-ui) var(--ease-soft), color var(--dur-ui) var(--ease-soft), transform var(--dur-press) var(--ease-soft); }
 :lang(ar) .btn { font-family: var(--font-ar); font-weight: var(--fw-display); }
@@ -303,7 +303,7 @@ main > section.phead + section { padding-top: calc(var(--sp-section) * 0.6); }
 .band-note { margin-top: var(--sp-block); padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); color: var(--color-on-deep-2); max-width: 70ch; }
 @media (max-width: 52rem) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } .figs li:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; } }
 
-/* Mill chapters (Home): one photo, five departments, the active one marked in orange on midnight */
+/* Mill chapters (Home): one photo, five departments, the active one marked in red on midnight */
 main > section.mill { padding-top: calc(var(--sp-section) * 0.5); }
 .mill-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 1.5); margin-top: var(--sp-block); align-items: start; }
 .mill-ph { aspect-ratio: 3 / 2; }

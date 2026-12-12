@@ -1,5 +1,5 @@
 /* Hallmark · shape: Flagship (full-bleed scale photo, figure wall, mill chapters, range, label and colour, proof, the quote) · genre: editorial · theme: custom · job: enquire (request a quote) · idea: "the mill at full scale: its own fair stand full bleed, its figures huge on a midnight band" · vibe: "power, scale, export, condensed, exact"
- * paper: oklch(96.4% 0.005 255) · accent: oklch(70.3% 0.193 43.6), yarn card 161343, fills only · display: Archivo Condensed 800 · body: Archivo · hero: B02 full bleed under a midnight scrim, head, one sentence and two actions on the inline-start foot · nav: transparent over the photo, midnight on scroll, quote button at the end · footer: midnight block, legal name, address, links · imagery: our photographs only · signature: 68 / 10 t / 15 t / 1956 set huge on the midnight band
+ * paper: oklch(96.4% 0.005 255) · accent: oklch(55.3% 0.213 21.6), yarn card 181660 red, fills and markers · display: Archivo Condensed 800 · body: Archivo · hero: B02 full bleed under a midnight scrim, head, one sentence and two actions on the inline-start foot · nav: transparent over the photo, midnight on scroll, quote button at the end · footer: midnight block, legal name, address, links · imagery: our photographs only · signature: 68 / 10 t / 15 t / 1956 set huge on the midnight band
  * axes: light/display-condensed/warm · posture: deep band declared (midnight is a surface, not accent) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a scale-led mill page could be any big mill; every figure, photo and head is Aktan Misr's own (its fair stand, its looms, its dye house, its yarn card), nothing generic */
 /* Hallmark · waive 39b · chapter rows hold a title-size name and its fact, 56px minimum, list items not buttons in a bar · the five mill departments read as rows, as on the v2 mill chapter */
@@ -8,7 +8,7 @@
 /* Hallmark · dismissed 49 · chapter buttons are two-part rows (department and its fact) meant to wrap on a phone */
 /* Hallmark · dismissed 58 · the quote screen counts field labels and hints, all needed to fill the form; the bath FAQ screen counts answers inside closed items, which are not painted until opened */
 /* Hallmark · dismissed 77 · the quote page is a form page: head, form, footer */
-/* Hallmark · answered F4 · two filled orange buttons can share a screen only in the header and the hero, both the same action (request a quote) */
+/* Hallmark · answered F4 · two filled red buttons can share a screen only in the header and the hero, both the same action (request a quote) */
 @import url("./fonts.css");
 @import url("./tokens.css");
 @import url("./yarn.css");
@@ -50,13 +50,13 @@ h3 { font-size: var(--text-title); line-height: 1.1; }
 /* Layout */
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
 main > section { padding-block: var(--sp-section); }
-.deep { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-accent); --color-muted: var(--color-on-deep-2); --color-rule: var(--color-rule-deep); --color-error: var(--color-error-on-deep); }
+.deep { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); --color-muted: var(--color-on-deep-2); --color-rule: var(--color-rule-deep); --color-error: var(--color-error-on-deep); }
 .well { background: var(--color-paper-2); }
 .skip { position: absolute; inset-inline-start: var(--space-md); top: -200px; z-index: 400; background: var(--color-ink); color: var(--color-on-deep); padding: var(--space-sm) var(--space-md); }
 .skip:focus { top: var(--space-md); }
 
 /* Header: transparent over the photo or the deep head, midnight once the page scrolls */
-.hd { position: fixed; top: 0; inset-inline: 0; z-index: var(--z-nav); background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-accent); transition: background-color var(--dur-ui) var(--ease-soft), box-shadow var(--dur-ui) var(--ease-soft); }
+.hd { position: fixed; top: 0; inset-inline: 0; z-index: var(--z-nav); background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); transition: background-color var(--dur-ui) var(--ease-soft), box-shadow var(--dur-ui) var(--ease-soft); }
 .p-home .hd:not(.is-solid):not(.is-open) { background: linear-gradient(color-mix(in oklab, var(--color-scrim) 88%, transparent), color-mix(in oklab, var(--color-scrim) 60%, transparent)); }
 .hd.is-solid, .hd.is-open { box-shadow: 0 1px 0 var(--color-rule-deep); }
 .hd-in { display: flex; align-items: center; gap: var(--space-lg); min-height: var(--hd-h); max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
@@ -79,13 +79,13 @@ main > section { padding-block: var(--sp-section); }
 .sheet-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-top: auto; padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); }
 .sheet-figs b { display: block; font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: 2.4rem; line-height: 1; }
 :lang(ar) .sheet-figs b { font-family: var(--font-ar); font-stretch: 100%; font-size: 1.9rem; }
-.sheet-figs small { font-size: 0.5em; color: var(--color-accent); }
+.sheet-figs small { font-size: 0.5em; color: var(--color-on-deep-2); } /* red on midnight is 3.3:1, kept for large units only */
 .sheet-figs span { font-size: var(--text-xs); color: var(--color-on-deep-2); }
 .sheet .btn { justify-content: center; min-height: 56px; }
 @media (max-width: 75rem) { .nav, .hd-in > .lang { display: none; } .menu-btn { display: inline-flex; } }
 @media (max-width: 40rem) { .hd-in > .hd-q { display: none; } }
 
-/* Buttons: one primary style (orange fill, midnight label), one secondary (2 px outline in the surface's ink) */
+/* Buttons: one primary style (red fill, white label), one secondary (2 px outline in the surface's ink) */
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-xl); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--btn-h); padding: 0 var(--space-lg); border: var(--line) solid var(--color-accent); border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font-family: var(--font-body); font-weight: var(--fw-strong); font-size: var(--text-md); line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-ui) var(--ease-soft), border-color var(--dur-ui) var(--ease-soft), color var(--dur-ui) var(--ease-soft), transform var(--dur-press) var(--ease-soft); }
 :lang(ar) .btn { font-family: var(--font-ar); font-weight: var(--fw-display); }
@@ -144,7 +144,7 @@ main > section.phead + section { padding-top: calc(var(--sp-section) * 0.6); }
 .band-note { margin-top: var(--sp-block); padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); color: var(--color-on-deep-2); max-width: 70ch; }
 @media (max-width: 52rem) { .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); } .figs li:nth-child(odd) { border-inline-start: 0; padding-inline-start: 0; } }
 
-/* Mill chapters (Home): one photo, five departments, the active one marked in orange on midnight */
+/* Mill chapters (Home): one photo, five departments, the active one marked in red on midnight */
 main > section.mill { padding-top: calc(var(--sp-section) * 0.5); }
 .mill-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 1.5); margin-top: var(--sp-block); align-items: start; }
 .mill-ph { aspect-ratio: 3 / 2; }

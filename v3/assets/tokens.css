@@ -1,10 +1,10 @@
 /* Aktan Misr v3 design tokens: the Flagship system, from the picked look look-01610100201100000 (Step 5a, 2026-12-12).
- * Midnight deep colour, pale grey ground, orange 161343 accent (fills only), Archivo Condensed 800 + Archivo, Cairo for Arabic,
+ * Midnight deep colour, pale grey ground, red 181660 accent, Archivo Condensed 800 + Archivo, Cairo for Arabic,
  * Huge type scale, huge figures, medium density, 4 px buttons and boxes, 2 px boxed fields, soft shadows, open containers,
  * full-bleed photos, header over the photo, heavy deep band, slow motion. Documented at /v3/system/.
  * Contrast notes (WCAG 2.2): ink on paper 15.7:1, muted on paper 8.1:1, white on deep 17.2:1, on-deep-2 on deep 11.4:1,
- * deep label on accent 6.2:1, accent on deep 6.2:1. Accent on paper is 2.6:1, so the accent is never text, a focus ring
- * or the only state cue on a light ground. */
+ * white label on accent 5.3:1 (6.7:1 on hover), accent on paper 4.8:1, accent on deep 3.3:1. On midnight the accent is
+ * only a large figure unit, a marker or an underline (3:1 is enough), never body text or the focus ring. */
 :root {
   /* Colour: grounds */
   --color-paper: #f1f3f6;        /* oklch(96.4% 0.005 255) · pale grey #f2f3f4, tinted toward midnight */
@@ -21,10 +21,10 @@
   --color-on-deep-2: #cdd1d6;      /* oklch(86% 0.008 255) · secondary text on deep, 11.4:1 */
   --color-rule-deep: #4b5663;  /* oklch(44.9% 0.025 252.7) · hairlines on deep, decorative only */
   /* Colour: the signal */
-  --color-accent: #fd6d20;      /* oklch(70.3% 0.193 43.6) · yarn card 161343 orange #fd6d20: button fills, figure units on deep, the active chapter on deep */
-  --color-accent-hover: #fe8a4c;     /* oklch(75% 0.16 47) · lighter on hover, so the label gains contrast (7.5:1) */
-  --color-accent-ink: #0c1a2c; /* oklch(21.5% 0.041 255.4) · midnight on orange, 6.2:1 */
-  --color-focus: #0c1a2c;      /* oklch(21.5% 0.041 255.4) · on light; deep surfaces switch it to the accent */
+  --color-accent: #d21735;      /* oklch(55.3% 0.213 21.6) · yarn card 181660 red #d21735: button fills, figure units and markers on deep */
+  --color-accent-hover: #b5122c;     /* oklch(49.5% 0.191 21.7) · darker on hover, so the white label gains contrast (6.7:1) */
+  --color-accent-ink: #fbfdfe; /* oklch(99.2% 0.003 255) · white on red, 5.3:1 (the panel's #16181c was 3.3:1, an AA fail) */
+  --color-focus: #0c1a2c;      /* oklch(21.5% 0.041 255.4) · on light; deep surfaces switch it to white */
   --color-scrim: #0c1a2c; /* oklch(21.5% 0.041 255.4) */
   --color-error: #a92321;            /* oklch(48% 0.17 27) · 6.4:1 on paper */
   --color-error-on-deep: #fb988d; /* oklch(78% 0.12 27) · errors on midnight, 8.3:1 */
@@ -39,21 +39,21 @@
   --text-xs: 0.8125rem;                         /* 13 px: chip codes, legal */
   --text-sm: 0.9375rem;                         /* 15 px: labels, nav, captions */
   --text-md: 1.0625rem;                         /* 17 px: body */
-  --text-lead: clamp(1.25rem, 0.45vw + 1.05rem, 1.6rem);
-  --text-title: clamp(1.45rem, 0.8vw + 1.1rem, 2.1rem);
-  --text-section: clamp(2.6rem, 3.2vw + 1.2rem, 4.9rem);
-  --text-display: clamp(3.2rem, 5vw + 1.4rem, 6.6rem);
-  --text-hero: clamp(3.6rem, 6.4vw + 1.2rem, 8.4rem);
-  --text-fig: clamp(4.4rem, 7.4vw + 1rem, 10.5rem);
+  --text-lead: clamp(1.42rem, 0.44vw + 1.26rem, 1.7rem);     /* demo lead x 1.26 (Huge) */
+  --text-title: clamp(1.51rem, 0.76vw + 1.26rem, 1.89rem);  /* demo title x 1.26 (Huge) */
+  --text-section: clamp(2.68rem, 2.82vw + 1.41rem, 4.375rem); /* demo h2: section x 1.26 (Huge) x 1.12 */
+  --text-display: clamp(3.62rem, 5.22vw + 1.45rem, 6.88rem); /* demo page head: display x 1.26 x 1.15 */
+  --text-hero: clamp(4.1rem, 5.9vw + 1.64rem, 7.78rem);      /* demo hero head: display x 1.26 x 1.3 */
+  --text-fig: clamp(3.91rem, 6.44vw + 1.15rem, 8.625rem);    /* demo band figure: Huge (k 1) x 1.15 */
   /* Arabic: Cairo is wide and tall, so heads step down and lines open up */
   --ar-scale: 0.74; --lh-ar-head: 1.25; --lh-ar-body: 1.8; --text-ar-body: 1.125rem;
 
   /* Space: one scale; sections at 120 px or more on desktop */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
   --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
-  --sp-section: clamp(80px, 9vw, 144px);
-  --sp-block: clamp(32px, 3.6vw, 56px);
-  --container: 1360px; --gutter: clamp(16px, 4.4vw, 64px); --gap: clamp(16px, 2.4vw, 36px);
+  --sp-section: clamp(72px, 8vw, 136px);   /* Medium density (k 1) */
+  --sp-block: clamp(32px, 3.4vw, 56px);
+  --container: 1360px; --gutter: clamp(16px, 4vw, 64px); --gap: clamp(16px, 2.4vw, 36px);
 
   /* Shape */
   --radius-btn: 4px; --radius-box: 4px; --radius-ph: 0px;
