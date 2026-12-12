@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="p-quote">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request a quote for towels and bathrobes | Aktan Misr</title>
+<meta name="description" content="Ask Aktan Misr for a quote: add one line per item with product, size and quantity. Samples in under 7 working days.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://aymanohm.github.io/aktan-misr-prototypes/v3/quote/">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/v3.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" data-hd>
+  <div class="hd-in">
+    <a class="brand" href="../"><span class="boll" aria-hidden="true"></span><span class="wordmark" lang="en">AKTAN MISR</span><span class="vh">, Home</span></a>
+    <nav class="nav" aria-label="Main"><ul><li><a href="../../v2/customer-label/">Customer label</a></li><li><a href="../products/bath-towels/">Products</a></li><li><a href="../../v2/hotels/" hreflang="en">Hotels</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../../v2/quality/">Quality</a></li><li><a href="../../v2/about/">About</a></li></ul></nav>
+    
+    <a class="btn hd-q" href="../quote/">Request a quote</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
+  </div>
+</header>
+<nav class="sheet deep" id="sheet" aria-label="Menu" hidden>
+  <div class="sheet-in">
+    <ul class="sheet-nav"><li><a href="../../v2/customer-label/">Customer label</a></li><li><a href="../products/bath-towels/">Products</a></li><li><a href="../../v2/hotels/" hreflang="en">Hotels</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../../v2/quality/">Quality</a></li><li><a href="../../v2/about/">About</a></li></ul>
+    <ul class="sheet-figs" aria-label="The mill in figures"><li><b>68</b><span>jacquard looms</span></li><li><b>10<small>t</small></b><span>woven a day</span></li><li><b>15<small>t</small></b><span>dyed a day, own lab</span></li></ul>
+    <a class="btn" href="../quote/">Request a quote</a>
+  </div>
+</nav>
+<main id="main">
+<section class="phead deep" aria-labelledby="h1"><div class="wrap">
+  <h1 id="h1">Request a quote</h1><p class="lede">One line per item. We reply by email with a quote.</p>
+</div></section>
+<section class="quote" aria-label="Quote form"><div class="wrap quote-grid">
+  <form class="qf" data-endpoint="" novalidate aria-describedby="q-status">
+    <p id="q-sum" class="status is-err" role="alert" hidden></p>
+    <fieldset><legend>You are buying for</legend><div class="seg"><input type="radio" name="buyer" id="b-brand" value="brand" checked><label for="b-brand">A brand or retailer</label><input type="radio" name="buyer" id="b-importer" value="importer"><label for="b-importer">An importer or distributor</label><input type="radio" name="buyer" id="b-hotel" value="hotel"><label for="b-hotel">A hotel or resort</label><input type="radio" name="buyer" id="b-other" value="other"><label for="b-other">Something else</label></div></fieldset>
+    <fieldset><legend>What to make</legend><ol class="rows-q"><li class="row">
+        <div class="f"><label for="p-1">Product</label><select id="p-1" name="product" aria-describedby="p-1-e"><option value="">Choose</option><option value="bath-towels">Bath and face towels</option><option value="beach-towels">Beach towels</option><option value="pareo">Pareo</option><option value="kitchen-towels">Kitchen towels</option><option value="hotel-towels">Hotel towels</option><option value="bathrobes">Bathrobes</option><option value="poncho">Ponchos</option><option value="ihram">Ihram</option></select><span class="err" id="p-1-e"></span></div>
+        <div class="f"><label for="s-1">Size</label><select id="s-1" name="size"><option value="">Choose</option><option>30 × 30 cm</option><option>30 × 50 cm</option><option>50 × 50 cm</option><option>50 × 100 cm</option><option>70 × 140 cm</option><option>86 × 160 cm</option><option>100 × 180 cm</option><option value="other">Other size (say which in the message)</option></select><span class="err"></span></div>
+        <div class="f"><label for="q-1">Quantity, pieces</label><input id="q-1" name="qty" type="number" inputmode="numeric" min="1" step="1" aria-describedby="q-1-e"><span class="err" id="q-1-e"></span></div>
+        <button class="rm" type="button" aria-label="Remove item 1" disabled><svg viewBox="0 0 16 16" aria-hidden="true" width="16" height="16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </li></ol>
+      <p class="hint">Minimums start at 500 pieces for jumbo sizes.</p>
+      <button class="btn btn-s add" type="button">Add another item</button></fieldset>
+    <fieldset class="hotel" data-hotel><legend>Your hotels</legend><div class="pair"><div class="f"><label for="props">Number of properties</label><input id="props" name="properties" type="number" inputmode="numeric" min="1"></div><div class="f"><label for="rooms">Rooms in total</label><input id="rooms" name="rooms" type="number" inputmode="numeric" min="1"></div></div></fieldset>
+    <fieldset><legend>About you</legend>
+      <div class="pair"><div class="f"><label for="name">Name</label><input id="name" name="name" autocomplete="name"></div><div class="f"><label for="company">Company</label><input id="company" name="company" autocomplete="organization"></div></div>
+      <div class="pair"><div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-e"><span class="err" id="email-e"></span></div><div class="f"><label for="country">Delivery country</label><input id="country" name="country" autocomplete="country-name"></div></div>
+      <div class="pair"><div class="f"><label for="when">Delivery wanted by</label><input id="when" name="when" type="month" aria-describedby="when-h"><span class="hint" id="when-h">Optional. Month and year.</span></div><div class="f"><label for="file">Design or spec sheet</label><input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.csv" aria-describedby="file-h"><span class="hint" id="file-h">Optional. PDF, image or spreadsheet.</span></div></div>
+      <div class="f"><label for="msg">Anything else</label><textarea id="msg" name="message" rows="4" aria-describedby="msg-h"></textarea><span class="hint" id="msg-h">Weights, colours, label and packing, or a size not listed.</span></div>
+    </fieldset>
+    <div class="send"><button class="btn" type="submit">Send request</button><p id="q-status" class="status" role="status"></p></div>
+  </form>
+  <aside class="q-aside deep" aria-labelledby="next-h">
+    <h2 id="next-h">What happens next</h2>
+    <ol><li><span>We read your request and reply by email with a quote.</span></li><li><span>Samples in under 7 working days.</span></li><li><span>We ship directly to you.</span></li></ol>
+    <h2 style="margin-top:var(--space-xl)">Collection 2021</h2>
+    <p style="margin-top:var(--space-sm)"><span class="slot">Catalogue PDF to be added at launch</span></p>
+    <p class="contact">Rather write or call?<br><a href="mailto:sehely@sehely.com">sehely@sehely.com</a><br><a href="tel:+20402441596" dir="ltr">+20 40 244 1596</a></p>
+  </aside>
+</div></section>
+<script type="application/json" id="quote-copy">{"errEmail":"Enter an email address so we can reply, like name@company.com.","errQty":"Enter a quantity for line 1.","errProduct":"Choose a product for line 1.","errSummary":"Check the fields marked below, then send again.","notSent":"Nothing was sent: this demo form is not connected yet. To ask for a quote today, email sehely@sehely.com.","remove":"Remove item","robeSizes":["M","L","XL","XXL"],"sizes":["30 × 30 cm","30 × 50 cm","50 × 50 cm","50 × 100 cm","70 × 140 cm","86 × 160 cm","100 × 180 cm"],"otherSize":"Other size (say which in the message)","choose":"Choose"}</script>
+</main>
+<footer class="ft deep"><div class="wrap ft-grid">
+  <div class="ft-brand"><span class="brand"><span class="boll" aria-hidden="true"></span><span class="wordmark" lang="en">AKTAN MISR</span></span><p>Aktan Misr Textile &amp; Dyeing S.A.E.<br>Previously Sehely Textile &amp; Dyeing</p></div>
+  <address>Industrial Zone, Noaman El-Assar, El-Mahalla El-Kubra 31911, Egypt</address>
+  <nav aria-label="Footer"><ul><li><a href="../../v2/customer-label/">Customer label</a></li><li><a href="../products/bath-towels/">Products</a></li><li><a href="../../v2/hotels/" hreflang="en">Hotels</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../../v2/quality/">Quality</a></li><li><a href="../../v2/about/">About</a></li><li><a href="../quote/">Request a quote</a></li></ul></nav>
+  <p class="ft-note">Design demo for review, not the live site.</p>
+</div></footer>
+<script type="application/json" id="v3-photos">{"A07":{"widths":[480],"alt":"Cones of blue yarn entering the dryer in the dye house"},"A09":{"widths":[640,1080],"alt":"Carriers loaded with blue yarn cones in the dye house"},"A10":{"widths":[480],"alt":"Pink yarn cones on the warping creel"},"A12":{"widths":[640,1080],"alt":"Threads running from the creel to the warp beam"},"A14":{"widths":[640,840],"alt":"Loom with a roll of white terry"},"A15":{"widths":[640,1080],"alt":"Close-up of an orange and red weave on the loom"},"A17":{"widths":[640,840],"alt":"Blue jacquard cloth after shearing"},"A18":{"widths":[640,1080],"alt":"Shearing machine with pink cloth"},"A20":{"widths":[640,840],"alt":"White cloth leaving the washer"},"A21":{"widths":[640,1080,1120],"alt":"White cloth running through the dryer"},"A24":{"widths":[640,1080],"alt":"Striped beach towels on the cross-hemming line"},"B02":{"widths":[640,1080,1600],"alt":"Aktan Misr trade-fair stand with racks of beach towels"},"B03":{"widths":[640,1080,1600],"alt":"Showroom shelves of folded towels sorted by colour"},"B76":{"widths":[572],"alt":"Red and navy geometric bathrobe"},"C03":{"widths":[640,1080,1199],"alt":"Striped beach towel with a toy sailboat"},"C14":{"widths":[640,853],"alt":"Pink jacquard towels with a loofah"},"C16":{"widths":[640,835],"alt":"Mustard jacquard towel on a stack in several colours"},"C17":{"widths":[640,1000],"alt":"Red bath towels with a circle jacquard"},"C18":{"widths":[640,1000],"alt":"Beige jacquard towels beside a basin"},"C20":{"widths":[640,1080,1163],"alt":"Orange kitchen towels hanging"},"C22":{"widths":[640,1080,1104],"alt":"Pink pareo with sunglasses"},"C23":{"widths":[640,1052],"alt":"Towels with woven borders carrying the Sehely logo"}}</script>
+<script src="../assets/site.js" data-base="../" defer></script>
+</body>
+</html>

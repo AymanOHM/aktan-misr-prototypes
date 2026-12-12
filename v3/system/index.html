@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="p-system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aktan Misr v3 design system: Flagship</title>
+<meta name="description" content="The Flagship design system for the Aktan Misr v3 site: colour roles, type scale in English and Arabic, spacing, radius, buttons, fields, photos and motion, with contrast checks.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/v3.css">
+<style>
+/* Specimen layout for this page only; every colour and face comes from the tokens in v3.css. */
+.sys { padding-block: var(--sp-section); }
+.sys + .sys { border-top: var(--line) solid var(--color-ink); }
+.sys h2 { margin-bottom: var(--sp-block); }
+.sys h3 { margin-block: var(--space-xl) var(--space-md); }
+.top { padding-block: calc(var(--hd-h) + var(--sp-block)) var(--sp-block); }
+.top p { margin-top: var(--space-lg); max-width: 60ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--gap); }
+.sw-card { border-top: var(--line) solid var(--color-ink); padding-top: var(--space-sm); }
+.chip-lg { display: block; height: 96px; border-radius: var(--radius-box); box-shadow: inset 0 0 0 1px var(--color-rule); margin-bottom: var(--space-sm); }
+.c-paper { background: var(--color-paper); } .c-paper-2 { background: var(--color-paper-2); } .c-paper-3 { background: var(--color-paper-3); }
+.c-ink { background: var(--color-ink); } .c-muted { background: var(--color-muted); } .c-rule { background: var(--color-rule); }
+.c-deep-2 { background: var(--color-deep-2); } .c-on-deep-2 { background: var(--color-on-deep-2); } .c-rule-deep { background: var(--color-rule-deep); }
+.c-accent { background: var(--color-accent); } .c-accent-hover { background: var(--color-accent-hover); } .c-error { background: var(--color-error); }
+.sw-card b { display: block; } .sw-card code, .mono { font-size: var(--text-sm); }
+.sw-card p { font-size: var(--text-sm); color: var(--color-muted); margin-top: var(--space-2xs); }
+table.ct td, table.ct th { font-size: var(--text-sm); }
+.pass { font-weight: var(--fw-strong); }
+.scale-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: var(--space-md); align-items: baseline; padding-block: var(--space-md); border-top: var(--hair) solid var(--color-rule); }
+.scale-row > span { font-size: var(--text-sm); color: var(--color-muted); }
+.s-hero { font-size: var(--text-hero); } .s-display { font-size: var(--text-display); } .s-section { font-size: var(--text-section); } .s-title { font-size: var(--text-title); }
+.s-lead { font-size: var(--text-lead); } .s-md { font-size: var(--text-md); } .s-sm { font-size: var(--text-sm); } .s-xs { font-size: var(--text-xs); }
+.disp { font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); line-height: 1; }
+.ar { font-family: var(--font-ar); }
+.ar .disp { font-family: var(--font-ar); font-stretch: 100%; line-height: var(--lh-ar-head); }
+.ar .s-hero { font-size: calc(var(--text-hero) * var(--ar-scale)); } .ar .s-display { font-size: calc(var(--text-display) * var(--ar-scale)); } .ar .s-section { font-size: calc(var(--text-section) * var(--ar-scale)); }
+.ar .s-md { font-size: var(--text-ar-body); line-height: var(--lh-ar-body); }
+.space-row { display: flex; align-items: center; gap: var(--space-md); padding-block: var(--space-2xs); }
+.space-row i { display: block; height: 16px; background: var(--color-accent); }
+.w-2xs { width: var(--space-2xs); } .w-xs { width: var(--space-xs); } .w-sm { width: var(--space-sm); } .w-md { width: var(--space-md); } .w-lg { width: var(--space-lg); } .w-xl { width: var(--space-xl); } .w-2xl { width: var(--space-2xl); } .w-3xl { width: var(--space-3xl); } .w-4xl { width: var(--space-4xl); }
+.row-demo { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
+.panel { padding: var(--space-xl); border-radius: var(--radius-box); }
+.state-hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.state-focus { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+.fields { display: grid; gap: var(--space-lg); max-width: 560px; }
+.ph-demo { aspect-ratio: 3 / 2; max-width: 520px; }
+.do li { padding-block: var(--space-sm); border-top: var(--hair) solid var(--color-rule); }
+.changes li { padding-block: var(--space-md); border-top: var(--line) solid var(--color-ink); }
+.changes li b { display: block; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hd" data-hd>
+  <div class="hd-in">
+    <a class="brand" href="../"><span class="boll" aria-hidden="true"></span><span class="wordmark" lang="en">AKTAN MISR</span><span class="vh">, v3 demo home</span></a>
+    <nav class="nav" aria-label="System"><ul><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and shape</a></li><li><a href="#controls">Controls</a></li><li><a href="#photos">Photos and motion</a></li><li><a href="#changes">What changed</a></li></ul></nav>
+    <a class="btn hd-q" href="../">Open the demo</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><span class="menu-open">Menu</span><span class="menu-close">Close</span></button>
+  </div>
+</header>
+<nav class="sheet deep" id="sheet" aria-label="Menu" hidden><div class="sheet-in"><ul class="sheet-nav"><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#space">Space and shape</a></li><li><a href="#controls">Controls</a></li><li><a href="#photos">Photos and motion</a></li><li><a href="#changes">What changed</a></li></ul><a class="btn" href="../">Open the demo</a></div></nav>
+<main id="main">
+<section class="top deep" aria-labelledby="h1"><div class="wrap">
+  <h1 id="h1">The Flagship system</h1>
+  <p class="lede">Midnight, pale grey and one orange signal; Archivo Condensed for heads and figures, Cairo for Arabic. Built from the picked look, share code look-01610100201100000.</p>
+  <p class="note">Source: <code>v3/assets/tokens.css</code> (tokens) and <code>v3/assets/site.css</code> (components), bundled into <code>v3/assets/v3.css</code> by <code>v3/_src/build.mjs</code>.</p>
+</div></section>
+
+<section class="sys" id="colour" aria-labelledby="colour-h"><div class="wrap">
+  <h2 id="colour-h">Colour roles</h2>
+  <div class="grid">
+    <div class="sw-card"><span class="chip-lg c-paper"></span><b>Paper</b><code>--color-paper #f1f3f6</code><p>The page ground. Pale grey from the pick, tinted a touch toward midnight.</p></div>
+    <div class="sw-card"><span class="chip-lg c-paper-2"></span><b>Paper 2</b><code>--color-paper-2 #fbfdfe</code><p>Raised: fields, the label and sizes wells.</p></div>
+    <div class="sw-card"><span class="chip-lg c-paper-3"></span><b>Paper 3</b><code>--color-paper-3 #e5e8ec</code><p>Pressed: hover on quiet controls, photo placeholders.</p></div>
+    <div class="sw-card"><span class="chip-lg c-ink"></span><b>Ink and deep</b><code>--color-ink, --color-deep #0c1a2c</code><p>Midnight. All text on light, field edges, focus on light, and every deep surface.</p></div>
+    <div class="sw-card"><span class="chip-lg c-muted"></span><b>Muted</b><code>--color-muted #3f4a58</code><p>Secondary text on light, 8.1:1.</p></div>
+    <div class="sw-card"><span class="chip-lg c-rule"></span><b>Rule</b><code>--color-rule #acb2b9</code><p>Hairlines only. Never text, never a field edge.</p></div>
+    <div class="sw-card"><span class="chip-lg c-deep-2"></span><b>Deep 2</b><code>--color-deep-2 #162a44</code><p>A raised panel on midnight.</p></div>
+    <div class="sw-card"><span class="chip-lg c-on-deep-2"></span><b>On deep 2</b><code>--color-on-deep-2 #cdd1d6</code><p>Secondary text on midnight, 11.4:1.</p></div>
+    <div class="sw-card"><span class="chip-lg c-rule-deep"></span><b>Rule on deep</b><code>--color-rule-deep #4b5663</code><p>Hairlines on midnight.</p></div>
+    <div class="sw-card"><span class="chip-lg c-accent"></span><b>Accent</b><code>--color-accent #fd6d20</code><p>Yarn card 161343. Button fills, figure units and the active chapter on midnight. Never text, a focus ring or the only cue on light.</p></div>
+    <div class="sw-card"><span class="chip-lg c-accent-hover"></span><b>Accent hover</b><code>--color-accent-hover #fe8a4c</code><p>Lighter on hover, so the midnight label gains contrast.</p></div>
+    <div class="sw-card"><span class="chip-lg c-error"></span><b>Error</b><code>--color-error #a92321</code><p>Field errors on light; <code>#fb988d</code> on midnight.</p></div>
+  </div>
+  <h3>Contrast, measured</h3>
+  <div class="tbl"><table class="ct"><caption>Every text and control pair the system allows (WCAG 2.2)</caption>
+    <thead><tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">Needs</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Ink on paper</th><td class="num">15.7:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Muted on paper</th><td class="num">8.1:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">White on midnight</th><td class="num">17.2:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">On deep 2 on midnight</th><td class="num">11.4:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Midnight label on orange</th><td class="num">6.2:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Midnight label on orange hover</th><td class="num">7.5:1</td><td>4.5:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Orange on midnight (units, marker, focus)</th><td class="num">6.2:1</td><td>3:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Midnight focus ring on paper</th><td class="num">15.7:1</td><td>3:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Field edge (2 px midnight) on paper 2</th><td class="num">17.2:1</td><td>3:1</td><td class="pass">Pass</td></tr>
+      <tr><th scope="row">Orange on paper</th><td class="num">2.6:1</td><td>3:1</td><td>Not used for text, rings or cues</td></tr>
+    </tbody></table></div>
+</div></section>
+
+<section class="sys" id="type" aria-labelledby="type-h"><div class="wrap">
+  <h2 id="type-h">Type scale, English and Arabic</h2>
+  <p>Heads and figures: Archivo at width 62, weight 800, sentence case, line height 0.92 to 1.1. Text: Archivo 400 and 600 at 17 px, line height 1.6. Arabic: Cairo 800 for heads (74% of the English size, line height 1.25) and 400 and 600 for text at 18 px, line height 1.8. Three weights in all: 400, 600, 800.</p>
+  <h3>English</h3>
+  <div class="scale-row"><span>Hero, to 134 px</span><p class="disp s-hero">68 jacquard looms</p></div>
+  <div class="scale-row"><span>Display, to 106 px</span><p class="disp s-display">Bath and face towels</p></div>
+  <div class="scale-row"><span>Section, to 78 px</span><p class="disp s-section">Six towel families</p></div>
+  <div class="scale-row"><span>Title, to 34 px</span><p class="disp s-title">Dye house</p></div>
+  <div class="scale-row"><span>Lead, to 26 px</span><p class="s-lead">Terry, velour and jacquard in 100% cotton.</p></div>
+  <div class="scale-row"><span>Body, 17 px</span><p class="s-md">Yarn and fabric dyed 200 kg to 1 ton a batch, and checked in our own lab.</p></div>
+  <div class="scale-row"><span>Small, 15 px</span><p class="s-sm">Labels, nav, captions, table heads</p></div>
+  <div class="scale-row"><span>Extra small, 13 px</span><p class="s-xs">Colour codes and legal lines</p></div>
+  <div class="scale-row"><span>Figure, to 168 px</span><p><b class="fig">15<small>t</small></b></p></div>
+  <h3>Arabic</h3>
+  <div class="ar" lang="ar" dir="rtl">
+    <div class="scale-row"><span>العنوان الرئيسي</span><p class="disp s-hero">فوط مصرية للتصدير</p></div>
+    <div class="scale-row"><span>عنوان الصفحة</span><p class="disp s-display">فوط حمام ووجه</p></div>
+    <div class="scale-row"><span>عنوان القسم</span><p class="disp s-section">ست عائلات من الفوط</p></div>
+    <div class="scale-row"><span>النص، 18 بكسل</span><p class="s-md">صباغة الغزل والقماش من 200 كجم إلى طن للدفعة، وفحصها في معملنا.</p></div>
+  </div>
+</div></section>
+
+<section class="sys" id="space" aria-labelledby="space-h"><div class="wrap">
+  <h2 id="space-h">Space and shape</h2>
+  <div class="split">
+    <div>
+      <h3>Spacing scale</h3>
+      <div class="space-row"><i class="w-2xs"></i><code class="mono">2xs 4</code></div>
+      <div class="space-row"><i class="w-xs"></i><code class="mono">xs 8</code></div>
+      <div class="space-row"><i class="w-sm"></i><code class="mono">sm 12</code></div>
+      <div class="space-row"><i class="w-md"></i><code class="mono">md 16</code></div>
+      <div class="space-row"><i class="w-lg"></i><code class="mono">lg 24</code></div>
+      <div class="space-row"><i class="w-xl"></i><code class="mono">xl 40</code></div>
+      <div class="space-row"><i class="w-2xl"></i><code class="mono">2xl 64</code></div>
+      <div class="space-row"><i class="w-3xl"></i><code class="mono">3xl 96</code></div>
+      <div class="space-row"><i class="w-4xl"></i><code class="mono">4xl 144</code></div>
+    </div>
+    <ul class="do">
+      <li>Sections: 80 to 144 px apart (<code>--sp-section</code>); blocks inside a section 32 to 56 px (<code>--sp-block</code>).</li>
+      <li>Container 1360 px, gutters 16 to 64 px; the measure holds at 1920.</li>
+      <li>Radius: 4 px on buttons, fields and boxes; photos square-cornered.</li>
+      <li>Lines: 2 px for structure (field edges, section rules, table heads), 1 px hairlines between rows.</li>
+      <li>Depth: one soft shadow, on photos over light grounds only. Containers are open: rows and rules, no cards.</li>
+      <li>Density: medium. Controls 52 px high, touch targets 44 px or more.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sys" id="controls" aria-labelledby="controls-h"><div class="wrap">
+  <h2 id="controls-h">Buttons and fields</h2>
+  <h3>Buttons on light</h3>
+  <div class="row-demo"><a class="btn" href="#controls">Request a quote</a><span class="btn state-hover">Hover</span><span class="btn state-focus">Focus</span><button class="btn" type="button" disabled>Disabled</button><a class="btn btn-s" href="#controls">See the six departments</a><a class="more" href="#controls">Bath towel specifications</a></div>
+  <h3>Buttons on midnight</h3>
+  <div class="panel deep"><div class="row-demo"><a class="btn" href="#controls">Request a quote</a><a class="btn btn-s" href="#controls">See the mill</a><a class="more" href="#controls">All six departments</a></div></div>
+  <ul class="do" style="margin-top:var(--space-xl)">
+    <li>One primary: orange fill, midnight label, 52 px, 4 px corners. It always asks for a quote.</li>
+    <li>Secondary: a 2 px outline in the surface's ink; fills with that ink on hover over 0.45 s.</li>
+    <li>Press moves 1 px down; focus is a 3 px ring, midnight on light and orange on midnight, shown at once.</li>
+  </ul>
+  <h3>Fields</h3>
+  <form class="qf fields" novalidate onsubmit="return false">
+    <div class="f"><label for="d-name">Company</label><input id="d-name" autocomplete="organization"></div>
+    <div class="f"><label for="d-mail">Email</label><input id="d-mail" type="email" aria-invalid="true" aria-describedby="d-mail-e" value="buyer@"><span class="err" id="d-mail-e">Enter an email address so we can reply, like name@company.com.</span></div>
+    <div class="f"><label for="d-sel">Product</label><select id="d-sel"><option>Bath and face towels</option></select></div>
+    <fieldset><legend>You are buying for</legend><div class="seg"><input type="radio" name="d-b" id="d-b1" checked><label for="d-b1">A brand or retailer</label><input type="radio" name="d-b" id="d-b2"><label for="d-b2">A hotel or resort</label></div></fieldset>
+  </form>
+  <ul class="do" style="margin-top:var(--space-xl)">
+    <li>Boxed: 2 px midnight edge, 4 px corners, white field on the grey page, 52 px high, label above in 15 px 600.</li>
+    <li>Errors: a 2 px error edge and a line under the field saying what to do; the form focuses the first one and a summary is announced.</li>
+    <li>A form with no endpoint says plainly that nothing was sent and gives the email address.</li>
+  </ul>
+</div></section>
+
+<section class="sys" id="photos" aria-labelledby="photos-h"><div class="wrap split">
+  <div>
+    <h2 id="photos-h">Photos and motion</h2>
+    <ul class="do">
+      <li>Our photographs only, chosen by beauty and fit. Full bleed where the file is hero size (B02, B03); elsewhere square-cornered with a soft shadow, never shown wider than the file.</li>
+      <li>Over a photo, a midnight scrim from the text side (94% to 30%).</li>
+      <li>Motion is slow: blocks rise 8 px and fade in over 1 s on a soft ease, once; the hero photo settles from 103% over 1.2 s; chapter photos cross-fade over 1 s. Controls change in 0.45 s.</li>
+      <li>Figures never count up. Reduced motion shows every end state at once.</li>
+    </ul>
+  </div>
+  <figure class="ph ph-demo" data-rise><img src="../assets/img/A09-640.webp" srcset="../assets/img/A09-640.webp 640w, ../assets/img/A09-1080.webp 1080w" sizes="(min-width: 60rem) 40vw, 100vw" width="1080" height="721" alt="Carriers loaded with blue yarn cones in the dye house" loading="lazy"></figure>
+</div></section>
+
+<section class="sys" id="changes" aria-labelledby="changes-h"><div class="wrap">
+  <h2 id="changes-h">What changed from the picked look</h2>
+  <p>The panel flagged no AA failure for look-01610100201100000. These pairs pass its checks but fail or blur in use, so the system changes them:</p>
+  <ol class="changes">
+    <li><b>Orange is never a focus ring or the only cue on light.</b> Orange on the grey page is 2.6:1, under the 3:1 a ring or state marker needs. On light the focus ring is midnight (15.7:1); orange stays a fill with a midnight label, or a marker on midnight (6.2:1).</li>
+    <li><b>The raised surface is white again.</b> In the pick, paper 2 (#f1f3f5) was the same as the grey ground (#f2f3f4), so wells and fields vanished. Paper 2 is now #fbfdfe.</li>
+    <li><b>One label colour on orange.</b> The panel set the button label to near-black #16181c; it is now midnight, so the page uses one ink (6.2:1).</li>
+    <li><b>Hover lightens.</b> The demo hover darkened orange toward its label, which lowers contrast; it now lightens to #fe8a4c (7.5:1).</li>
+    <li><b>The ground keeps a hint of midnight.</b> #f2f3f4 had no hue; #f1f3f6 is the same lightness tinted toward the ink, so the greys belong to one family.</li>
+    <li><b>Tokens ship as hex with their OKLCH values noted,</b> because older Safari and the axe checker misread <code>oklch()</code>.</li>
+  </ol>
+</div></section>
+</main>
+<footer class="ft deep"><div class="wrap ft-grid">
+  <div class="ft-brand"><span class="brand"><span class="boll" aria-hidden="true"></span><span class="wordmark" lang="en">AKTAN MISR</span></span><p>Aktan Misr Textile &amp; Dyeing S.A.E.<br>Design system for the v3 site, Phase 3 Step 5a</p></div>
+  <p>Fonts: Archivo and Cairo, SIL Open Font License, self-hosted.</p>
+  <nav aria-label="Footer"><ul><li><a href="../">v3 demo home</a></li><li><a href="../products/bath-towels/">Bath towels</a></li><li><a href="../manufacturing/">Manufacturing</a></li><li><a href="../quote/">Request a quote</a></li></ul></nav>
+  <p class="ft-note">Design demo for review, not the live site.</p>
+</div></footer>
+<script type="application/json" id="v3-photos">{}</script>
+<script src="../assets/site.js" data-base="../" defer></script>
+</body>
+</html>

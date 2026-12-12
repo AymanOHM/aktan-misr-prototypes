@@ -1,0 +1,215 @@
+// v3 demo copy (Step 5b), EN and AR, built from the ruled facts in site/data. The Arabic is a draft for a native trade writer.
+// House rules: proof, not boasts; CO8 wording only ("One of Egypt's leading cotton-textile suppliers"); no "best", no
+// "the leading" until Q24 gives a source; no dashes as punctuation; "100% cotton" in product copy.
+import { company, capacity, departments, certificates } from '../../data/company.mjs';
+import { fibre, weaves, colouring, custom, packing, families, moq, terms } from '../../data/products.mjs';
+import { colourCopy, yarn } from '../../data/colours.mjs';
+import { email, phones } from '../../data/contacts.mjs';
+
+const W = (keys, l) => keys.map((k) => weaves[k][l]).join(l === 'ar' ? '، ' : ', ');
+const inch = (cm) => String(Math.round((cm / 2.54) * 10) / 10).replace(/\.0$/, '');
+const bath = families.find((f) => f.key === 'bath-towels');
+const to = (s, l) => s.replace(/(\d+)\s*[–-]\s*(\d+)/g, l === 'ar' ? '$1 إلى $2' : '$1 to $2');
+const NB = '‑'; // non-breaking hyphen for El‑Mahalla
+
+// Range tiles: the photo is the most beautiful of ours that fits the family on midnight and orange.
+const TILES = [
+  { key: 'bath-towels', photo: 'C14', pos: '50% 40%' },
+  { key: 'beach-towels', photo: 'C03', pos: '50% 45%' },
+  { key: 'pareo', photo: 'C22', pos: '50% 40%' },
+  { key: 'kitchen-towels', photo: 'C20', pos: '50% 35%' },
+  { key: 'hotel-towels', photo: 'C18', pos: '30% 50%' },
+  { key: 'bathrobes', photo: 'B76', pos: '50% 30%' },
+];
+// Export roll: the ruled countries plus the Middle East (CO8 names it; added 2026-12-12 at the user's word).
+const COUNTRIES = [['Italy', 'إيطاليا'], ['United Kingdom', 'المملكة المتحدة'], ['France', 'فرنسا'], ['Spain', 'إسبانيا'], ['Greece', 'اليونان'], ['USA', 'الولايات المتحدة'], ['Australia', 'أستراليا'], ['The Middle East', 'الشرق الأوسط']];
+const CHIPS = yarn.filter((_, i) => i % 4 === 1 || i === 107).slice(0, 24);
+
+// Home chapters: one fact each, none repeating the figure band above (so 68, 10 t and 15 t are said once).
+const HOME_CHAPTERS = {
+  dyeing: { photo: 'A09', stat: { en: '2,000 m² dye house', ar: 'مصبغة 2,000 م²' },
+    line: { en: 'Yarn and fabric dyed 200 kg to 1 ton a batch, and checked in our own lab.', ar: 'صباغة الغزل والقماش من 200 كجم إلى طن للدفعة، وفحصها في معملنا.' } },
+  warping: { photo: 'A12', stat: { en: 'Every beam to spec', ar: 'كل مطواة حسب المواصفات' },
+    line: { en: 'Yarns are set out for the loom to the fabric specification, so every beam is consistent.', ar: 'تُرتّب الخيوط للنول حسب مواصفات القماش، لتأتي كل مطواة متسقة.' } },
+  weaving: { photo: 'A15', stat: { en: 'Your design on the loom', ar: 'تصميمك على النول' },
+    line: { en: 'Our graphic department draws your design for the jacquard looms.', ar: 'قسم التصميم لدينا يرسم تصميمك لأنوال الجاكار.' } },
+  shearing: { photo: 'A18', stat: { en: '15,000+ pieces a day', ar: 'أكثر من 15,000 قطعة يومياً' },
+    line: { en: 'Surface fibres are trimmed for a smooth, even pile.', ar: 'تُقص الألياف الزائدة على السطح لوبر ناعم ومتساوٍ.' } },
+  confection: { photo: 'A24', stat: { en: 'Packed to your label', ar: 'تغليف باسم علامتك' },
+    line: { en: 'Sewn, hemmed and inspected, then packed with your hang tag, label or poly bag.', ar: 'خياطة وتشريج وفحص، ثم تغليف ببطاقتك أو ملصقك أو كيسك.' } },
+};
+
+// Manufacturing (EN only in the demo): six departments in the mill's own order (CA6), a hard fact or a promise each.
+const DEPTS = {
+  dyeing: { photos: ['A09', 'A07'], fig: '15', unit: 't', stat: 'dyed a day',
+    more: ['A 2,000 m² dye house', 'Batches from 200 kg to 1 ton', 'Our own laboratory and colour control', 'We also dye for other mills'] },
+  warping: { photos: ['A12', 'A10'], fig: null, stat: 'Every beam to the fabric spec', more: [] },
+  weaving: { photos: ['A15', 'A14'], fig: '68', unit: '', stat: 'jacquard looms',
+    more: ['About 10 tons a day of weaving capacity', 'Our graphic department draws your design for the looms'] },
+  shearing: { photos: ['A18', 'A17'], fig: '15,000+', unit: '', stat: 'pieces a day', more: [] },
+  prewash: { photos: ['A21', 'A20'], fig: null, stat: 'Clean and stable before finishing', more: [] },
+  confection: { photos: ['A24'], fig: null, stat: 'Hang tag, printed label or poly bag',
+    more: ['Automatic length-sewing and cross-hemming machines', 'Separate inspection, quality control and packing'] },
+};
+
+function lang(l) {
+  const ar = l === 'ar';
+  const t = (en, a) => (ar ? a : en);
+  return {
+    l, ar, dir: ar ? 'rtl' : 'ltr',
+    name: company.name.short[l], legal: company.name.legal[l], former: company.formerLine[l], address: company.address[l],
+    skip: t('Skip to content', 'انتقل إلى المحتوى'), menu: t('Menu', 'القائمة'), close: t('Close', 'إغلاق'),
+    homeLabel: t('Home', 'الرئيسية'), mainNav: t('Main', 'القائمة الرئيسية'), footNav: t('Footer', 'روابط التذييل'),
+    quoteBtn: t('Request a quote', 'اطلب عرض سعر'),
+    figsHead: t('The mill in figures', 'المصنع بالأرقام'),
+    figs: [
+      { n: '68', u: '', label: t('jacquard looms', 'نول جاكار') },
+      { n: '10', u: t('t', 'طن'), label: t('woven a day', 'نسيج يومياً') },
+      { n: '15', u: t('t', 'طن'), label: t('dyed a day, own lab', 'صباغة يومياً، بمعمل خاص') },
+      { n: '1956', u: '', label: t('weaving since', 'ننسج منذ') },
+    ],
+    legalNote: t('Design demo for review, not the live site.', 'عرض تصميم للمراجعة، وليس الموقع الفعلي. النص العربي مسودة للمراجعة.'),
+
+    home: {
+      title: t(`Aktan Misr: towels woven and dyed in El${NB}Mahalla since 1956`, 'أقطان مصر: فوط تُنسج وتُصبغ في المحلة الكبرى منذ 1956'),
+      desc: t('Aktan Misr weaves, dyes and packs 100% cotton towels for brands, importers and hotels, on 68 jacquard looms in El-Mahalla El-Kubra, Egypt.',
+              'أقطان مصر تنسج وتصبغ وتغلف فوطاً من القطن 100% للعلامات التجارية والمستوردين والفنادق، على 68 نول جاكار في المحلة الكبرى.'),
+      h1: t('Egyptian towels, woven and dyed for export', 'فوط مصرية تُنسج وتُصبغ للتصدير'),
+      lede: t('One of Egypt’s leading cotton-textile suppliers, from yarn to packed carton.',
+              'من أبرز موردي المنسوجات القطنية في مصر، من الغزل إلى الكرتونة.'),
+      seeMill: t('See the mill', 'شاهد المصنع'),
+      bandNote: t(`Founded in 1956 by Mohamed Ali Sehely in El${NB}Mahalla El${NB}Kubra, and known for decades as Sehely Textile & Dyeing.`,
+                  'أسسها محمد علي سهيلي عام 1956 في المحلة الكبرى، وعُرفت لعقود باسم سهيلي للنسيج والصباغة.'),
+      millHead: t('One mill, from yarn to packed carton', 'مصنع واحد، من الغزل إلى الكرتونة'),
+      millMore: t('All six departments', 'الأقسام الستة كاملة'),
+      chapters: departments.filter((d) => HOME_CHAPTERS[d.key]).map((d) => ({ name: d.name[l], ...HOME_CHAPTERS[d.key], stat: HOME_CHAPTERS[d.key].stat[l], line: HOME_CHAPTERS[d.key].line[l] })),
+      rangeHead: t('Six towel families, each to your design', 'ست عائلات من الفوط، كلها بتصميمك'),
+      rangeMore: t('Bath towel specifications', 'مواصفات فوط الحمام'),
+      tiles: TILES.map((x) => { const f = families.find((y) => y.key === x.key); return { ...x, name: f.name[l], sub: f.border ? f.border[l] : W(f.weaves, l) }; }),
+      labelHead: t('Your label, made in our mill', 'علامتك، تُصنع في مصنعنا'),
+      labelRows: [
+        [t('Design', 'التصميم'), capacity.graphics[l]],
+        [t('Colour', 'اللون'), t('Matched in our own dye house and lab', 'يُطابق في مصبغتنا ومعملنا')],
+        [t('Label and packing', 'الملصق والتغليف'), packing.map((p) => p[l]).join(ar ? '، ' : ', ')],
+      ],
+      colourHead: t('108 yarn shades, or your sample matched', '108 درجة لون للغزل، أو نطابق عينتك'),
+      colourCopy: colourCopy[l],
+      colourNote: t('Screen colours are approximate. Confirm against the physical card or a lab dip.', 'ألوان الشاشة تقريبية. يُعتمد الكارت الفعلي أو عينة المعمل.'),
+      chipsLabel: t('A sample of the yarn colour card', 'عينة من كارت ألوان الغزل'),
+      chips: CHIPS.map((c) => ({ code: c.code, hex: c.hex })),
+      proofHead: t(`Certified, and exported from El${NB}Mahalla`, 'شهادات معتمدة، وتصدير من المحلة الكبرى'),
+      certHead: t('Certificates', 'الشهادات'),
+      certs: certificates.filter((c) => c.publish).map((c) => c.name[l]),
+      exportHead: t('Export markets include', 'من أسواق التصدير'),
+      countries: COUNTRIES.map((c) => c[ar ? 1 : 0]),
+      closeHead: t('Tell us what to make', 'أخبرنا بما نصنعه لك'),
+      closeLine: t('Product, size and quantity are enough to start. We reply by email with a quote.', 'المنتج والمقاس والكمية تكفي للبداية. نرد عليك بعرض سعر عبر البريد الإلكتروني.'),
+      closeBtn: t('Start a quote', 'ابدأ طلب عرض السعر'),
+    },
+
+    bath: {
+      title: t('Bath and face towels in 100% cotton | Aktan Misr', 'فوط حمام ووجه من القطن 100% | أقطان مصر'),
+      desc: t('Terry, velour and jacquard bath and face towels in 100% cotton, made to your size, weight and label. Sizes, minimum orders and samples.',
+              'فوط حمام ووجه من التيري والقطيفة والجاكار بالقطن 100%، بمقاسك ووزنك وعلامتك. المقاسات والحد الأدنى للطلب والعينات.'),
+      crumbProducts: t('Products', 'المنتجات'),
+      name: bath.name[l],
+      h1: t('Bath and face towels', 'فوط حمام ووجه'),
+      lede: t('Terry, velour and jacquard in 100% cotton, to your size and label.', 'تيري وقطيفة وجاكار من القطن 100%، بمقاسك وعلامتك.'),
+      sizesLink: t('Sizes and minimums', 'المقاسات والحد الأدنى'),
+      specHead: t('Two reference towels from the mill', 'فوطتان مرجعيتان من المصنع'),
+      refs: bath.reference.map((r) => ({ label: r.label[l], size: `${r.size[0]} × ${r.size[1]}`, gsm: r.gsm, g: r.grams })),
+      cm: t('cm', 'سم'), gsmL: 'GSM', weightL: t('Weight', 'الوزن'), g: t('g', 'جم'),
+      facts: [
+        [t('Fibre', 'الألياف'), fibre[l]],
+        [t('Weaves', 'النسيج'), W(bath.weaves, l)],
+        [t('Colour', 'اللون'), colouring[l]],
+        [t('Design', 'التصميم'), capacity.graphics[l]],
+        [t('Sizes and GSM', 'المقاسات والوزن'), custom[l]],
+      ],
+      sizesHead: t('Seven sizes, minimums by width', 'سبعة مقاسات، والحد الأدنى حسب العرض'),
+      sizesCap: t('Standard sizes, in centimetres and inches', 'المقاسات القياسية بالسنتيمتر والبوصة'),
+      colCm: t('Centimetres', 'سنتيمتر'), colIn: t('Inches', 'بوصة'), colW: t('Piece weight', 'وزن القطعة'),
+      sizes: bath.sizes.map(([w, h]) => {
+        const ref = bath.reference.find((r) => r.size[0] === w && r.size[1] === h);
+        return { cm: `${w} × ${h}`, inch: `${inch(w)} × ${inch(h)}`, w: ref ? t(`${ref.grams} g at ${ref.gsm} GSM`, `${ref.grams} جم بوزن ${ref.gsm} GSM`) : t('To your spec', 'حسب مواصفاتك') };
+      }),
+      handTowel: to(bath.handTowel[l], l).replace('×', ' × '),
+      moqCap: moq.byWidth.label[l],
+      colWidth: t('Towel width', 'عرض الفوطة'), colPieces: t('Minimum, pieces', 'الحد الأدنى، قطعة'),
+      moqRows: moq.byWidth.rows.map((r) => ({ w: to(r.width[l], l), p: r.pieces.toLocaleString('en-US') })),
+      pieceDyed: t(`Piece-dyed colours: ${moq.pieceDyed.en.replace(' (piece-dyed)', '')}.`, `صباغة القماش: ${moq.pieceDyed.ar.replace(' (صباغة القماش)', '')}.`),
+      packHead: t('Label, packing and samples', 'الملصق والتغليف والعينات'),
+      pack: packing.map((p) => p[l]),
+      packLine: t(`${terms.samples.en}. ${terms.shipping.en}.`, `${terms.samples.ar}. ${terms.shipping.ar}.`),
+      packCaption: t('Woven borders carrying a customer logo', 'حواف منسوجة تحمل شعار العميل'),
+      faqHead: t('Buyer questions', 'أسئلة المشترين'),
+      faq: [
+        [t('What are your bath towels made of?', 'مِمَّ تُصنع فوط الحمام لديكم؟'),
+         t('100% cotton: terry, velour or jacquard, yarn-dyed or piece-dyed in our own dye house.', 'من القطن 100%: تيري أو قطيفة أو جاكار، بصباغة الغزل أو القماش في مصبغتنا.')],
+        [t('What is the minimum order?', 'ما الحد الأدنى للطلب؟'),
+         t('It depends on the width: from 6,000 pieces at 30 to 33 cm down to 500 for jumbo sizes.', 'يعتمد على العرض: من 6,000 قطعة لعرض 30 إلى 33 سم حتى 500 قطعة للمقاس الجامبو.')],
+        [t('Can you weave our logo or design?', 'هل يمكنكم نسج شعارنا أو تصميمنا؟'), t(`Yes. ${capacity.graphics.en}.`, `نعم. ${capacity.graphics.ar}.`)],
+        [t('Can you match our colour?', 'هل يمكنكم مطابقة لوننا؟'), colourCopy[l]],
+      ],
+      closeHead: t('Quote bath towels', 'اطلب عرض سعر لفوط الحمام'),
+      closeLine: t('Bath towels start on line 1 of the form.', 'تبدأ فوط الحمام في السطر الأول من النموذج.'),
+      closeBtn: t('Start the quote', 'ابدأ طلب عرض السعر'),
+    },
+    terms: { samples: terms.samples[l], ship: terms.shipping[l] },
+  };
+}
+
+// Manufacturing and Quote: English only in the demo (B2).
+export const MFG = {
+  title: 'Manufacturing: six departments under one roof | Aktan Misr',
+  desc: 'Dyeing, warping, weaving, shearing, pre-washing and packing in one mill in El-Mahalla El-Kubra: 68 jacquard looms, 15 tons a day dyed, our own lab.',
+  h1: 'Six departments under one roof',
+  lede: `A site of more than 30,000 m² in El${NB}Mahalla El${NB}Kubra, Egypt.`,
+  heroPhoto: 'A15',
+  deptsHead: 'From dyed yarn to packed carton',
+  deptsBtn: 'See the six departments',
+  depts: departments.map((d) => ({ key: d.key, name: d.name.en, line: d.line.en, ...DEPTS[d.key] })),
+  qualHead: 'Checked in our lab, certified by others',
+  qualLine: 'Colour is matched and checked in our own laboratory. The mill holds these certificates:',
+  certs: certificates.filter((c) => c.publish).map((c) => c.name.en),
+  closeHead: 'Visit the mill, or send a spec',
+  closeLine: 'Mill visits and samples are arranged by email. Send what you need and we reply with a quote.',
+};
+
+export const QUOTE = {
+  title: 'Request a quote for towels and bathrobes | Aktan Misr',
+  desc: 'Ask Aktan Misr for a quote: add one line per item with product, size and quantity. Samples in under 7 working days.',
+  h1: 'Request a quote',
+  lede: 'One line per item. We reply by email with a quote.',
+  buyerLegend: 'You are buying for',
+  buyers: [['A brand or retailer', 'brand'], ['An importer or distributor', 'importer'], ['A hotel or resort', 'hotel'], ['Something else', 'other']],
+  itemsLegend: 'What to make',
+  product: 'Product', size: 'Size', qty: 'Quantity, pieces',
+  choose: 'Choose', otherSize: 'Other size (say which in the message)',
+  products: families.filter((f) => f.reference || f.garmentSizes || f.isNew).map((f) => [f.name.en, f.key]),
+  sizes: bath.sizes.map(([w, h]) => `${w} × ${h} cm`),
+  robeSizes: ['M', 'L', 'XL', 'XXL'],
+  remove: 'Remove item', add: 'Add another item',
+  qtyHint: 'Minimums start at 500 pieces for jumbo sizes.',
+  hotelLegend: 'Your hotels',
+  props: 'Number of properties', rooms: 'Rooms in total',
+  aboutLegend: 'About you',
+  name: 'Name', company: 'Company', email: 'Email', country: 'Delivery country', when: 'Delivery wanted by',
+  whenHint: 'Optional. Month and year.',
+  file: 'Design or spec sheet', fileHint: 'Optional. PDF, image or spreadsheet.',
+  message: 'Anything else', messageHint: 'Weights, colours, label and packing, or a size not listed.',
+  send: 'Send request',
+  errEmail: 'Enter an email address so we can reply, like name@company.com.',
+  errQty: 'Enter a quantity for line 1.',
+  errProduct: 'Choose a product for line 1.',
+  errSummary: 'Check the fields marked below, then send again.',
+  notSent: `Nothing was sent: this demo form is not connected yet. To ask for a quote today, email ${email}.`,
+  stepsHead: 'What happens next',
+  steps: ['We read your request and reply by email with a quote.', `${terms.samples.en}.`, `${terms.shipping.en}.`],
+  collHead: 'Collection 2021',
+  collSlot: 'Catalogue PDF to be added at launch',
+  contactLine: 'Rather write or call?',
+  contactEmail: email, phone: phones[0],
+};
+
+export const COPY = { en: lang('en'), ar: lang('ar') };

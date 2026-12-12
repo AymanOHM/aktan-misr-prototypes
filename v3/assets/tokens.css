@@ -1,0 +1,70 @@
+/* Aktan Misr v3 design tokens: the Flagship system, from the picked look look-01610100201100000 (Step 5a, 2026-12-12).
+ * Midnight deep colour, pale grey ground, orange 161343 accent (fills only), Archivo Condensed 800 + Archivo, Cairo for Arabic,
+ * Huge type scale, huge figures, medium density, 4 px buttons and boxes, 2 px boxed fields, soft shadows, open containers,
+ * full-bleed photos, header over the photo, heavy deep band, slow motion. Documented at /v3/system/.
+ * Contrast notes (WCAG 2.2): ink on paper 15.7:1, muted on paper 8.1:1, white on deep 17.2:1, on-deep-2 on deep 11.4:1,
+ * deep label on accent 6.2:1, accent on deep 6.2:1. Accent on paper is 2.6:1, so the accent is never text, a focus ring
+ * or the only state cue on a light ground. */
+:root {
+  /* Colour: grounds */
+  --color-paper: #f1f3f6;        /* oklch(96.4% 0.005 255) · pale grey #f2f3f4, tinted toward midnight */
+  --color-paper-2: #fbfdfe;      /* oklch(99.2% 0.003 255) · raised surface: fields, the label well (was equal to paper in the demo) */
+  --color-paper-3: #e5e8ec;        /* oklch(93% 0.006 255) · pressed or quiet well */
+  /* Colour: inks on light */
+  --color-ink: #0c1a2c;        /* oklch(21.5% 0.041 255.4) · midnight #0c1a2c: text, field edges, focus on light */
+  --color-muted: #3f4a58;      /* oklch(40.5% 0.028 254.6) · #3f4a58: secondary text, 8.1:1 */
+  --color-rule: #acb2b9;           /* oklch(76% 0.012 254) · hairlines, decorative only */
+  /* Colour: the deep band */
+  --color-deep: #0c1a2c;       /* oklch(21.5% 0.041 255.4) · midnight, the declared deep surface */
+  --color-deep-2: #162a44;     /* oklch(28.2% 0.055 255.6) · raised panel on deep */
+  --color-on-deep: #fbfdfe; /* oklch(99.2% 0.003 255) */
+  --color-on-deep-2: #cdd1d6;      /* oklch(86% 0.008 255) · secondary text on deep, 11.4:1 */
+  --color-rule-deep: #4b5663;  /* oklch(44.9% 0.025 252.7) · hairlines on deep, decorative only */
+  /* Colour: the signal */
+  --color-accent: #fd6d20;      /* oklch(70.3% 0.193 43.6) · yarn card 161343 orange #fd6d20: button fills, figure units on deep, the active chapter on deep */
+  --color-accent-hover: #fe8a4c;     /* oklch(75% 0.16 47) · lighter on hover, so the label gains contrast (7.5:1) */
+  --color-accent-ink: #0c1a2c; /* oklch(21.5% 0.041 255.4) · midnight on orange, 6.2:1 */
+  --color-focus: #0c1a2c;      /* oklch(21.5% 0.041 255.4) · on light; deep surfaces switch it to the accent */
+  --color-scrim: #0c1a2c; /* oklch(21.5% 0.041 255.4) */
+  --color-error: #a92321;            /* oklch(48% 0.17 27) · 6.4:1 on paper */
+  --color-error-on-deep: #fb988d; /* oklch(78% 0.12 27) · errors on midnight, 8.3:1 */
+
+  /* oklch(78% 0.12 27) · Type */
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Archivo", system-ui, sans-serif;
+  --font-ar: "Cairo", system-ui, sans-serif;
+  --fw-display: 800; --fw-strong: 600; --fw-body: 400;
+  --fs-display: 62%;                            /* Archivo width axis: condensed for heads and figures */
+  --tr-display: -0.005em;
+  --text-xs: 0.8125rem;                         /* 13 px: chip codes, legal */
+  --text-sm: 0.9375rem;                         /* 15 px: labels, nav, captions */
+  --text-md: 1.0625rem;                         /* 17 px: body */
+  --text-lead: clamp(1.25rem, 0.45vw + 1.05rem, 1.6rem);
+  --text-title: clamp(1.45rem, 0.8vw + 1.1rem, 2.1rem);
+  --text-section: clamp(2.6rem, 3.2vw + 1.2rem, 4.9rem);
+  --text-display: clamp(3.2rem, 5vw + 1.4rem, 6.6rem);
+  --text-hero: clamp(3.6rem, 6.4vw + 1.2rem, 8.4rem);
+  --text-fig: clamp(4.4rem, 7.4vw + 1rem, 10.5rem);
+  /* Arabic: Cairo is wide and tall, so heads step down and lines open up */
+  --ar-scale: 0.74; --lh-ar-head: 1.25; --lh-ar-body: 1.8; --text-ar-body: 1.125rem;
+
+  /* Space: one scale; sections at 120 px or more on desktop */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
+  --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --sp-section: clamp(80px, 9vw, 144px);
+  --sp-block: clamp(32px, 3.6vw, 56px);
+  --container: 1360px; --gutter: clamp(16px, 4.4vw, 64px); --gap: clamp(16px, 2.4vw, 36px);
+
+  /* Shape */
+  --radius-btn: 4px; --radius-box: 4px; --radius-ph: 0px;
+  --line: 2px; --hair: 1px;
+  --btn-h: 52px; --field-h: 52px; --hd-h: 76px;
+  --shadow-raise: 0 1px 2px rgb(12 26 44 / 0.06), 0 18px 40px -18px rgb(12 26 44 / 0.28);
+
+  /* Motion: slow and soft (about 1 s, 8 px at most) */
+  --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);
+  --dur: 1s; --dur-ui: 0.45s; --dur-press: 0.12s; --rise: 8px;
+
+  --z-raised: 10; --z-sheet: 290; --z-nav: 300;
+}
+@media (max-width: 40rem) { :root { --hd-h: 64px; } }
