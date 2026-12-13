@@ -39,17 +39,23 @@ const HOME_CHAPTERS = {
     line: { en: 'Sewn, hemmed and inspected, then packed with your hang tag, label or poly bag.', ar: 'خياطة وتشريج وفحص، ثم تغليف ببطاقتك أو ملصقك أو كيسك.' } },
 };
 
-// Manufacturing (EN only in the demo): six departments in the mill's own order (CA6), a hard fact or a promise each.
+// Manufacturing (EN only, as in v2): six departments in the mill's own order (CA6). Each fact is said once on the page:
+// the figures sit in their department, and the prose under them does not repeat them.
 const DEPTS = {
-  dyeing: { photos: ['A09', 'A07'], fig: '15', unit: 't', stat: 'dyed a day',
-    more: ['A 2,000 m² dye house', 'Batches from 200 kg to 1 ton', 'Our own laboratory and colour control', 'We also dye for other mills'] },
-  warping: { photos: ['A12', 'A10'], fig: null, stat: 'Every beam to the fabric spec', more: [] },
-  weaving: { photos: ['A15', 'A14'], fig: '68', unit: '', stat: 'jacquard looms',
-    more: ['About 10 tons a day of weaving capacity', 'Our graphic department draws your design for the looms'] },
-  shearing: { photos: ['A18', 'A17'], fig: '15,000+', unit: '', stat: 'pieces a day', more: [] },
-  prewash: { photos: ['A21', 'A20'], fig: null, stat: 'Clean and stable before finishing', more: [] },
-  confection: { photos: ['A24'], fig: null, stat: 'Hang tag, printed label or poly bag',
-    more: ['Automatic length-sewing and cross-hemming machines', 'Separate inspection, quality control and packing'] },
+  dyeing: { photo: 'A09', figs: [{ n: '15', u: 't', l: 'dyed a day' }, { n: '2,000', u: 'm²', l: 'dye house' }],
+    line: 'Yarn and fabric are dyed here, then matched and checked in our own laboratory.',
+    more: ['Batches from 200 kg to 1 ton', 'We also dye for other mills'] },
+  warping: { photo: 'A12', stat: 'Every beam to the fabric spec',
+    line: 'Yarns are prepared and set out for the loom to the fabric specification, so every beam runs the same.', more: [] },
+  weaving: { photo: 'A14', figs: [{ n: '68', u: '', l: 'jacquard looms' }, { n: '10', u: 't', l: 'woven a day' }],
+    line: 'Our graphic department draws your design for the looms: a border, a logo or an all-over pattern.', more: [] },
+  shearing: { photo: 'A18', figs: [{ n: '15,000+', u: '', l: 'pieces a day' }],
+    line: 'Surface fibres are trimmed for a smooth, even pile.', more: [] },
+  prewash: { photo: 'A21', stat: 'Clean and stable before finishing',
+    line: 'Washing removes impurities and processing residue before the cloth is finished.', more: [] },
+  confection: { photo: 'A24', stat: 'Hang tag, printed label or poly bag',
+    line: 'Sewn, assembled and finished to your specification, then inspected and packed in separate departments.',
+    more: ['Automatic length-sewing and cross-hemming machines'] },
 };
 
 function lang(l) {
@@ -59,7 +65,7 @@ function lang(l) {
     l, ar, dir: ar ? 'rtl' : 'ltr',
     name: company.name.short[l], legal: company.name.legal[l], former: company.formerLine[l], address: company.address[l],
     skip: t('Skip to content', 'انتقل إلى المحتوى'), menu: t('Menu', 'القائمة'), close: t('Close', 'إغلاق'),
-    homeLabel: t('Home', 'الرئيسية'), mainNav: t('Main', 'القائمة الرئيسية'), footNav: t('Footer', 'روابط التذييل'),
+    homeLabel: t('Home', 'الرئيسية'), mainNav: t('Main', 'القائمة الرئيسية'), footNav: t('Footer', 'روابط التذييل'), footMore: t('More', 'المزيد'),
     quoteBtn: t('Request a quote', 'اطلب عرض سعر'),
     figsHead: t('The mill in figures', 'المصنع بالأرقام'),
     figs: [
@@ -84,7 +90,7 @@ function lang(l) {
       millMore: t('All six departments', 'الأقسام الستة كاملة'),
       chapters: departments.filter((d) => HOME_CHAPTERS[d.key]).map((d) => ({ name: d.name[l], ...HOME_CHAPTERS[d.key], stat: HOME_CHAPTERS[d.key].stat[l], line: HOME_CHAPTERS[d.key].line[l] })),
       rangeHead: t('Six towel families, each to your design', 'ست عائلات من الفوط، كلها بتصميمك'),
-      rangeMore: t('Bath towel specifications', 'مواصفات فوط الحمام'),
+      rangeMore: t('All eight families', 'مواصفات فوط الحمام'),
       tiles: TILES.map((x) => { const f = families.find((y) => y.key === x.key); return { ...x, name: f.name[l], sub: f.border ? f.border[l] : W(f.weaves, l) }; }),
       labelHead: t('Your label, made in our mill', 'علامتك، تُصنع في مصنعنا'),
       labelRows: [
@@ -107,6 +113,18 @@ function lang(l) {
       closeBtn: t('Start a quote', 'ابدأ طلب عرض السعر'),
     },
 
+    products: {
+      title: t('Towels, bathrobes, pareo and Ihram in 100% cotton | Aktan Misr', 'المنتجات | أقطان مصر'),
+      desc: t('Eight families in 100% cotton from a mill in El-Mahalla El-Kubra, Egypt: bath, hotel, kitchen and beach towels, bathrobes, pareo, ponchos and Ihram, to your design.', ''),
+      crumb: t('Products', 'المنتجات'),
+      h1: t('Eight families, one cotton', 'ثماني عائلات، قطن واحد'),
+      lede: t(`Every family is ${fibre.en} and takes your design, colour and label. ${custom.en}.`, ''),
+      listLabel: t('Product families', 'عائلات المنتجات'),
+      ihramSub: t('For Hajj and Umrah', 'للحج والعمرة'),
+      closeHead: t('Not sure which family?', ''),
+      closeLine: t('Tell us what you sell and to whom. We reply by email with the lines that fit and a quote.', ''),
+      closeBtn: t('Start a quote', 'ابدأ طلب عرض السعر'),
+    },
     bath: {
       title: t('Bath and face towels in 100% cotton | Aktan Misr', 'فوط حمام ووجه من القطن 100% | أقطان مصر'),
       desc: t('Terry, velour and jacquard bath and face towels in 100% cotton, made to your size, weight and label. Sizes, minimum orders and samples.',
@@ -164,22 +182,23 @@ export const MFG = {
   title: 'Manufacturing: six departments under one roof | Aktan Misr',
   desc: 'Dyeing, warping, weaving, shearing, pre-washing and packing in one mill in El-Mahalla El-Kubra: 68 jacquard looms, 15 tons a day dyed, our own lab.',
   h1: 'Six departments under one roof',
-  lede: `A site of more than 30,000 m² in El${NB}Mahalla El${NB}Kubra, Egypt.`,
+  crumb: 'Manufacturing', finishLabel: 'Finishing and packing',
+  lede: `A site of more than 30,000 m² in El${NB}Mahalla El${NB}Kubra, Egypt, weaving since 1956.`,
   heroPhoto: 'A15',
   deptsHead: 'From dyed yarn to packed carton',
   deptsBtn: 'See the six departments',
-  depts: departments.map((d) => ({ key: d.key, name: d.name.en, line: d.line.en, ...DEPTS[d.key] })),
+  depts: departments.map((d) => ({ key: d.key, name: d.name.en, ...DEPTS[d.key] })),
   qualHead: 'Checked in our lab, certified by others',
-  qualLine: 'Colour is matched and checked in our own laboratory. The mill holds these certificates:',
+  qualLine: 'Every shade is checked in our laboratory before it ships. The mill holds these certificates:',
   certs: certificates.filter((c) => c.publish).map((c) => c.name.en),
   closeHead: 'Visit the mill, or send a spec',
   closeLine: 'Mill visits and samples are arranged by email. Send what you need and we reply with a quote.',
 };
 
-export const QUOTE = {
+const QUOTE_EN = {
   title: 'Request a quote for towels and bathrobes | Aktan Misr',
   desc: 'Ask Aktan Misr for a quote: add one line per item with product, size and quantity. Samples in under 7 working days.',
-  h1: 'Request a quote',
+  h1: 'Request a quote', formLabel: 'Quote form',
   lede: 'One line per item. We reply by email with a quote.',
   buyerLegend: 'You are buying for',
   buyers: [['A brand or retailer', 'brand'], ['An importer or distributor', 'importer'], ['A hotel or resort', 'hotel'], ['Something else', 'other']],
@@ -195,8 +214,8 @@ export const QUOTE = {
   props: 'Number of properties', rooms: 'Rooms in total',
   aboutLegend: 'About you',
   name: 'Name', company: 'Company', email: 'Email', country: 'Delivery country', when: 'Delivery wanted by',
-  whenHint: 'Optional. Month and year.',
-  file: 'Design or spec sheet', fileHint: 'Optional. PDF, image or spreadsheet.',
+  whenHint: 'Optional. Month and year, like March 2027.',
+  file: 'Design or spec sheet', fileHint: 'Optional. PDF, image or spreadsheet.', fileBtn: 'Choose a file', fileNone: 'No file chosen',
   message: 'Anything else', messageHint: 'Weights, colours, label and packing, or a size not listed.',
   send: 'Send request',
   errEmail: 'Enter an email address so we can reply, like name@company.com.',
@@ -207,9 +226,47 @@ export const QUOTE = {
   stepsHead: 'What happens next',
   steps: ['We read your request and reply by email with a quote.', `${terms.samples.en}.`, `${terms.shipping.en}.`],
   collHead: 'Collection 2021',
-  collSlot: 'Catalogue PDF to be added at launch',
+  collLink: 'Download the 2021 collection', collMeta: 'PDF, 17 pages, 4.6 MB',
   contactLine: 'Rather write or call?',
   contactEmail: email, phone: phones[0],
 };
+
+// The Arabic quote page (v2 has it in Arabic). Draft for a native trade writer.
+const QUOTE_AR = {
+  title: 'اطلب عرض سعر للفوط والبرانس | أقطان مصر',
+  desc: 'اطلب عرض سعر من أقطان مصر: أضف سطراً لكل صنف بالمنتج والمقاس والكمية. العينات خلال أقل من 7 أيام عمل.',
+  h1: 'اطلب عرض سعر', formLabel: 'نموذج طلب عرض السعر',
+  lede: 'سطر لكل صنف، ونرد عليك بعرض سعر عبر البريد الإلكتروني.',
+  buyerLegend: 'تشتري لصالح',
+  buyers: [['علامة تجارية أو متجر', 'brand'], ['مستورد أو موزع', 'importer'], ['فندق أو منتجع', 'hotel'], ['جهة أخرى', 'other']],
+  itemsLegend: 'ما نصنعه لك',
+  product: 'المنتج', size: 'المقاس', qty: 'الكمية بالقطعة',
+  choose: 'اختر', otherSize: 'مقاس آخر (اذكره في الرسالة)',
+  products: families.filter((f) => f.reference || f.garmentSizes || f.isNew).map((f) => [f.name.ar, f.key]),
+  sizes: bath.sizes.map(([w, h]) => `${w} × ${h} سم`),
+  robeSizes: ['M', 'L', 'XL', 'XXL'],
+  remove: 'احذف الصنف', add: 'أضف صنفاً آخر',
+  qtyHint: 'يبدأ الحد الأدنى من 500 قطعة للمقاسات الجامبو.',
+  hotelLegend: 'فنادقك',
+  props: 'عدد الفنادق', rooms: 'إجمالي عدد الغرف',
+  aboutLegend: 'بياناتك',
+  name: 'الاسم', company: 'الشركة', email: 'البريد الإلكتروني', country: 'بلد التسليم', when: 'موعد التسليم المطلوب',
+  whenHint: 'اختياري. الشهر والسنة، مثل مارس 2027.',
+  file: 'التصميم أو ورقة المواصفات', fileHint: 'اختياري. ملف PDF أو صورة أو جدول بيانات.', fileBtn: 'اختر ملفاً', fileNone: 'لم يُختر ملف',
+  message: 'ملاحظات أخرى', messageHint: 'الأوزان والألوان والملصق والتغليف، أو مقاس غير مذكور.',
+  send: 'أرسل الطلب',
+  errEmail: 'أدخل بريداً إلكترونياً لنرد عليك، مثل name@company.com.',
+  errQty: 'أدخل الكمية في السطر 1.',
+  errProduct: 'اختر المنتج في السطر 1.',
+  errSummary: 'راجع الحقول المحددة أدناه، ثم أرسل مرة أخرى.',
+  notSent: `لم يُرسل شيء: نموذج العرض هذا غير متصل بعد. لطلب عرض سعر اليوم، راسلنا على ${email}.`,
+  stepsHead: 'ما يحدث بعد ذلك',
+  steps: ['نقرأ طلبك ونرد عليك بعرض سعر عبر البريد الإلكتروني.', `${terms.samples.ar}.`, `${terms.shipping.ar}.`],
+  collHead: 'تشكيلة 2021',
+  collLink: 'حمّل تشكيلة 2021', collMeta: 'ملف PDF، 17 صفحة، 4.6 ميجابايت',
+  contactLine: 'تفضّل الكتابة أو الاتصال؟',
+  contactEmail: email, phone: phones[0],
+};
+export const QUOTE = { en: QUOTE_EN, ar: QUOTE_AR };
 
 export const COPY = { en: lang('en'), ar: lang('ar') };

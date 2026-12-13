@@ -1,5 +1,5 @@
 // v3 web photos: WebP at 640 px and full width (never upscaled) from photos-src/intake, via headless Chrome's canvas.
-// Frames baked into C23-C26 are cropped off (about 3.5% a side). The boll mark is copied from the Step 4 demos.
+// Frames baked into C23-C26 are cropped off (about 3.5% a side). Photos already sized are skipped (FORCE=1 redoes all). The boll mark is copied from the Step 4 demos.
 // Run: NODE_PATH=<dir with puppeteer-core> node v3/_src/images.mjs
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, existsSync, readFileSync, copyFileSync } from 'node:fs';
@@ -13,16 +13,18 @@ const here = dirname(fileURLToPath(import.meta.url));
 const site = resolve(here, '../..');
 const out = resolve(here, '../assets/img');
 mkdirSync(out, { recursive: true });
-const FRAMED = { C23: 0.035, C25: 0.035 };
+const FRAMED = { C23: 0.035, C24: 0.035, C25: 0.035, C26: 0.035 };
 const ext = (id) => (id === 'A08' ? 'png' : 'jpg');
 const dataUrl = (f) => `data:image/${f.endsWith('png') ? 'png' : 'jpeg'};base64,${readFileSync(f).toString('base64')}`;
 
 const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new' });
 const p = await b.newPage();
 const sizes = {};
+const OLD = existsSync(resolve(here, 'sizes.json')) ? JSON.parse(readFileSync(resolve(here, 'sizes.json'), 'utf8')) : {};
 for (const id of PHOTO_IDS) {
   const file = resolve(site, 'photos-src/intake', `${id}.${ext(id)}`);
   if (!existsSync(file)) { console.error('missing', id); continue; }
+  if (!process.env.FORCE && OLD[id]) { sizes[id] = OLD[id]; continue; }
   const r = await p.evaluate(async ({ src, crop }) => {
     const img = new Image(); img.src = src; await img.decode();
     const sx = img.naturalWidth * crop, sy = img.naturalHeight * crop, sw = img.naturalWidth - 2 * sx, sh = img.naturalHeight - 2 * sy;

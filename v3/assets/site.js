@@ -4,7 +4,8 @@
   const root = document.documentElement;
   const me = document.currentScript || document.querySelector('script[data-base]');
   const base = me ? me.dataset.base : '';
-  const PH = JSON.parse(document.getElementById('v3-photos').textContent);
+  const phEl = document.getElementById('v3-photos');
+  const PH = phEl ? JSON.parse(phEl.textContent) : {};
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Phone menu: a full-screen midnight sheet; Escape closes it and returns focus to the button.
@@ -85,6 +86,13 @@
     // Product from the link (?product=bath-towels)
     const want = new URLSearchParams(location.search).get('product');
     if (want) { const sel = form.querySelector('#p-1'); if ([...sel.options].some((o) => o.value === want)) { sel.value = want; fillSizes(sel.closest('.row')); } }
+    // The file picker: show the chosen file's name in the page's language.
+    const fileIn = form.querySelector('.file input'); const fileName = form.querySelector('.file-name');
+    if (fileIn && fileName) fileIn.addEventListener('change', () => { fileName.textContent = fileIn.files[0] ? fileIn.files[0].name : fileName.dataset.none; });
+    // Buyer from the link (?buyer=hotel); v2's names map onto v3's choices.
+    const by = { 'customer-label': 'brand', distributor: 'importer' }[new URLSearchParams(location.search).get('buyer')] || new URLSearchParams(location.search).get('buyer');
+    const radio = by && form.querySelector(`[name="buyer"][value="${CSS.escape(by)}"]`);
+    if (radio) radio.checked = true;
     // Hotel questions only for hotel buyers
     const hotel = form.querySelector('[data-hotel]');
     const syncHotel = () => hotel.classList.toggle('on', form.querySelector('[name="buyer"]:checked').value === 'hotel');
