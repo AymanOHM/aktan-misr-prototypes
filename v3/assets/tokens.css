@@ -61,9 +61,12 @@
   --btn-h: 52px; --field-h: 52px; --hd-h: 76px;
   --shadow-raise: 0 1px 2px rgb(12 26 44 / 0.06), 0 18px 40px -18px rgb(12 26 44 / 0.28);
 
-  /* Motion: slow and soft (about 1 s, 8 px at most) */
+  /* Motion (Phase 4 Step 3): slow and soft, about 1 s; distance judged by eye. --m-dur and --m-stag are the reveal pace
+   * and the step between items in a group (the motion demo's panel can change them). */
   --ease-soft: cubic-bezier(0.33, 0, 0.2, 1);
-  --dur: 1s; --dur-ui: 0.45s; --dur-press: 0.12s; --rise: 8px;
+  --ease-settle: cubic-bezier(0.22, 0.61, 0.36, 1);  /* long settles: photos easing to rest, figures counting */
+  --dur: 1s; --dur-ui: 0.45s; --dur-press: 0.12s;
+  --m-dur: 1s; --m-stag: 0.12s; --rise: 24px; --blur: 12px;
 
   --z-raised: 10; --z-sheet: 290; --z-nav: 300;
 }

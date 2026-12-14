@@ -7,7 +7,6 @@ import { colourCopy, yarn } from '../../data/colours.mjs';
 import { email, phones } from '../../data/contacts.mjs';
 
 const W = (keys, l) => keys.map((k) => weaves[k][l]).join(l === 'ar' ? '، ' : ', ');
-const inch = (cm) => String(Math.round((cm / 2.54) * 10) / 10).replace(/\.0$/, '');
 const bath = families.find((f) => f.key === 'bath-towels');
 const to = (s, l) => s.replace(/(\d+)\s*[–-]\s*(\d+)/g, l === 'ar' ? '$1 إلى $2' : '$1 to $2');
 const NB = '‑'; // non-breaking hyphen for El‑Mahalla
@@ -31,7 +30,7 @@ const HOME_CHAPTERS = {
     line: { en: 'Yarn and fabric dyed 200 kg to 1 ton a batch, and checked in our own lab.', ar: 'صباغة الغزل والقماش من 200 كجم إلى طن للدفعة، وفحصها في معملنا.' } },
   warping: { photo: 'A12', stat: { en: 'Every beam to spec', ar: 'كل مطواة حسب المواصفات' },
     line: { en: 'Yarns are set out for the loom to the fabric specification, so every beam is consistent.', ar: 'تُرتّب الخيوط للنول حسب مواصفات القماش، لتأتي كل مطواة متسقة.' } },
-  weaving: { photo: 'A15', stat: { en: 'Your design on the loom', ar: 'تصميمك على النول' },
+  weaving: { photo: 'A14', stat: { en: 'Your design on the loom', ar: 'تصميمك على النول' },
     line: { en: 'Our graphic department draws your design for the jacquard looms.', ar: 'قسم التصميم لدينا يرسم تصميمك لأنوال الجاكار.' } },
   shearing: { photo: 'A18', stat: { en: '15,000+ pieces a day', ar: 'أكثر من 15,000 قطعة يومياً' },
     line: { en: 'Surface fibres are trimmed for a smooth, even pile.', ar: 'تُقص الألياف الزائدة على السطح لوبر ناعم ومتساوٍ.' } },
@@ -45,7 +44,7 @@ const DEPTS = {
   dyeing: { photo: 'A09', figs: [{ n: '15', u: 't', l: 'dyed a day' }, { n: '2,000', u: 'm²', l: 'dye house' }],
     line: 'Yarn and fabric are dyed here, then matched and checked in our own laboratory.',
     more: ['Batches from 200 kg to 1 ton', 'We also dye for other mills'] },
-  warping: { photo: 'A12', stat: 'Every beam to the fabric spec',
+  warping: { photo: 'A11', stat: 'Every beam to the fabric spec',
     line: 'Yarns are prepared and set out for the loom to the fabric specification, so every beam runs the same.', more: [] },
   weaving: { photo: 'A14', figs: [{ n: '68', u: '', l: 'jacquard looms' }, { n: '10', u: 't', l: 'woven a day' }],
     line: 'Our graphic department draws your design for the looms: a border, a logo or an all-over pattern.', more: [] },
@@ -89,7 +88,7 @@ function lang(l) {
       millHead: t('One mill, from yarn to packed carton', 'مصنع واحد، من الغزل إلى الكرتونة'),
       millMore: t('All six departments', 'الأقسام الستة كاملة'),
       chapters: departments.filter((d) => HOME_CHAPTERS[d.key]).map((d) => ({ name: d.name[l], ...HOME_CHAPTERS[d.key], stat: HOME_CHAPTERS[d.key].stat[l], line: HOME_CHAPTERS[d.key].line[l] })),
-      rangeHead: t('Six towel families, each to your design', 'ست عائلات من الفوط، كلها بتصميمك'),
+      rangeHead: t('Eight families, each to your design', 'ثماني عائلات، كلها بتصميمك'),
       rangeMore: t('All eight families', 'مواصفات فوط الحمام'),
       tiles: TILES.map((x) => { const f = families.find((y) => y.key === x.key); return { ...x, name: f.name[l], sub: f.border ? f.border[l] : W(f.weaves, l) }; }),
       labelHead: t('Your label, made in our mill', 'علامتك، تُصنع في مصنعنا'),
@@ -110,7 +109,7 @@ function lang(l) {
       countries: COUNTRIES.map((c) => c[ar ? 1 : 0]),
       closeHead: t('Tell us what to make', 'أخبرنا بما نصنعه لك'),
       closeLine: t('Product, size and quantity are enough to start. We reply by email with a quote.', 'المنتج والمقاس والكمية تكفي للبداية. نرد عليك بعرض سعر عبر البريد الإلكتروني.'),
-      closeBtn: t('Start a quote', 'ابدأ طلب عرض السعر'),
+      closeBtn: t('Request a quote', 'اطلب عرض سعر'),
     },
 
     products: {
@@ -123,7 +122,7 @@ function lang(l) {
       ihramSub: t('For Hajj and Umrah', 'للحج والعمرة'),
       closeHead: t('Not sure which family?', ''),
       closeLine: t('Tell us what you sell and to whom. We reply by email with the lines that fit and a quote.', ''),
-      closeBtn: t('Start a quote', 'ابدأ طلب عرض السعر'),
+      closeBtn: t('Request a quote', 'اطلب عرض سعر'),
     },
     bath: {
       title: t('Bath and face towels in 100% cotton | Aktan Misr', 'فوط حمام ووجه من القطن 100% | أقطان مصر'),
@@ -147,10 +146,6 @@ function lang(l) {
       sizesHead: t('Seven sizes, minimums by width', 'سبعة مقاسات، والحد الأدنى حسب العرض'),
       sizesCap: t('Standard sizes, in centimetres and inches', 'المقاسات القياسية بالسنتيمتر والبوصة'),
       colCm: t('Centimetres', 'سنتيمتر'), colIn: t('Inches', 'بوصة'), colW: t('Piece weight', 'وزن القطعة'),
-      sizes: bath.sizes.map(([w, h]) => {
-        const ref = bath.reference.find((r) => r.size[0] === w && r.size[1] === h);
-        return { cm: `${w} × ${h}`, inch: `${inch(w)} × ${inch(h)}`, w: ref ? t(`${ref.grams} g at ${ref.gsm} GSM`, `${ref.grams} جم بوزن ${ref.gsm} GSM`) : t('To your spec', 'حسب مواصفاتك') };
-      }),
       handTowel: to(bath.handTowel[l], l).replace('×', ' × '),
       moqCap: moq.byWidth.label[l],
       colWidth: t('Towel width', 'عرض الفوطة'), colPieces: t('Minimum, pieces', 'الحد الأدنى، قطعة'),
@@ -171,7 +166,7 @@ function lang(l) {
       ],
       closeHead: t('Quote bath towels', 'اطلب عرض سعر لفوط الحمام'),
       closeLine: t('Bath towels start on line 1 of the form.', 'تبدأ فوط الحمام في السطر الأول من النموذج.'),
-      closeBtn: t('Start the quote', 'ابدأ طلب عرض السعر'),
+      closeBtn: t('Request a quote', 'اطلب عرض سعر'),
     },
     terms: { samples: terms.samples[l], ship: terms.shipping[l] },
   };
@@ -184,7 +179,7 @@ export const MFG = {
   h1: 'Six departments under one roof',
   crumb: 'Manufacturing', finishLabel: 'Finishing and packing',
   lede: `A site of more than 30,000 m² in El${NB}Mahalla El${NB}Kubra, Egypt, weaving since 1956.`,
-  heroPhoto: 'A15',
+  heroPhoto: 'A12',
   deptsHead: 'From dyed yarn to packed carton',
   deptsBtn: 'See the six departments',
   depts: departments.map((d) => ({ key: d.key, name: d.name.en, ...DEPTS[d.key] })),

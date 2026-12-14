@@ -1,0 +1,4 @@
+/* Phase 4 Step 3: the motion demo (demos/motion/). The options themselves live in the live site.css and site.js, keyed on
+ * data-m-* on <html>; this sheet only brings in the settings panel and keeps it clear of the phone quote bar. */
+@import url("./panel.css");
+@media (max-width: 40rem) { .dp-open .qbar { display: none !important; } .dp-toggle { inset-block-end: calc(var(--btn-h) + 40px); } }

@@ -59,16 +59,14 @@ export const CO = {
       { n: '15', u: 't', l: 'dyed a day' }, { n: n(capacity.dyeHouse.areaM2), u: 'm²', l: 'dye house' },
       { n: '200', u: 'kg', l: 'to 1 t a batch' }, { n: '108', u: '', l: 'yarn shades on the card' },
     ],
-    evHead: 'What we can show', evLede: 'Today, and what we are preparing to publish.',
-    evCap: 'What we can show buyers, and what is still to publish', evCols: ['Item', 'What we can show', 'Status'],
+    evHead: 'What we can show', evLede: 'What the mill can show buyers today.',
+    evCap: 'What we can show buyers', evCols: ['Item', 'What we can show', 'Status'],
     ev: [
       ['Fibre', '100% cotton, all products', 'Confirmed by the mill'],
       ['Certificates', list(certs.map((c) => c.name.en), 'en'), 'Held by the mill'],
-      ['Colour fastness', 'Tested in our own lab; the test standard and results are being prepared', 'To publish', true],
-      ['Wash durability', 'Tested wash cycles are being prepared', 'To publish', true],
       ['Capacity', `${capacity.looms.en}; ${lc(capacity.weaving.en)}; ${lc(capacity.dyeHouse.en)}`, 'Stated by the mill'],
     ],
-    closeHead: 'Need a document for your file?', closeLine: 'Ask export sales for the certificate you need. We reply by email.', closeBtn: 'Ask export sales',
+    closeHead: 'Need a document for your file?', closeLine: 'Name the certificate you need in your quote request, or write to export sales. We reply by email.', closeBtn: 'Request a quote',
   },
   distributors: {
     title: 'Wholesale towels for distributors, from Egypt | Aktan Misr',
@@ -87,7 +85,7 @@ export const CO = {
       { n: '68', u: '', l: 'jacquard looms' }, { n: '10', u: 't', l: 'woven a day' },
       { n: '15', u: 't', l: 'dyed a day' }, { n: n(capacity.dyeHouse.areaM2), u: 'm²', l: 'dye house' },
     ],
-    closeHead: 'Send your range', closeLine: 'Tell us the lines, sizes and volumes you carry. We reply by email with a quote.', closeBtn: 'Request a distributor quote',
+    closeHead: 'Send your range', closeLine: 'Tell us the lines, sizes and volumes you carry. We reply by email with a quote.', closeBtn: 'Request a quote',
   },
   catalogue: {
     title: 'Towel catalogue: Collection 2021 (PDF) | Aktan Misr',
@@ -98,7 +96,7 @@ export const CO = {
     dl: 'Download the 2021 collection',
     inHead: 'Photos of the range', inLine: 'The collection shows the range in photos. Sizes, weights and minimums are on each product page.',
     inMore: 'All eight families',
-    closeHead: 'Seen something you want?', closeLine: 'Send the page, the size and the quantity. We reply by email with a quote.', closeBtn: 'Start a quote',
+    closeHead: 'Seen something you want?', closeLine: 'Send the page, the size and the quantity. We reply by email with a quote.', closeBtn: 'Request a quote',
   },
   contact: {
     title: 'Contact Aktan Misr, El-Mahalla El-Kubra, Egypt',
@@ -162,7 +160,7 @@ export const CL = {
       ['What are the towels made of?', 'Every product is 100% cotton. Our certificates are on the Quality page.'],
       ['Which markets do you ship to?', `${company.markets.en}. ${terms.shipping.en}.`],
     ],
-    closeHead: 'Send us your brief', closeLine: 'Product, size and quantity are enough to start. We reply by email with a quote.', closeBtn: 'Start a customer-label quote',
+    closeHead: 'Send us your brief', closeLine: 'Product, size and quantity are enough to start. We reply by email with a quote.', closeBtn: 'Request a quote',
   },
   ar: {
     title: 'فوط بعلامة العميل من مصنع مصري | أقطان مصر',
@@ -193,7 +191,7 @@ export const CL = {
       ['مِمَّ تُصنع الفوط؟', 'كل منتجاتنا من القطن 100%. شهاداتنا في صفحة الجودة.'],
       ['إلى أي أسواق تشحنون؟', `${company.markets.ar}. ${terms.shipping.ar}.`],
     ],
-    closeHead: 'أرسل لنا مواصفاتك', closeLine: 'المنتج والمقاس والكمية تكفي للبداية. نرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'ابدأ طلب عرض السعر',
+    closeHead: 'أرسل لنا مواصفاتك', closeLine: 'المنتج والمقاس والكمية تكفي للبداية. نرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر',
   },
 };
 
@@ -240,7 +238,7 @@ ${shut(c, P)}`;
     },
     quality(c) {
       const P = CO.quality;
-      return `${head(c, 'quality', P, wide(c, 'A08', '50% 50%'))}
+      return `${head(c, 'quality', P, wide(c, 'A09', '50% 50%'))}
 <section aria-labelledby="cert-h"><div class="wrap">
   ${stackHead('cert-h', P.certHead, P.certLede)}
   <ul class="cert-grid">${P.certs.map((x) => `<li data-rise><span class="cert-k">${esc(x.kind)}</span><span class="cert-n">${esc(x.name)}</span></li>`).join('')}</ul>
@@ -249,7 +247,7 @@ ${band('band-h', P.bandHead, P.figs, { lede: P.bandLede })}
 <section aria-labelledby="ev-h"><div class="wrap">
   ${stackHead('ev-h', P.evHead, P.evLede)}
   <div class="tbl ev"><table><caption class="vh">${esc(P.evCap)}</caption><thead><tr>${P.evCols.map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>
-    <tbody>${P.ev.map(([a, b, s, todo]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td><span class="tag${todo ? ' tag-todo' : ''}">${esc(s)}</span></td></tr>`).join('')}</tbody></table></div>
+    <tbody>${P.ev.map(([a, b, s]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td><span class="tag">${esc(s)}</span></td></tr>`).join('')}</tbody></table></div>
 </div></section>
 ${shut(c, P, '?buyer=brand')}`;
     },
@@ -274,7 +272,7 @@ ${shut(c, P, P.q)}`;
     },
     distributors(c) {
       const P = { ...CO.distributors, q: '?buyer=importer' };
-      return `${head(c, 'distributors', P, wide(c, 'B03', '70% 50%'))}
+      return `${head(c, 'distributors', P, wide(c, 'A24', '50% 60%'))}
 <section aria-labelledby="rows-h"><div class="wrap">
   <div class="sec-head"><h2 id="rows-h">${esc(P.rowsHead)}</h2>${A(c, 'catalogue', esc(P.catLink), { cls: 'more' })}</div>
   <div class="rows-wide">${rows(P.rows)}</div>

@@ -1,0 +1,173 @@
+/* Phase 4 Step 2: hierarchy variants for the v3 hierarchy demo (demos/hierarchy/), keyed on the panel's data attributes
+ * on <html>: data-h-v (variant), data-h-scale, data-h-primary, data-h-figs, data-h-bar. "built" values change nothing,
+ * so the "As built" pick is the live site. Loads after v3.css. */
+@import url("./panel.css");
+
+/* ---------- Red buttons and the phone quote bar ---------- */
+/* Both went live on every page with the user's pick (hier-230210, site.css and site.js); the demo only turns them back off. */
+[data-h-primary="built"].p-vis .hd-q { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+@media (max-width: 40rem) {
+  [data-h-bar="off"] .qbar { display: none !important; }
+  [data-h-bar="off"] .ft { padding-bottom: 0; }
+  .dp-open .qbar { display: none !important; }
+  [data-h-bar="on"] .dp-toggle { inset-block-end: calc(var(--btn-h) + 40px); }
+}
+
+/* ---------- First-screen facts: Home's four mill figures, Bath towels' fibre, minimum and samples ---------- */
+.hfigs, .hcard { display: none; }
+[data-h-figs="strip"] .hfigs { display: grid; grid-template-columns: repeat(4, minmax(0, max-content)); gap: var(--space-md) var(--space-2xl); margin-top: var(--sp-block); padding-top: var(--space-lg); border-top: var(--hair) solid color-mix(in oklab, var(--color-on-deep) 35%, transparent); }
+:is([data-h-figs="strip"], [data-h-figs="card"]) .hfigs .fig { font-size: clamp(2.2rem, 2.4vw + 1.2rem, 3.4rem); }
+:is([data-h-figs="strip"], [data-h-figs="card"]) .hfigs .fig small { color: var(--color-on-deep); font-size: 0.5em; }
+:is([data-h-figs="strip"], [data-h-figs="card"]) .hfigs span { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-on-deep-2); }
+:lang(ar):is([data-h-figs="strip"], [data-h-figs="card"]) .hfigs .fig { font-family: var(--font-ar); font-stretch: 100%; font-size: clamp(1.8rem, 1.8vw + 1rem, 2.6rem); line-height: 1.2; }
+@media (max-width: 40rem) { [data-h-figs="strip"] .hfigs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Card: the figures as a panel beside the head (Home), the family's terms under its lede (Bath towels). */
+@media (min-width: 60rem) {
+  [data-h-figs="card"] .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 24rem); column-gap: calc(var(--gap) * 2); }
+  [data-h-figs="card"] .hero .wrap > * { grid-column: 1; }
+  [data-h-figs="card"] .hero .wrap > .hfigs { grid-column: 2; grid-row: 1 / span 3; align-self: end; }
+}
+[data-h-figs="card"] .hfigs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); margin-top: var(--sp-block); padding: var(--space-xl); background: color-mix(in oklab, var(--color-deep-2) 88%, transparent); border-top: 3px solid var(--color-accent); backdrop-filter: blur(6px); }
+@media (min-width: 60rem) { [data-h-figs="card"] .hfigs { margin-top: 0; } }
+/* With the figures up top, the band keeps only the founding note, as a quiet line above the mill. */
+:is([data-h-figs="strip"], [data-h-figs="card"]) .band .figs { display: none; }
+:is([data-h-figs="strip"], [data-h-figs="card"]) main > section.band { padding-block: var(--sp-block) 0; }
+:is([data-h-figs="strip"], [data-h-figs="card"]) .band-note { margin-top: 0; }
+/* Bath towels: the card sits under the head in the text column; the photos take the other column's full height. */
+@media (min-width: 60rem) {
+  :is([data-h-figs="strip"], [data-h-figs="card"]) .phead-grid > .hcard { grid-column: 1; grid-row: 2; }
+  :is([data-h-figs="strip"], [data-h-figs="card"]) .phead-grid > .phead-ph { grid-column: 2; grid-row: 1 / span 2; }
+}
+.hcard dt { font-size: var(--text-sm); color: var(--color-on-deep-2); }
+.hcard dd { margin: var(--space-2xs) 0 0; font-weight: var(--fw-strong); }
+[data-h-figs="strip"] .hcard { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); }
+[data-h-figs="card"] .hcard { display: grid; gap: 0; padding: var(--space-sm) var(--space-xl); background: var(--color-deep-2); border-top: 3px solid var(--color-accent); }
+[data-h-figs="card"] .hcard > div { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-md); }
+[data-h-figs="card"] .hcard > div + div { border-top: var(--hair) solid var(--color-rule-deep); }
+[data-h-figs="card"] .hcard dd { margin: 0; font-size: var(--text-lead); line-height: 1.3; }
+@media (max-width: 40rem) { [data-h-figs="strip"] .hcard { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); } [data-h-figs="card"] .hcard > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } [data-h-figs="card"] .hcard { padding-inline: var(--space-lg); } }
+
+/* ---------- The quote close: a midnight band, the page's last loud moment ---------- */
+[data-h-close="deep"] .close { background: var(--color-deep); color: var(--color-on-deep); --color-focus: var(--color-on-deep); --color-muted: var(--color-on-deep-2); --color-rule: var(--color-rule-deep); --color-ink: var(--color-on-deep); border-top: 3px solid var(--color-accent); }
+[data-h-close="deep"] .close h2 { font-size: calc(var(--text-section) * 1.2); max-width: 14ch; }
+:lang(ar)[data-h-close="deep"] .close h2 { font-size: calc(var(--text-section) * 1.2 * var(--ar-scale)); }
+[data-h-close="deep"] .close .lede { color: var(--color-on-deep-2); }
+[data-h-close="deep"] .close .btn { min-height: 64px; padding-inline: var(--space-xl); font-size: var(--text-lead); }
+[data-h-close="deep"] .close-grid { align-items: start; }
+/* Other families leave the button's side: a quiet list under a rule, not a rival to the quote. */
+[data-h-close="deep"] .others { padding-top: var(--space-lg); }
+[data-h-close="deep"] .others a { font-family: var(--font-body); font-stretch: 100%; font-weight: var(--fw-strong); font-size: var(--text-md); min-height: 44px; }
+:lang(ar)[data-h-close="deep"] .others a { font-family: var(--font-ar); }
+@media (max-width: 60rem) { [data-h-close="deep"] .others { margin-top: var(--sp-block); } [data-h-close="deep"] .close .btn { width: 100%; } }
+
+/* ---------- Every variant: supporting content steps below its own head (critique 2) ---------- */
+html:not([data-h-scale="built"]) .roll { font-family: var(--font-body); font-stretch: 100%; font-weight: var(--fw-strong); font-size: var(--text-lead); gap: var(--space-2xs) var(--space-lg); }
+html:not([data-h-scale="built"]) .proof-grid h3 { font-size: var(--text-md); }
+html:not([data-h-scale="built"]) .proof-grid h3 { font-family: var(--font-body); font-stretch: 100%; font-weight: var(--fw-strong); color: var(--color-muted); }
+html:lang(ar):not([data-h-scale="built"]) .proof-grid h3 { font-family: var(--font-ar); }
+html:not([data-h-scale="built"]) .certs li { background: var(--color-paper-2); border-width: var(--hair); border-color: var(--color-rule); border-inline-start: 3px solid var(--color-accent); font-size: var(--text-lead); min-height: 64px; padding-inline: var(--space-lg); }
+html:not([data-h-scale="built"]) .pack .certs li { background: transparent; border-color: var(--color-rule-deep); font-size: var(--text-md); min-height: 48px; }
+html:not([data-h-scale="built"]) .pack-ship { font-family: var(--font-body); font-stretch: 100%; font-weight: var(--fw-strong); font-size: var(--text-lead); line-height: 1.35; max-width: 20ch; }
+html:not([data-h-scale="built"]) .pack-fig .fig { font-size: calc(var(--text-fig) * 0.55); }
+html:not([data-h-scale="built"]) .faq summary { font-size: var(--text-lead); font-weight: var(--fw-strong); }
+html:lang(ar):not([data-h-scale="built"]) .faq summary { font-size: var(--text-md); }
+
+/* ---------- A. Three tiers: feature (the page's one argument and the close), standard, support ---------- */
+[data-h-scale="tiers"] { --t-feature: calc(var(--text-section) * 1.18); --t-standard: calc(var(--text-section) * 0.74); --t-support: calc(var(--text-title) * 1.1); }
+[data-h-scale="tiers"] :is(.range, .label, .spec) h2 { font-size: var(--t-standard); max-width: 24ch; }
+[data-h-scale="tiers"] :is(.proof, .pack, .faq) h2 { font-size: var(--t-support); max-width: none; }
+[data-h-scale="tiers"] :is(.mill, .sizes) h2 { font-size: var(--t-feature); max-width: 18ch; }
+:lang(ar)[data-h-scale="tiers"] :is(.range, .label, .spec) h2 { font-size: calc(var(--t-standard) * 0.82); }
+:lang(ar)[data-h-scale="tiers"] :is(.proof, .pack, .faq) h2 { font-size: calc(var(--t-support) * 0.9); }
+:lang(ar)[data-h-scale="tiers"] :is(.mill, .sizes) h2 { font-size: calc(var(--t-feature) * 0.82); }
+[data-h-scale="tiers"] main > section:is(.proof, .pack, .faq) { padding-block: calc(var(--sp-section) * 0.6); }
+[data-h-scale="tiers"] main > section.proof { background: var(--color-paper-3); border-top: 0; }
+[data-h-scale="tiers"] :is(.proof-grid, .pack-grid) { margin-top: var(--space-xl); }
+/* Home's anchor: the mill at full width, the five departments as one strip under the photo */
+[data-h-scale="tiers"] main > section.mill { padding-block: var(--sp-section); }
+[data-h-scale="tiers"] .mill-grid { grid-template-columns: minmax(0, 1fr); }
+[data-h-scale="tiers"] .mill-ph { aspect-ratio: 21 / 9; }
+@media (min-width: 60rem) {
+  [data-h-scale="tiers"] .chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: var(--hair) solid var(--color-rule-deep); }
+  [data-h-scale="tiers"] .chapters li { border: 0; border-inline-start: var(--hair) solid var(--color-rule-deep); }
+  [data-h-scale="tiers"] .chapters li:first-child { border-inline-start: 0; }
+  [data-h-scale="tiers"] .chapters li:last-child { border-bottom: 0; }
+  [data-h-scale="tiers"] .chap { flex-direction: column; align-items: start; height: 100%; min-height: 120px; justify-content: start; }
+  [data-h-scale="tiers"] .chap-name { font-size: var(--text-title); }
+  [data-h-scale="tiers"].js .chap[aria-pressed="false"] + .chap-line { display: block; visibility: hidden; }
+  [data-h-scale="tiers"] .chapters li { display: flex; flex-direction: column; }
+  [data-h-scale="tiers"] .chap-line { font-size: var(--text-sm); }
+}
+/* The colour card: one row of shades; the full 108 are on the card and the quote form */
+[data-h-scale="tiers"] .chips li:nth-child(n + 10) { display: none; }
+/* Bath towels' anchor: the size and minimum tables come first after the head, set larger */
+[data-h-scale="tiers"].p-bath-towels main { display: flex; flex-direction: column; }
+[data-h-scale="tiers"].p-bath-towels main > .sizes { order: 1; } [data-h-scale="tiers"].p-bath-towels main > .spec { order: 2; }
+[data-h-scale="tiers"].p-bath-towels main > :is(.pack, .gallery, .faq, .close) { order: 3; }
+[data-h-scale="tiers"] .sizes td, [data-h-scale="tiers"] .sizes tbody th { font-size: var(--text-lead); padding-block: var(--space-md); }
+[data-h-scale="tiers"] .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-h-scale="tiers"] .refs .fig { font-size: calc(var(--text-fig) * 0.6); }
+[data-h-scale="tiers"] .spec-grid { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 60rem) { [data-h-scale="tiers"] .spec .rows > div { grid-template-columns: minmax(0, 14em) minmax(0, 1fr); } }
+@media (max-width: 40rem) { [data-h-scale="tiers"] .refs { grid-template-columns: minmax(0, 1fr); } [data-h-scale="tiers"] .sizes td, [data-h-scale="tiers"] .sizes tbody th { font-size: var(--text-md); } }
+
+/* ---------- B. Side rail: heads small and sticky at the inline start, the data at full size beside them ---------- */
+[data-h-scale="rail"] { --t-rail: clamp(1.6rem, 1vw + 1.2rem, 2.25rem); }
+@media (min-width: 60rem) {
+  [data-h-scale="rail"] :is(.mill, .range, .proof, .spec, .sizes, .pack) > .wrap { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: calc(var(--gap) * 2); align-items: start; }
+  [data-h-scale="rail"] :is(.mill, .range, .proof, .spec, .sizes, .pack) > .wrap > * { grid-column: 2; }
+  [data-h-scale="rail"] :is(.mill, .range, .proof, .spec, .sizes, .pack) > .wrap > :is(h2, .sec-head) { grid-column: 1; grid-row: 1 / span 6; position: sticky; top: calc(var(--hd-h) + var(--space-xl)); }
+  [data-h-scale="rail"] :is(.mill, .range, .proof, .spec, .sizes, .pack) > .wrap > * > :first-child, [data-h-scale="rail"] :is(.mill-grid, .tiles, .proof-grid, .spec-grid, .tables, .pack-grid) { margin-top: 0; }
+  [data-h-scale="rail"] .sec-head { flex-direction: column; align-items: start; }
+  [data-h-scale="rail"] .faq-grid { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); }
+  [data-h-scale="rail"] .mill-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+[data-h-scale="rail"] :is(.mill, .range, .label, .proof, .spec, .sizes, .pack, .faq) h2 { font-size: var(--t-rail); max-width: 14ch; padding-top: var(--space-md); border-top: 3px solid var(--color-accent); }
+:lang(ar)[data-h-scale="rail"] :is(.mill, .range, .label, .proof, .spec, .sizes, .pack, .faq) h2 { font-size: calc(var(--t-rail) * 0.9); }
+[data-h-scale="rail"] .label h2 { max-width: 20ch; }
+[data-h-scale="rail"] main > section:not(.hero):not(.phead):not(.close):not(.band) { padding-block: calc(var(--sp-section) * 0.75); }
+[data-h-scale="rail"] main > section + section:not(.deep):not(.close) { border-top: var(--hair) solid var(--color-rule); }
+[data-h-scale="rail"] .chips li:nth-child(n + 10) { display: none; }
+@media (max-width: 60rem) { [data-h-scale="rail"] :is(.mill, .range, .proof, .spec, .sizes, .pack) > .wrap > :is(h2, .sec-head) { margin-bottom: var(--space-xl); } }
+
+/* ---------- C. Stage: photo sections loud and edge to edge, fact sections quiet and compact, taking turns ---------- */
+[data-h-scale="stage"] { --t-loud: calc(var(--text-section) * 1.1); --t-quiet: calc(var(--text-title) * 1.15); --bleed: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--container)) / 2))); }
+[data-h-scale="stage"] :is(.mill, .range, .sizes) h2 { font-size: var(--t-loud); max-width: 18ch; }
+[data-h-scale="stage"] :is(.label, .proof, .spec, .pack, .faq) h2 { font-size: var(--t-quiet); max-width: none; }
+:lang(ar)[data-h-scale="stage"] :is(.mill, .range, .sizes) h2 { font-size: calc(var(--t-loud) * 0.8); }
+:lang(ar)[data-h-scale="stage"] :is(.label, .proof, .spec, .pack, .faq) h2 { font-size: calc(var(--t-quiet) * 0.9); }
+[data-h-scale="stage"] main > section:is(.label, .proof, .spec, .pack, .faq) { padding-block: calc(var(--sp-section) * 0.55); }
+[data-h-scale="stage"] main > section:is(.label, .proof, .faq) { background: var(--color-paper-3); border-top: 0; }
+[data-h-scale="stage"] main > section.spec { background: var(--color-paper-3); }
+/* Loud: the mill photo runs to the page's edge */
+@media (min-width: 60rem) {
+  [data-h-scale="stage"] .mill-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  [data-h-scale="stage"] .mill-ph { margin-inline-start: var(--bleed); aspect-ratio: 4 / 3; }
+  /* Loud: the range opens on one wide photo, the other five in a row under it */
+  [data-h-scale="stage"] .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  [data-h-scale="stage"] .tile-lead { grid-column: 1 / -1; grid-row: auto; }
+  [data-h-scale="stage"] .tile-lead .tile-ph { aspect-ratio: 21 / 8; min-height: 0; flex: none; }
+  [data-h-scale="stage"] .tile:not(.tile-lead) .tile-ph { aspect-ratio: 3 / 4; }
+  [data-h-scale="stage"] .tile:not(.tile-lead) h3 { font-size: calc(var(--text-title) * 0.9); }
+  /* Quiet: the label offer in three ruled columns, its photo narrower */
+  [data-h-scale="stage"] .label .split { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  [data-h-scale="stage"] .label .rows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-block: var(--space-xl); }
+  [data-h-scale="stage"] .label .rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
+  [data-h-scale="stage"] .split-ph { aspect-ratio: 3 / 4; }
+  /* Quiet: the reference towels as two compact cards beside the facts */
+  [data-h-scale="stage"] .refs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-h-scale="stage"] .refs .fig { font-size: calc(var(--text-fig) * 0.5); }
+  [data-h-scale="stage"] .spec-grid { margin-top: var(--space-xl); }
+  /* Loud: the gallery edge to edge with no gaps */
+  [data-h-scale="stage"] main > section.gallery { padding-block: 0; }
+  [data-h-scale="stage"] .gallery .wrap { max-width: none; padding-inline: 0; }
+  [data-h-scale="stage"] .gal { gap: 0; }
+  [data-h-scale="stage"] .gal .ph { box-shadow: none; aspect-ratio: 4 / 5; }
+}
+[data-h-scale="stage"] .chips li:nth-child(n + 10) { display: none; }
+[data-h-scale="stage"] .sizes td, [data-h-scale="stage"] .sizes tbody th { font-size: var(--text-lead); padding-block: var(--space-md); }
+@media (max-width: 40rem) { [data-h-scale="stage"] .sizes td, [data-h-scale="stage"] .sizes tbody th { font-size: var(--text-md); } }
+[data-h-scale="stage"] main > section.pack { padding-block: calc(var(--sp-section) * 0.5); }
+/* Certificates as an even grid of tiles, never a ragged wrap */
+html:not([data-h-scale="built"]) .proof .certs { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+[data-h-scale="stage"] main > section.proof { border-top: var(--hair) solid var(--color-rule); }

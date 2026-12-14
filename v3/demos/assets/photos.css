@@ -1,0 +1,6 @@
+/* Phase 4 Step 4: the photos demo (demos/photos/). Every hero candidate is built into the Home hero; photos.js sets
+ * data-p-hero on <html> before first paint and only that photo shows. The settings panel is the shared panel.css. */
+@import url("./panel.css");
+.hero-opt { display: none; }
+html:not([data-p-hero]) .hero-opt:first-child, html[data-p-hero="A15"] .h-A15, html[data-p-hero="A12"] .h-A12, html[data-p-hero="A09"] .h-A09, html[data-p-hero="B03"] .h-B03 { display: block; }
+@media (max-width: 40rem) { .dp-open .qbar { display: none !important; } .dp-toggle { inset-block-end: calc(var(--btn-h) + 40px); } }

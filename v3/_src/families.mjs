@@ -17,12 +17,12 @@ const byWidth = (w) => moq.byWidth.rows.find((r) => r.width.en === w).pieces;
 export const FAM_UI = {
   en: { crumbProducts: 'Products', cm: 'cm', gsmL: 'GSM', weightL: 'Weight', g: 'g',
     colCm: 'Centimetres', colIn: 'Inches', colW: 'Piece weight', colWidth: 'Towel width', colPieces: 'Minimum, pieces',
-    sizesCap: 'Standard sizes, in centimetres and inches', toSpec: 'To your spec',
+    sizesCap: 'Standard sizes, in centimetres and inches',
     packHead: 'Label, packing and samples', packL: 'Packing options', samplesL: 'Samples, in working days', shipL: 'Shipping',
     galleryHead: 'From the range', faqHead: 'Buyer questions', otherHead: 'Other families', quoteFor: 'Request a quote' },
   ar: { crumbProducts: 'المنتجات', cm: 'سم', gsmL: 'GSM', weightL: 'الوزن', g: 'جم',
     colCm: 'سنتيمتر', colIn: 'بوصة', colW: 'وزن القطعة', colWidth: 'عرض الفوطة', colPieces: 'الحد الأدنى، قطعة',
-    sizesCap: 'المقاسات القياسية بالسنتيمتر والبوصة', toSpec: 'حسب مواصفاتك',
+    sizesCap: 'المقاسات القياسية بالسنتيمتر والبوصة',
     packHead: 'الملصق والتغليف والعينات', packL: 'خيارات التغليف', samplesL: 'العينات، بأيام العمل', shipL: 'الشحن',
     galleryHead: 'من التشكيلة', faqHead: 'أسئلة المشترين', otherHead: 'عائلات أخرى', quoteFor: 'اطلب عرض سعر' },
 };
@@ -72,7 +72,7 @@ const EN = {
       ['What is the minimum order?', `It depends on the towel width: from ${pieces(byWidth('30–33 cm'))} pieces at 30 to 33 cm down to ${pieces(byWidth('Jumbo'))} for jumbo sizes.`],
       ['Do you make bathrobes for hotels too?', `Yes: terry or velour, sizes M to XXL, ${moq.bathrobe.en}.`],
     ],
-    closeHead: 'Quote hotel towels', closeLine: 'Send the items, sizes and room count. We reply by email with a quote.', closeBtn: 'Request a hotel quote', sizesLink: 'Sizes and minimums',
+    closeHead: 'Quote hotel towels', closeLine: 'Send the items, sizes and room count. We reply by email with a quote.', closeBtn: 'Request a quote', sizesLink: 'Sizes and minimums',
   }),
   'beach-towels': () => build('beach-towels', 'en', {
     title: 'Beach towels in 100% cotton, velour and jacquard | Aktan Misr',
@@ -89,7 +89,7 @@ const EN = {
       ['Can you weave our artwork?', `Yes. ${capacity.graphics.en}.`],
       ['Can you match our colours?', colourCopy.en],
     ],
-    closeHead: 'Quote beach towels', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Start the quote', sizesLink: 'Sizes and minimums',
+    closeHead: 'Quote beach towels', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Request a quote', sizesLink: 'Sizes and minimums',
   }),
   pareo: () => build('pareo', 'en', {
     title: 'Pareo in 100% cotton: pareo velour, pareo mix, jacquard | Aktan Misr',
@@ -106,7 +106,7 @@ const EN = {
       ['Can you make our own size?', `Yes. ${custom.en}; the standard sizes run from 70 × 140 to 135 × 165 cm.`],
       ['Can you match our colours?', colourCopy.en],
     ],
-    closeHead: 'Quote pareo', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Start the quote', sizesLink: 'Sizes and minimums',
+    closeHead: 'Quote pareo', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Request a quote', sizesLink: 'Sizes and minimums',
   }),
   'kitchen-towels': () => build('kitchen-towels', 'en', {
     title: 'Kitchen towels in 100% cotton: terry, waffle, flat | Aktan Misr',
@@ -123,7 +123,7 @@ const EN = {
       ['Can you weave a motif or our logo?', `Yes. ${capacity.graphics.en}.`],
       ['Can you match our colours?', colourCopy.en],
     ],
-    closeHead: 'Quote kitchen towels', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Start the quote', sizesLink: 'Sizes and minimums',
+    closeHead: 'Quote kitchen towels', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Request a quote', sizesLink: 'Sizes and minimums',
   }),
   bathrobes: () => build('bathrobes', 'en', {
     title: 'Bathrobes in 100% cotton terry and velour | Aktan Misr',
@@ -140,7 +140,7 @@ const EN = {
       ['Which sizes do you make?', 'M, L, XL and XXL as standard. Tell us your size chart if it differs.'],
       ['Can you weave our pattern into the robe?', `Yes. ${capacity.graphics.en}.`],
     ],
-    closeHead: 'Quote bathrobes', closeLine: 'Send the design, sizes and quantity. We reply by email with a quote.', closeBtn: 'Start the quote',
+    closeHead: 'Quote bathrobes', closeLine: 'Send the design, sizes and quantity. We reply by email with a quote.', closeBtn: 'Request a quote',
   }),
   ponchos: () => build('ponchos', 'en', {
     dataKey: 'poncho',
@@ -156,7 +156,7 @@ const EN = {
       ['Can you make our design?', `Yes, ponchos are made to order. ${capacity.graphics.en}.`],
       ['Can you match our colours?', colourCopy.en],
     ],
-    closeHead: 'Quote ponchos', closeLine: 'Send the design, sizes and quantity. We reply by email with a quote.', closeBtn: 'Start the quote',
+    closeHead: 'Quote ponchos', closeLine: 'Send the design, sizes and quantity. We reply by email with a quote.', closeBtn: 'Request a quote',
   }),
   ihram: () => build('ihram', 'en', {
     title: 'Ihram sets in 100% cotton for Hajj and Umrah | Aktan Misr',
@@ -172,7 +172,7 @@ const EN = {
       ['What is the minimum order?', `${moq.ihram.en}.`],
       ['Can you make our size and weight?', `Yes. ${custom.en}.`],
     ],
-    closeHead: 'Quote Ihram sets', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Start the quote',
+    closeHead: 'Quote Ihram sets', closeLine: 'Send the size, weight and quantity. We reply by email with a quote.', closeBtn: 'Request a quote',
   }),
 };
 
@@ -200,7 +200,7 @@ const AR = {
       ['ما الحد الأدنى للطلب؟', `${moq.ihram.ar}.`],
       ['هل يمكنكم تصنيع المقاس والوزن الذي نريده؟', `نعم. ${custom.ar}.`],
     ],
-    closeHead: 'اطلب عرض سعر لأطقم الإحرام', closeLine: 'أرسل المقاس والوزن والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'ابدأ طلب عرض السعر',
+    closeHead: 'اطلب عرض سعر لأطقم الإحرام', closeLine: 'أرسل المقاس والوزن والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر',
   }),
 };
 
