@@ -38,24 +38,27 @@ const HOME_CHAPTERS = {
     line: { en: 'Sewn, hemmed and inspected, then packed with your hang tag, label or poly bag.', ar: 'خياطة وتشريج وفحص، ثم تغليف ببطاقتك أو ملصقك أو كيسك.' } },
 };
 
-// Manufacturing (EN only, as in v2): six departments in the mill's own order (CA6). Each fact is said once on the page:
-// the figures sit in their department, and the prose under them does not repeat them.
+// Manufacturing, EN and AR: six departments in the mill's own order (CA6). Each fact is said once on the page: the
+// figures sit in their department, and the prose under them does not repeat them. The Arabic is a draft for a native
+// trade writer (Phase 4 Step 5).
 const DEPTS = {
-  dyeing: { photo: 'A09', figs: [{ n: '15', u: 't', l: 'dyed a day' }, { n: '2,000', u: 'm²', l: 'dye house' }],
-    line: 'Yarn and fabric are dyed here, then matched and checked in our own laboratory.',
-    more: ['Batches from 200 kg to 1 ton', 'We also dye for other mills'] },
-  warping: { photo: 'A11', stat: 'Every beam to the fabric spec',
-    line: 'Yarns are prepared and set out for the loom to the fabric specification, so every beam runs the same.', more: [] },
-  weaving: { photo: 'A14', figs: [{ n: '68', u: '', l: 'jacquard looms' }, { n: '10', u: 't', l: 'woven a day' }],
-    line: 'Our graphic department draws your design for the looms: a border, a logo or an all-over pattern.', more: [] },
-  shearing: { photo: 'A18', figs: [{ n: '15,000+', u: '', l: 'pieces a day' }],
-    line: 'Surface fibres are trimmed for a smooth, even pile.', more: [] },
-  prewash: { photo: 'A21', stat: 'Clean and stable before finishing',
-    line: 'Washing removes impurities and processing residue before the cloth is finished.', more: [] },
-  confection: { photo: 'A24', stat: 'Hang tag, printed label or poly bag',
-    line: 'Sewn, assembled and finished to your specification, then inspected and packed in separate departments.',
-    more: ['Automatic length-sewing and cross-hemming machines'] },
+  dyeing: { photo: 'A09', figs: [{ n: '15', u: ['t', 'طن'], l: ['dyed a day', 'صباغة يومياً'] }, { n: '2,000', u: ['m²', 'م²'], l: ['dye house', 'مساحة المصبغة'] }],
+    line: ['Yarn and fabric are dyed here, then matched and checked in our own laboratory.', 'هنا يُصبغ الغزل والقماش، ثم يُطابق اللون ويُفحص في معملنا.'],
+    more: [['Batches from 200 kg to 1 ton', 'دفعات من 200 كجم إلى طن واحد'], ['We also dye for other mills', 'نصبغ أيضاً لمصانع أخرى']] },
+  warping: { photo: 'A11', stat: ['Every beam to the fabric spec', 'كل مطواة حسب مواصفات القماش'],
+    line: ['Yarns are prepared and set out for the loom to the fabric specification, so every beam runs the same.', 'تُجهّز الخيوط وتُرتّب للنول حسب مواصفات القماش، لتأتي كل مطواة على النسق نفسه.'], more: [] },
+  weaving: { photo: 'A14', figs: [{ n: '68', u: ['', ''], l: ['jacquard looms', 'نول جاكار'] }, { n: '10', u: ['t', 'طن'], l: ['woven a day', 'نسيج يومياً'] }],
+    line: ['Our graphic department draws your design for the looms: a border, a logo or an all-over pattern.', 'قسم التصميم لدينا يرسم تصميمك للأنوال: حافة أو شعار أو نقشة كاملة.'], more: [] },
+  shearing: { photo: 'A18', figs: [{ n: '15,000+', u: ['', ''], l: ['pieces a day', 'قطعة يومياً'] }],
+    line: ['Surface fibres are trimmed for a smooth, even pile.', 'تُقص الألياف الزائدة على السطح لوبر ناعم ومتساوٍ.'], more: [] },
+  prewash: { photo: 'A21', stat: ['Clean and stable before finishing', 'قماش نظيف ومستقر قبل التجهيز'],
+    line: ['Washing removes impurities and processing residue before the cloth is finished.', 'يزيل الغسيل الشوائب وبقايا التصنيع قبل تجهيز القماش.'], more: [] },
+  confection: { photo: 'A24', stat: ['Hang tag, printed label or poly bag', 'بطاقة معلقة أو ملصق مطبوع أو كيس بلاستيك'],
+    line: ['Sewn, assembled and finished to your specification, then inspected and packed in separate departments.', 'الخياطة والتجميع والتشطيب حسب مواصفاتك، ثم الفحص والتغليف في أقسام منفصلة.'],
+    more: [['Automatic length-sewing and cross-hemming machines', 'ماكينات خياطة طولية آلية وماكينة تشريج عرضي']] },
 };
+const dept = (d, i) => { const x = DEPTS[d.key]; return { key: d.key, name: d.name[i ? 'ar' : 'en'], photo: x.photo,
+  figs: x.figs && x.figs.map((f) => ({ n: f.n, u: f.u[i], l: f.l[i] })), stat: x.stat && x.stat[i], line: x.line[i], more: x.more.map((m) => m[i]) }; };
 
 function lang(l) {
   const ar = l === 'ar';
@@ -89,7 +92,7 @@ function lang(l) {
       millMore: t('All six departments', 'الأقسام الستة كاملة'),
       chapters: departments.filter((d) => HOME_CHAPTERS[d.key]).map((d) => ({ name: d.name[l], ...HOME_CHAPTERS[d.key], stat: HOME_CHAPTERS[d.key].stat[l], line: HOME_CHAPTERS[d.key].line[l] })),
       rangeHead: t('Eight families, each to your design', 'ثماني عائلات، كلها بتصميمك'),
-      rangeMore: t('All eight families', 'مواصفات فوط الحمام'),
+      rangeMore: t('All eight families', 'العائلات الثماني كاملة'),
       tiles: TILES.map((x) => { const f = families.find((y) => y.key === x.key); return { ...x, name: f.name[l], sub: f.border ? f.border[l] : W(f.weaves, l) }; }),
       labelHead: t('Your label, made in our mill', 'علامتك، تُصنع في مصنعنا'),
       labelRows: [
@@ -113,15 +116,19 @@ function lang(l) {
     },
 
     products: {
-      title: t('Towels, bathrobes, pareo and Ihram in 100% cotton | Aktan Misr', 'المنتجات | أقطان مصر'),
-      desc: t('Eight families in 100% cotton from a mill in El-Mahalla El-Kubra, Egypt: bath, hotel, kitchen and beach towels, bathrobes, pareo, ponchos and Ihram, to your design.', ''),
+      title: t('Towels, bathrobes, pareo and Ihram in 100% cotton | Aktan Misr', 'فوط وبرانس وباريو وملابس إحرام من القطن 100% | أقطان مصر'),
+      desc: t('Eight families in 100% cotton from a mill in El-Mahalla El-Kubra, Egypt: bath, hotel, kitchen and beach towels, bathrobes, pareo, ponchos and Ihram, to your design.', 'ثماني عائلات من القطن 100% من مصنع في المحلة الكبرى بمصر: فوط الحمام والفنادق والمطبخ والشاطئ، والبرانس والباريو والبونشو وملابس الإحرام، بتصميمك.'),
       crumb: t('Products', 'المنتجات'),
       h1: t('Eight families, one cotton', 'ثماني عائلات، قطن واحد'),
-      lede: t(`Every family is ${fibre.en} and takes your design, colour and label. ${custom.en}.`, ''),
+      lede: t(`Every family is ${fibre.en} and takes your design, colour and label. ${custom.en}.`, `كل العائلات من ${fibre.ar}، وتُصنع بتصميمك ولونك وعلامتك. ${custom.ar}.`),
       listLabel: t('Product families', 'عائلات المنتجات'),
       ihramSub: t('For Hajj and Umrah', 'للحج والعمرة'),
-      closeHead: t('Not sure which family?', ''),
-      closeLine: t('Tell us what you sell and to whom. We reply by email with the lines that fit and a quote.', ''),
+      refL: (gsm) => t(`cm, ${gsm} GSM reference`, `سم، المرجع بوزن ${gsm} GSM`),
+      garmentL: t('garment sizes', 'مقاسات البرنس'), setsL: t('sets per design, minimum', 'طقم لكل تصميم، الحد الأدنى'),
+      madeL: t('Made to order', 'حسب الطلب'), ponchoSub: t('Hooded, in your stripes and colours', 'بقلنسوة، بخطوطك وألوانك'),
+      garmentN: t('M to XXL', 'M إلى XXL'),
+      closeHead: t('Not sure which family?', 'لم تحدد العائلة بعد؟'),
+      closeLine: t('Tell us what you sell and to whom. We reply by email with the lines that fit and a quote.', 'أخبرنا بما تبيعه ولمن. نرد عليك عبر البريد الإلكتروني بالأصناف المناسبة وعرض سعر.'),
       closeBtn: t('Request a quote', 'اطلب عرض سعر'),
     },
     bath: {
@@ -172,22 +179,39 @@ function lang(l) {
   };
 }
 
-// Manufacturing and Quote: English only in the demo (B2).
 export const MFG = {
-  title: 'Manufacturing: six departments under one roof | Aktan Misr',
-  desc: 'Dyeing, warping, weaving, shearing, pre-washing and packing in one mill in El-Mahalla El-Kubra: 68 jacquard looms, 15 tons a day dyed, our own lab.',
-  h1: 'Six departments under one roof',
-  crumb: 'Manufacturing', finishLabel: 'Finishing and packing',
-  lede: `A site of more than 30,000 m² in El${NB}Mahalla El${NB}Kubra, Egypt, weaving since 1956.`,
-  heroPhoto: 'A12',
-  deptsHead: 'From dyed yarn to packed carton',
-  deptsBtn: 'See the six departments',
-  depts: departments.map((d) => ({ key: d.key, name: d.name.en, ...DEPTS[d.key] })),
-  qualHead: 'Checked in our lab, certified by others',
-  qualLine: 'Every shade is checked in our laboratory before it ships. The mill holds these certificates:',
-  certs: certificates.filter((c) => c.publish).map((c) => c.name.en),
-  closeHead: 'Visit the mill, or send a spec',
-  closeLine: 'Mill visits and samples are arranged by email. Send what you need and we reply with a quote.',
+  en: {
+    title: 'Manufacturing: six departments under one roof | Aktan Misr',
+    desc: 'Dyeing, warping, weaving, shearing, pre-washing and packing in one mill in El-Mahalla El-Kubra: 68 jacquard looms, 15 tons a day dyed, our own lab.',
+    h1: 'Six departments under one roof',
+    crumb: 'Manufacturing', finishLabel: 'Finishing and packing',
+    lede: `A site of more than 30,000 m² in El${NB}Mahalla El${NB}Kubra, Egypt, weaving since 1956.`,
+    heroPhoto: 'A12',
+    deptsHead: 'From dyed yarn to packed carton',
+    deptsBtn: 'See the six departments',
+    depts: departments.map((d) => dept(d, 0)),
+    qualHead: 'Checked in our lab, certified by others',
+    qualLine: 'Every shade is checked in our laboratory before it ships. The mill holds these certificates:',
+    certs: certificates.filter((c) => c.publish).map((c) => c.name.en),
+    closeHead: 'Visit the mill, or send a spec',
+    closeLine: 'Mill visits and samples are arranged by email. Send what you need and we reply with a quote.',
+  },
+  ar: {
+    title: 'التصنيع: ستة أقسام تحت سقف واحد | أقطان مصر',
+    desc: 'الصباغة والتسدية والنسيج والقص والغسيل المبدئي والتغليف في مصنع واحد بالمحلة الكبرى: 68 نول جاكار، وصباغة 15 طناً يومياً، ومعمل خاص بنا.',
+    h1: 'ستة أقسام تحت سقف واحد',
+    crumb: 'التصنيع', finishLabel: 'التجهيز والتغليف',
+    lede: `${company.site.ar} في المحلة الكبرى بمصر، ننسج فيه منذ 1956.`,
+    heroPhoto: 'A12',
+    deptsHead: 'من الغزل المصبوغ إلى الكرتونة',
+    deptsBtn: 'شاهد الأقسام الستة',
+    depts: departments.map((d) => dept(d, 1)),
+    qualHead: 'نفحصها في معملنا، وتعتمدها جهات أخرى',
+    qualLine: 'نفحص كل درجة لون في معملنا قبل الشحن. ويحمل المصنع هذه الشهادات:',
+    certs: certificates.filter((c) => c.publish).map((c) => c.name.ar),
+    closeHead: 'زر المصنع، أو أرسل مواصفاتك',
+    closeLine: 'تُرتّب زيارات المصنع والعينات عبر البريد الإلكتروني. أرسل ما تحتاجه ونرد عليك بعرض سعر.',
+  },
 };
 
 const QUOTE_EN = {

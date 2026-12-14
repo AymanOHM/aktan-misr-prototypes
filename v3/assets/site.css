@@ -45,6 +45,8 @@ h3 { font-size: var(--text-title); line-height: 1.1; }
 .fig { display: block; font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: var(--text-fig); line-height: 0.9; letter-spacing: -0.005em; white-space: nowrap; }
 .fig small { font-size: 0.42em; margin-inline-start: 0.08em; }
 :lang(ar) .fig { font-family: var(--font-ar); font-stretch: 100%; font-size: calc(var(--text-fig) * 0.78); line-height: 1.1; }
+:lang(ar) .figs .fig small { font-size: max(0.42em, 1.2rem); } /* Phase 4 Step 5: red Arabic units (طن، م²) stay large text on midnight, for contrast */
+:lang(ar) .fig.fig-w { font-size: calc(var(--text-fig) * 0.5); line-height: 1.25; white-space: normal; } /* Phase 4 Step 5: a figure in words (أقل من 7 أيام) wraps at a smaller size */
 
 /* Layout */
 .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
@@ -80,8 +82,21 @@ main > section { padding-block: var(--sp-section); }
 .sheet-figs small { font-size: 0.5em; color: var(--color-on-deep-2); } /* red on midnight is 3.3:1, kept for large units only */
 .sheet-figs span { font-size: var(--text-xs); color: var(--color-on-deep-2); }
 .sheet .btn { justify-content: center; min-height: 56px; }
-@media (max-width: 75rem) { .nav, .hd-in > .lang { display: none; } .menu-btn { display: inline-flex; } }
-@media (max-width: 40rem) { .hd-in > .hd-q { display: none; } }
+@media (max-width: 75rem) { .nav, .hd-in > .lang { display: none; } .menu-btn { display: inline-flex; margin-inline-start: 0; } .hd-q { margin-inline-start: auto; } }
+/* Phase 4 Step 5: on phones the quote button stays in the fixed header beside Menu (it replaced the bottom quote bar,
+ * which some mobile browsers did not keep at the foot). Same label, a compact size. */
+.mi { display: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.menu-btn[aria-expanded="true"] .mi-o, .menu-btn:not([aria-expanded="true"]) .mi-c { display: none; }
+@media (max-width: 40rem) {
+  .hd-in { gap: var(--space-xs); }
+  .hd-in > .hd-q { min-height: 44px; padding-inline: var(--space-sm); font-size: var(--text-sm); }
+  .menu-btn { justify-content: center; flex: none; width: 44px; padding: 0; }
+  .menu-btn .mi { display: block; }
+  .menu-btn :is(.menu-open, .menu-close) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* spoken, not shown */
+  .hd .wordmark { font-size: 0.95rem; letter-spacing: 0.04em; }
+}
+@media (max-width: 23.5rem) { .hd .boll { display: none; } }
+@media (max-width: 21rem) { .hd-in > .hd-q { padding-inline: var(--space-xs); font-size: 0.8125rem; } .hd-in { gap: var(--space-2xs, 4px); } } /* very narrow phones: the wordmark alone, so quote and menu fit */
 
 /* Buttons: one primary style (red fill, white label), one secondary (2 px outline in the surface's ink) */
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-xl); }
@@ -105,14 +120,6 @@ main > section { padding-block: var(--sp-section); }
 .hd-q.is-calm { transition: background-color var(--dur) var(--ease-soft), border-color var(--dur) var(--ease-soft), color var(--dur) var(--ease-soft); }
 .p-vis .hd-q { --fill: var(--color-on-deep); background-color: transparent; border-color: currentColor; color: inherit; }
 .p-vis .hd-q:hover { border-color: var(--color-on-deep); color: var(--color-deep); }
-/* The phone quote bar: rises over 1 s when no red button is on screen, so the quote is always one tap away. Not on the form. */
-.qbar { display: none; }
-@media (max-width: 40rem) {
-  .js .qbar { display: block; position: fixed; inset-inline: 0; bottom: 0; z-index: var(--z-raised); padding: var(--space-sm) var(--gutter) calc(var(--space-sm) + env(safe-area-inset-bottom)); background: var(--color-deep); box-shadow: 0 -1px 0 var(--color-rule-deep); transition: transform var(--dur) var(--ease-soft), visibility 0s; }
-  .js .qbar .btn { width: 100%; }
-  .js.p-vis .qbar { transform: translateY(110%); visibility: hidden; transition: transform var(--dur) var(--ease-soft), visibility 0s var(--dur); }
-  .js body:has(.qbar) .ft { padding-bottom: calc(var(--btn-h) + var(--space-xl)); }
-}
 
 /* Photos: full bleed or square-cornered, soft shadow on light grounds */
 .ph { position: relative; overflow: hidden; border-radius: var(--radius-ph); background: var(--color-paper-3); }
@@ -327,6 +334,7 @@ tbody th { font-weight: var(--fw-strong); }
 .fam-a { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 1.5); align-items: center; padding-block: var(--space-lg); border-bottom: var(--hair) solid var(--color-rule); text-decoration: none; }
 .fam-a .ph, .fam-word { aspect-ratio: 3 / 2; }
 .fam-word { display: grid; place-items: center; font-family: var(--font-ar); font-weight: var(--fw-display); font-size: calc(var(--text-section) * 0.7); }
+.fam-word span:lang(en) { font-family: var(--font-display); font-stretch: var(--fs-display); font-size: 1.5em; } /* Ponchos: its own name in type until a photo without a mannequin */
 .fam-n { display: block; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); color: var(--color-muted); margin-bottom: var(--space-xs); }
 .fam-name { font-size: calc(var(--text-section) * 0.8); max-width: none; }
 .fam-tx p { margin-top: var(--space-sm); color: var(--color-muted); }
@@ -549,6 +557,23 @@ tbody th { font-weight: var(--fw-strong); }
 .js :where([data-rise], .dept-figs) .fig { filter: blur(var(--blur)); transition: filter calc(var(--m-dur) * 1.4) var(--ease-soft) var(--d, 0s); }
 .js .in, .js .in .fig { opacity: 1; transform: none; filter: none; }
 .js .in > img { transform: none; }
+/* The page head (Step 6): the same moves and pace, played by CSS from the first paint, so the title and its photo never
+ * wait for site.js (which leaves these out of its lists). Blocks step var(--m-stag) apart in page order, as below. */
+@keyframes rv-o { from { opacity: 0; } }
+@keyframes rv-hy { from { transform: translateY(calc(var(--rise) * 0.6)); } }
+@keyframes rv-y { from { transform: translateY(var(--rise)); } }
+@keyframes rv-b { from { filter: blur(var(--blur)); } }
+@keyframes rv-z { from { transform: scale(1.12); } }
+.js :is(.hero .wrap, .phead-grid > div) > :is(.crumb, h1, .lede, .acts), .js .phead-grid > figure.ph { --hd: calc(var(--hn, 0) * var(--m-stag)); opacity: 1; transform: none; filter: none; transition: none; }
+.js :is(.hero .wrap, .phead-grid > div) > :nth-child(2) { --hn: 1; }
+.js :is(.hero .wrap, .phead-grid > div) > :nth-child(3) { --hn: 2; }
+.js :is(.hero .wrap, .phead-grid > div) > :nth-child(4) { --hn: 3; }
+.js :is(.hero .wrap, .phead-grid > div) > :nth-child(n+5) { --hn: 4; }
+.js .phead-grid > figure.ph { --hn: 4; }
+.js :is(.hero .wrap, .phead-grid > div) > h1 { animation: rv-o var(--m-dur) var(--ease-soft) var(--hd) both, rv-hy calc(var(--m-dur) * 1.2) var(--ease-soft) var(--hd) both, rv-b calc(var(--m-dur) * 1.2) var(--ease-soft) var(--hd) both; }
+.js :is(.hero .wrap, .phead-grid > div) > :is(.crumb, .lede, .acts) { animation: rv-o var(--m-dur) var(--ease-soft) var(--hd) both, rv-y calc(var(--m-dur) * 1.2) var(--ease-soft) var(--hd) both; }
+.js .phead-grid > figure.ph { animation: rv-o calc(var(--m-dur) * 0.9) var(--ease-soft) var(--hd) both; }
+.js .phead-grid > figure.ph > img { transform: none; transition: none; animation: rv-z calc(var(--m-dur) * 2.2) var(--ease-settle) var(--hd) both; }
 /* The alternatives */
 [data-m-reveal="rise"] :where(main) :is(h1, h2, .fig) { filter: none !important; }
 [data-m-reveal="fade"] :where(main) :is(h1, h2, .fig, .lede, .acts, .crumb, .band-note, .dept-figs, [data-rise]) { filter: none !important; transform: none !important; }
@@ -578,6 +603,6 @@ tbody th { font-weight: var(--fw-strong); }
 @media (prefers-reduced-motion: reduce) {
   .js :where(main) :is(h1, h2, .fig, .lede, .acts, .crumb, .band-note, .dept-figs, [data-rise], figure.ph, figure.bleed), .js :where(main) :is(figure.ph, figure.bleed) > img { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
   .js :is(.tl li, .steps6 li, .st)::before, .js :is(.tl li, .steps6 li, .st)::after { transform: none !important; }
-  .js .hero-media { animation: none; }
+  .js .hero-media, .js :is(.hero .wrap, .phead-grid > div) > *, .js .phead-grid > figure.ph, .js .phead-grid > figure.ph > img { animation: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

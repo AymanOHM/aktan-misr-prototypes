@@ -14,20 +14,21 @@ import { email, phones } from '../../data/contacts.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
 
-// ---------- Routes: every page key, its file per language (every page is a v3 page since Step 6c). ----------
+// ---------- Routes: every page key, its file per language (every page in both since Phase 4 Step 5). ----------
+const ARABIC = /[\u0600-\u06FF]/;
 const R = {
   home: { en: 'index.html', ar: 'ar/index.html' },
-  products: { en: 'products/index.html' },
-  mfg: { en: 'manufacturing/index.html' },
+  products: { en: 'products/index.html', ar: 'ar/products/index.html' },
+  mfg: { en: 'manufacturing/index.html', ar: 'ar/manufacturing/index.html' },
   quote: { en: 'quote/index.html', ar: 'ar/quote/index.html' },
   'customer-label': { en: 'customer-label/index.html', ar: 'ar/customer-label/index.html' },
-  hotels: { en: 'hotels/index.html' },
-  quality: { en: 'quality/index.html' },
-  about: { en: 'about/index.html' },
-  distributors: { en: 'distributors/index.html' },
-  catalogue: { en: 'catalogue/index.html' },
-  contact: { en: 'contact/index.html' },
-  privacy: { en: 'privacy/index.html' },
+  hotels: { en: 'hotels/index.html', ar: 'ar/hotels/index.html' },
+  quality: { en: 'quality/index.html', ar: 'ar/quality/index.html' },
+  about: { en: 'about/index.html', ar: 'ar/about/index.html' },
+  distributors: { en: 'distributors/index.html', ar: 'ar/distributors/index.html' },
+  catalogue: { en: 'catalogue/index.html', ar: 'ar/catalogue/index.html' },
+  contact: { en: 'contact/index.html', ar: 'ar/contact/index.html' },
+  privacy: { en: 'privacy/index.html', ar: 'ar/privacy/index.html' },
 };
 for (const k of FAMILY_KEYS) R[k] = { en: `products/${k}/index.html`, ...(hasFamily(k, 'ar') ? { ar: `ar/products/${k}/index.html` } : {}) };
 R['hotel-towels'] = R.hotels;
@@ -37,7 +38,6 @@ function to(c, key, hash = '') {
   const r = R[key]; if (!r) throw new Error('no route ' + key);
   const pre = c.base;
   if (c.l === 'ar' && r.ar) return { href: pre + dirOf(r.ar) + hash, hl: null };
-  if (c.l === 'ar' && key === 'products') return { href: c.base + 'ar/' + '#products', hl: null }; // v2 sends Arabic readers to the home range
   return { href: pre + dirOf(r.en) + hash, hl: c.l === 'ar' ? 'en' : null };
 }
 const A = (c, key, inner, { cls = '', hash = '', current = false, attrs = '' } = {}) => {
@@ -65,7 +65,7 @@ function header(c) {
     <nav class="nav" aria-label="${esc(t.mainNav)}"><ul>${links}</ul></nav>
     ${other}
     ${A(c, 'quote', esc(t.quoteBtn), { cls: 'btn hd-q', current: c.page === 'quote' })}
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><span class="menu-open">${esc(t.menu)}</span><span class="menu-close">${esc(t.close)}</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet"><svg class="mi" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="mi-o" d="M3 7h18M3 12h18M3 17h18"/><path class="mi-c" d="M6 6l12 12M18 6L6 18"/></svg><span class="menu-open">${esc(t.menu)}</span><span class="menu-close">${esc(t.close)}</span></button>
   </div>
 </header>
 <nav class="sheet deep" id="sheet" aria-label="${esc(t.menu)}" hidden>
@@ -125,7 +125,7 @@ function home(c) {
   ${A(c, 'mfg', esc(h.millMore), { cls: 'more' })}
 </div></section>
 <section class="range" id="products" aria-labelledby="range-h"><div class="wrap">
-  <div class="sec-head"><h2 id="range-h">${esc(h.rangeHead)}</h2>${A(c, c.l === 'ar' ? 'bath-towels' : 'products', esc(h.rangeMore), { cls: 'more' })}</div>
+  <div class="sec-head"><h2 id="range-h">${esc(h.rangeHead)}</h2>${A(c, 'products', esc(h.rangeMore), { cls: 'more' })}</div>
   <ul class="tiles">${h.tiles.map((x, i) => {
     const inner = `<figure class="ph tile-ph">${img(x.photo, c, { pos: x.pos, sizes: i === 0 ? '(min-width: 60rem) 60vw, 100vw' : '(min-width: 60rem) 30vw, 50vw', alt: '' })}</figure><h3><span class="u">${esc(x.name)}</span></h3><p>${esc(x.sub)}</p>`;
     return `<li class="tile${i === 0 ? ' tile-lead' : ''}" data-rise>${A(c, x.key, inner, { cls: 'tile-a' })}</li>`;
@@ -158,7 +158,7 @@ function familyPage(c) {
   const q = f.q || `?product=${f.dataKey}`;
   const ph = f.photos.length ? `<div class="phead-ph">${f.photos.map(([id, pos], i) => `<figure class="ph ${i ? 'ph-b' : 'ph-a'}">${img(id, c, { eager: i === 0, pos, sizes: i ? '(min-width: 60rem) 18vw, 40vw' : '(min-width: 60rem) 30vw, 60vw' })}</figure>`).join('')}</div>` : '';
   const headFig = !f.photos.length && f.big && f.big.length === 1 ? f.big[0] : null;
-  const big = (headFig ? [] : f.big || []).map((b) => `<li class="ref" data-rise><p class="ref-fig"><b class="fig" dir="ltr">${esc(b.n)}</b></p><p class="ref-name">${esc(b.label)}</p></li>`).join('');
+  const big = (headFig ? [] : f.big || []).map((b) => `<li class="ref" data-rise><p class="ref-fig"><b class="fig"${ARABIC.test(b.n) ? '' : ' dir="ltr"'}>${esc(b.n)}</b></p><p class="ref-name">${esc(b.label)}</p></li>`).join('');
   const refs = f.refs.map((r) => `<li class="ref" data-rise><p class="ref-name">${esc(r.label)}</p><p class="ref-fig"><b class="fig">${r.size}</b><small>${esc(u.cm)}</small></p><dl><div><dt>${u.gsmL}</dt><dd>${r.gsm}</dd></div><div><dt>${esc(u.weightL)}</dt><dd>${r.g} ${esc(u.g)}</dd></div></dl></li>`).join('');
   // Piece weights are shown only where the mill has given one (the reference towels); no "to your spec" filler (Step 4).
   const weight = (r) => (c.l === 'ar' ? `${r.g} جم بوزن <bdi dir="ltr">${r.gsm} GSM</bdi>` : `${r.g} g at ${r.gsm} GSM`);
@@ -168,7 +168,7 @@ function familyPage(c) {
   const moqTbl = f.moqRows ? `<div class="tbl"><table><caption>${esc(f.moqCap)}</caption><thead><tr><th scope="col">${esc(u.colWidth)}</th><th scope="col">${esc(u.colPieces)}</th></tr></thead>
       <tbody>${f.moqRows.map((r) => `<tr><th scope="row">${esc(r.w)}</th><td class="num">${r.p}</td></tr>`).join('')}</tbody></table>${f.notes && f.notes[1] ? `<p class="note">${esc(f.notes[1])}</p>` : ''}</div>` : '';
   const others = FAMILY_KEYS.filter((k) => k !== c.page).map((k) => {
-    const o = c.l === 'ar' && !hasFamily(k, 'ar') ? DATA.find((d) => d.key === (k === 'ponchos' ? 'poncho' : k)).name.ar : familyCopy(k, hasFamily(k, c.l) ? c.l : 'en').name;
+    const o = familyCopy(k, hasFamily(k, c.l) ? c.l : 'en').name;
     return `<li>${A(c, k, esc(o))}</li>`;
   }).join('');
   return `<section class="phead deep" aria-labelledby="h1"><div class="wrap phead-grid${ph || headFig ? '' : ' solo'}">
@@ -194,7 +194,7 @@ ${sizeTbl || moqTbl ? `<section class="sizes well" id="sizes" aria-labelledby="s
   <h2 id="pack-h">${esc(u.packHead)}</h2>
   <div class="pack-grid">
     <div><h3 class="pack-l">${esc(u.packL)}</h3><ul class="certs">${f.pack.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>
-    <div><h3 class="pack-l">${esc(u.samplesL)}</h3><p class="pack-fig"><b class="fig" dir="ltr">&lt;7</b></p></div>
+    <div><h3 class="pack-l">${esc(u.samplesL)}</h3><p class="pack-fig">${c.l === 'ar' ? '<b class="fig fig-w">أقل من 7 أيام</b>' : '<b class="fig" dir="ltr">&lt;7</b>'}</p></div>
     <div><h3 class="pack-l">${esc(u.shipL)}</h3><p class="pack-ship">${esc(f.ship)}</p></div>
   </div>
 </div></section>
@@ -226,19 +226,20 @@ const INDEX = [
   { key: 'bath-towels', photo: 'C14', pos: '50% 40%' }, { key: 'hotel-towels', photo: 'C18', pos: '30% 50%' },
   { key: 'bathrobes', photo: 'B74', pos: '50% 25%' }, { key: 'kitchen-towels', photo: 'C19', pos: '40% 50%' },
   { key: 'beach-towels', photo: 'C03', pos: '50% 50%' }, { key: 'pareo', photo: 'C22', pos: '50% 40%' },
-  { key: 'ponchos', photo: 'B71', pos: '50% 20%' }, { key: 'ihram', photo: null },
+  { key: 'ponchos', photo: null, word: 'name' }, { key: 'ihram', photo: null }, // no poncho photo without a mannequin yet (user, 2026-12-14)
 ];
 function productsPage(c) {
   const t = c.t, P = t.products;
   const rows = INDEX.map((x, i) => {
     const d = DATA.find((y) => y.key === (x.key === 'ponchos' ? 'poncho' : x.key));
     const ref = d.reference ? d.reference.at(-1) : null;
-    const fig = ref ? { n: `${ref.size[0]} × ${ref.size[1]}`, l: `cm, ${ref.gsm} GSM reference` }
-      : d.garmentSizes ? { n: 'M to XXL', l: 'garment sizes' } : d.moq.includes('ihram') ? { n: '500', l: 'sets per design, minimum' } : { n: '', l: 'Made to order' };
-    const sub = d.border ? d.border.en : d.weaves ? d.weaves.map((k) => WEAVES[k].en).join(', ') : d.madeToOrder ? 'Hooded, in your stripes and colours' : P.ihramSub;
+    const fig = ref ? { n: `${ref.size[0]} × ${ref.size[1]}`, l: P.refL(ref.gsm) }
+      : d.garmentSizes ? { n: P.garmentN, l: P.garmentL } : d.moq.includes('ihram') ? { n: '500', l: P.setsL } : { n: '', l: P.madeL };
+    const sub = d.border ? d.border[c.l] : d.weaves ? d.weaves.map((k) => WEAVES[k][c.l]).join(c.l === 'ar' ? '، ' : ', ') : d.madeToOrder ? P.ponchoSub : P.ihramSub;
     const media = x.photo ? `<figure class="ph">${img(x.photo, c, { pos: x.pos, sizes: '(min-width: 60rem) 26vw, 100vw', alt: '' })}</figure>`
-      : `<div class="fam-word deep" aria-hidden="true"><span lang="ar">${esc(d.name.ar)}</span></div>`;
-    return `<li class="fam-row" data-rise>${A(c, x.key, `${media}<div class="fam-tx"><span class="fam-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h2 class="fam-name"><span class="u">${esc(d.name.en)}</span></h2><p>${esc(sub)}</p></div><p class="fam-fig">${fig.n ? `<b class="fig">${fig.n}</b>` : ''}<span>${esc(fig.l)}</span></p>`, { cls: 'fam-a' })}</li>`;
+      : (x.word === 'name' ? `<div class="fam-word deep" aria-hidden="true"><span>${esc(d.name[c.l])}</span></div>`
+        : `<div class="fam-word deep" aria-hidden="true"><span${c.l === 'ar' ? '' : ' lang="ar"'}>${esc(d.name.ar)}</span></div>`);
+    return `<li class="fam-row" data-rise>${A(c, x.key, `${media}<div class="fam-tx"><span class="fam-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><h2 class="fam-name"><span class="u">${esc(d.name[c.l])}</span></h2><p>${esc(sub)}</p></div><p class="fam-fig">${fig.n ? `<b class="fig">${fig.n}</b>` : ''}<span>${esc(fig.l)}</span></p>`, { cls: 'fam-a' })}</li>`;
   }).join('');
   return `<section class="phead deep" aria-labelledby="h1"><div class="wrap phead-grid">
   <div>${crumb(c, [['home', t.homeLabel], ['products', P.crumb]])}<h1 id="h1">${esc(P.h1)}</h1><p class="lede">${esc(P.lede)}</p>
@@ -254,13 +255,13 @@ function deptBlock(c, d, n, cls = '') {
   return `<li class="dept${cls}">
     <figure class="ph dept-ph" data-rise>${img(d.photo, c, { sizes: '(min-width: 60rem) 50vw, 100vw', pos: d.pos })}</figure>
     <div class="dept-tx"><p class="dept-n" aria-hidden="true">${String(n).padStart(2, '0')}</p><h3 id="d-${d.key}">${esc(d.name)}</h3>
-      ${d.figs ? `<ul class="dept-figs">${d.figs.map((f) => `<li><b class="fig">${esc(f.n)}${f.u ? `<small>${esc(f.u)}</small>` : ''}</b><span>${esc(f.l)}</span></li>`).join('')}</ul>` : `<p class="dept-stat"><span>${esc(d.stat)}</span></p>`}
+      ${d.figs ? `<ul class="dept-figs">${d.figs.map((f) => `<li><b class="fig"${ARABIC.test(f.u) ? '' : ' dir="ltr"'}>${esc(f.n)}${f.u ? `<small>${esc(f.u)}</small>` : ''}</b><span>${esc(f.l)}</span></li>`).join('')}</ul>` : `<p class="dept-stat"><span>${esc(d.stat)}</span></p>`}
       <p class="line">${esc(d.line)}</p>
       ${d.more.length ? `<ul class="dept-more">${d.more.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>
   </li>`;
 }
 function mfgPage(c) {
-  const t = c.t, m = MFG;
+  const t = c.t, m = MFG[c.l];
   const ds = m.depts; const wi = ds.findIndex((d) => d.key === 'weaving');
   return `<section class="phead deep" aria-labelledby="h1"><div class="wrap phead-grid">
   <div>${crumb(c, [['home', t.homeLabel], ['mfg', m.crumb]])}<h1 id="h1">${esc(m.h1)}</h1><p class="lede">${esc(m.lede)}</p>
@@ -328,10 +329,10 @@ function meta(key, l) {
   const t = COPY[l];
   if (key === 'home') return [t.home.title, t.home.desc];
   if (key === 'products') return [t.products.title, t.products.desc];
-  if (key === 'mfg') return [MFG.title, MFG.desc];
+  if (key === 'mfg') return [MFG[l].title, MFG[l].desc];
   if (key === 'quote') return [QUOTE[l].title, QUOTE[l].desc];
   if (key === 'customer-label') return [CL[l].title, CL[l].desc];
-  if (CO[key]) return [CO[key].title, CO[key].desc];
+  if (CO[l][key]) return [CO[l][key].title, CO[l][key].desc];
   const f = familyCopy(key, l); return [f.title, f.desc];
 }
 function page(key, l, demo = null) {
@@ -342,7 +343,12 @@ function page(key, l, demo = null) {
   // The language switch: the same page in the other language, or the Arabic home where a page has no Arabic yet.
   const c = { t, l, base, page: key, demo: !!demo && !demo.kind, photos: !!demo && demo.kind === 'photos', other: demo ? demo.other : base + dirOf(otherFile || R.home.ar) };
   const [title, desc] = meta(key, l);
-  const main = (BODY[key] || familyPage)(c);
+  // A size never breaks across lines: "135 × 165" keeps its parts together (no-break spaces round the ×).
+  const main = (BODY[key] || familyPage)(c).replace(/(\d) × (?=\d)/g, '$1\u00a0×\u00a0');
+  // One red button per screen from the first paint: when the page head carries a red button, the header's quote button
+  // starts as an outline (html.p-vis), so it paints once; site.js keeps it right from then on.
+  const head = (main.match(/<section class="(?:hero|phead)[\s\S]*?<\/section>/) || [''])[0];
+  const redHead = /class="btn(?: [^"]*)?"/.test(head.replace(/class="btn btn-s[^"]*"/g, ''));
   const alt = `\n<link rel="canonical" href="${SITE}${dirOf(file)}">` + (otherFile ? `\n<link rel="alternate" hreflang="${l}" href="${SITE}${dirOf(file)}"><link rel="alternate" hreflang="${otherL}" href="${SITE}${dirOf(otherFile)}"><link rel="alternate" hreflang="x-default" href="${SITE}${dirOf(r.en)}">` : '');
   return `<!DOCTYPE html>
 <html lang="${l}" dir="${t.dir}" class="p-${key}">
@@ -355,7 +361,7 @@ function page(key, l, demo = null) {
 <link rel="icon" href="data:,">
 ${(l === 'ar' ? ['cairo-arabic', 'archivo-latin'] : ['archivo-latin']).map((f) => `<link rel="preload" href="${base}assets/fonts/${f}.woff2" as="font" type="font/woff2" crossorigin>`).join('')}
 <link rel="stylesheet" href="${base}assets/v3.css">
-<script>document.documentElement.classList.add('js')</script>${demo && demo.kind === 'motion' ? `
+<script>document.documentElement.classList.add('js'${redHead ? ", 'p-vis'" : ''})</script>${demo && demo.kind === 'motion' ? `
 <link rel="stylesheet" href="${base}demos/assets/motion.css">
 <script type="application/json" id="motion-config">${JSON.stringify({ page: key, lang: l, other: demo.other, links: demo.links })}</script>
 <script src="${base}demos/assets/motion.js"></script>` : demo && demo.kind === 'photos' ? `
@@ -370,8 +376,7 @@ ${(l === 'ar' ? ['cairo-arabic', 'archivo-latin'] : ['archivo-latin']).map((f) =
 ${header(c)}
 <main id="main">
 ${main}
-</main>${key === 'quote' ? '' : `
-<nav class="qbar" aria-label="${esc(t.quoteBtn)}">${A(c, 'quote', esc(t.quoteBtn), { cls: 'btn', hash: FAMILY_KEYS.includes(key) ? (familyCopy(key, l).q || `?product=${familyCopy(key, l).dataKey}`) : '' })}</nav>`}
+</main>
 ${footer(c)}
 <script src="${base}assets/site.js" data-base="${base}" defer></script>
 </body>

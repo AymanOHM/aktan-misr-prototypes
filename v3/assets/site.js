@@ -29,7 +29,7 @@
 
   // Quote builder
   const form = document.querySelector('.qf');
-  if (form) {
+  if (form && document.getElementById('quote-copy')) { // the system page shows the form as a sample, without its copy
     const T = JSON.parse(document.getElementById('quote-copy').textContent);
     const list = form.querySelector('.rows-q');
     const tmpl = list.firstElementChild.cloneNode(true);
@@ -104,7 +104,7 @@
   }
 
   // One red button per screen: html.p-vis while any red button in the page is on screen. The header's quote button
-  // turns to an outline then, and the phone quote bar stays down; with none on screen, both come back (site.css).
+  // turns to an outline then (on phones too, where it sits beside Menu); with none on screen, it fills again (site.css).
   const reds = document.querySelectorAll('main .btn:not(.btn-s)');
   if (reds.length && 'IntersectionObserver' in window) {
     const seen = new Set(); const hq = document.querySelector('.hd-q');
@@ -124,7 +124,12 @@
   const HEAD = 'main :is(h1, h2:not(.vh)):not([data-rise] *)';
   const ITEM = 'main :is(.lede, .acts, .crumb, .band-note, .dept-figs):not([data-rise] *), [data-rise]:not(.ph)';
   const PHOTO = 'main :is(figure.ph, figure.bleed):not([data-rise] *)';
-  const blocks = [...document.querySelectorAll(`${HEAD}, ${ITEM}, ${PHOTO}`)];
+  // The page head plays its reveal in CSS from the first paint (site.css, "The page head"), so it is left out here; the
+  // first blocks seen after it start where its stagger ends.
+  const LEAD = ':is(.hero .wrap, .phead-grid > div) > :is(.crumb, h1, .lede, .acts), .phead-grid > figure.ph';
+  const lead = [...document.querySelectorAll(LEAD)];
+  const blocks = [...document.querySelectorAll(`${HEAD}, ${ITEM}, ${PHOTO}`)].filter((el) => !lead.includes(el));
+  let after = lead.length ? Math.min(lead.length, 5) : 0;
   const ms = (v) => { v = String(v).trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000; };
   const css = getComputedStyle(root);
   const DUR = ms(css.getPropertyValue('--m-dur') || '1s') || 1000;
@@ -176,13 +181,14 @@
       const now = es.filter((e) => e.isIntersecting).map((e) => e.target)
         .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
       now.forEach((el, i) => {
-        const d = Math.min(i, 8) * STAG;
+        const d = Math.min(i + after, 8) * STAG;
         el.style.setProperty('--d', `${d}ms`); io.unobserve(el);
         // Wait until the page has been drawn once with the block hidden; otherwise a block already on screen at load
         // (the page title) can skip its fade when the files come from the cache.
         const go = () => { void getComputedStyle(el).opacity; el.classList.add('in'); startCounts(el, d); };
         if (painted) go(); else requestAnimationFrame(() => requestAnimationFrame(go));
       });
+      after = 0;
     }, { rootMargin: '0px 0px -4% 0px' });
     blocks.forEach((el) => io.observe(el));
     // Figures outside a revealing block (none today) still count when seen.

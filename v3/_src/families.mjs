@@ -1,6 +1,6 @@
 // Product families for v3 (Step 6b): one template, the Bath towels page's, filled from site/data (ruled facts) and the
 // photo ledger (our photos only, chosen by beauty and fit). Proof, not boasts; "100% cotton" in product copy.
-// Arabic exists for Bath towels (Step 5) and Ihram (v2 has it in Arabic); it is a draft for a native trade writer.
+// Arabic exists for every family since Phase 4 Step 5; it is a draft for a native trade writer.
 import { fibre, weaves, colouring, custom, packing, families, moq, terms } from '../../data/products.mjs';
 import { capacity } from '../../data/company.mjs';
 import { colourCopy } from '../../data/colours.mjs';
@@ -147,10 +147,10 @@ const EN = {
     title: 'Ponchos in 100% cotton, made to order | Aktan Misr',
     desc: 'Hooded towel ponchos in 100% cotton, made to order in your design and colours by a mill in El-Mahalla El-Kubra, Egypt.',
     h1: 'Ponchos', lede: 'Hooded ponchos in 100% cotton, made to order in your stripes and colours.',
-    photos: [['B71', '50% 25%'], ['B72', '50% 20%']],
+    photos: [], // every poncho photo we have is on a mannequin: off until the shoot (user, 2026-12-14)
     specHead: 'Made to your order',
     facts: [['Fibre', fibre.en], ['Made', fam('poncho').madeToOrder.en], ['Colour', colouring.en], ['Design', capacity.graphics.en], ['Sizes and GSM', custom.en]],
-    gallery: [['B68', '50% 25%'], ['B69', '50% 25%'], ['B67', '50% 30%']],
+    gallery: [],
     faq: [
       ['What are your ponchos made of?', `${fibre.en}, dyed in our own dye house.`],
       ['Can you make our design?', `Yes, ponchos are made to order. ${capacity.graphics.en}.`],
@@ -186,6 +186,109 @@ const AR = {
       faq: b.faq, closeHead: b.closeHead, closeLine: 'أرسل المقاس والوزن والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: b.closeBtn, sizesLink: b.sizesLink,
     });
   },
+  hotels: () => build('hotels', 'ar', {
+    dataKey: 'hotel-towels', crumbs: 'hotels', q: '?buyer=hotel&product=hotel-towels',
+    title: 'مورد فوط فنادق في مصر، قطن 100% | أقطان مصر',
+    desc: 'فوط وبرانس فنادق من القطن 100%، بيضاء أو مصبوغة بألوان فندقك، بخياطة مزدوجة تتحمل الغسيل المتكرر. مباشرة من مصنع في المحلة الكبرى.',
+    h1: 'فوط الفنادق من المصنع مباشرة', lede: 'فوط وبرانس بيضاء أو بألوان فندقك، بخياطة مزدوجة تتحمل الغسيل.',
+    photos: [['C13', '50% 50%'], ['C18', '72% 50%']],
+    specHead: 'فوطة الفنادق المرجعية',
+    facts: [['الألياف', fibre.ar], ['اللون', 'أبيض، أو مصبوغ بألوان فندقك'], ['الصنعة', `حواف بخياطة مزدوجة؛ ${fam('hotel-towels').border.ar}`],
+      ['النسيج', W(fam('hotel-towels').weaves, 'ar')], ['الأصناف', 'فوط وبرانس'], ['المقاسات والوزن', custom.ar]],
+    sizesHead: 'سبعة مقاسات، والحد الأدنى حسب العرض', notes: [],
+    gallery: [['C25', '50% 62%']],
+    faq: [
+      ['هل تطابق الطلبية الجديدة الطلبية الأولى؟', 'النسيج والصباغة والتجهيز في مصنع واحد، مع معمل خاص بنا ومراقبة للألوان، فيُضبط اللون والصنعة في مكان واحد.'],
+      ['هل يمكنكم إضافة شعارنا؟', 'نعم، منسوجاً في حافة جاكار.'],
+      ['ما الحد الأدنى للطلب؟', `يعتمد على عرض الفوطة: من ${pieces(byWidth('30–33 cm'))} قطعة لعرض 30 إلى 33 سم حتى ${pieces(byWidth('Jumbo'))} قطعة للمقاس الجامبو.`],
+      ['هل تصنعون البرانس للفنادق أيضاً؟', `نعم: تيري أو قطيفة، بمقاسات من M إلى XXL، و${moq.bathrobe.ar}.`],
+    ],
+    closeHead: 'اطلب عرض سعر لفوط الفنادق', closeLine: 'أرسل الأصناف والمقاسات وعدد الغرف، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر', sizesLink: 'المقاسات والحد الأدنى',
+  }),
+  'beach-towels': () => build('beach-towels', 'ar', {
+    title: 'فوط شاطئ من القطن 100%، قطيفة وجاكار | أقطان مصر',
+    desc: 'فوط شاطئ قطيفة وتيري وجاكار من القطن 100%، تُنسج وتُصبغ بتصميمك في المحلة الكبرى بمصر. المقاسات والحد الأدنى للطلب.',
+    h1: 'فوط الشاطئ', lede: 'قطيفة وتيري وجاكار من القطن 100%، تُنسج بتصميمك وألوانك.',
+    photos: [['C03', '50% 45%'], ['B10', '50% 40%']],
+    specHead: 'فوطة الشاطئ المرجعية',
+    facts: [['الألياف', fibre.ar], ['النسيج', W(fam('beach-towels').weaves, 'ar')], ['اللون', colouring.ar], ['التصميم', capacity.graphics.ar], ['المقاسات والوزن', custom.ar]],
+    sizesHead: 'أربعة مقاسات، والحد الأدنى حسب العرض', notes: [],
+    gallery: [['B05', '50% 50%'], ['B09', '50% 50%'], ['B06', '50% 50%']],
+    faq: [
+      ['مِمَّ تُصنع فوط الشاطئ لديكم؟', `من ${fibre.ar}: قطيفة أو تيري أو جاكار، بصباغة الغزل أو القماش في مصبغتنا.`],
+      ['ما الحد الأدنى للطلب؟', `يعتمد على العرض: ${pieces(byWidth('70 cm'))} قطعة لعرض 70 سم، و${pieces(byWidth('86 cm'))} لعرض 86 سم، و${pieces(byWidth('Jumbo'))} للمقاس الجامبو.`],
+      ['هل يمكنكم نسج تصميمنا؟', `نعم. ${capacity.graphics.ar}.`],
+      ['هل يمكنكم مطابقة ألواننا؟', colourCopy.ar],
+    ],
+    closeHead: 'اطلب عرض سعر لفوط الشاطئ', closeLine: 'أرسل المقاس والوزن والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر', sizesLink: 'المقاسات والحد الأدنى',
+  }),
+  pareo: () => build('pareo', 'ar', {
+    title: 'باريو من القطن 100%: باريو قطيفة وباريو ميكس وجاكار | أقطان مصر',
+    desc: 'باريو قطيفة وباريو ميكس وباريو جاكار من القطن 100%، بمقاسك وألوانك، من مصنع في المحلة الكبرى بمصر.',
+    h1: 'الباريو', lede: 'باريو قطيفة وباريو ميكس وجاكار من القطن 100%، خفيف يُلبس ويُحمل في الحقيبة.',
+    photos: [['C22', '50% 40%'], ['B24', '50% 50%']],
+    specHead: 'الباريو المرجعي',
+    facts: [['الألياف', fibre.ar], ['النسيج', W(fam('pareo').weaves, 'ar')], ['اللون', colouring.ar], ['التصميم', capacity.graphics.ar], ['المقاسات والوزن', custom.ar]],
+    sizesHead: 'أربعة مقاسات، والحد الأدنى حسب العرض', notes: [],
+    gallery: [],
+    faq: [
+      ['مِمَّ يُصنع الباريو لديكم؟', `من ${fibre.ar}، منسوجاً باريو قطيفة أو باريو ميكس أو جاكار.`],
+      ['ما الحد الأدنى للطلب؟', `يعتمد على العرض: ${pieces(byWidth('70 cm'))} قطعة لعرض 70 سم، و${pieces(byWidth('86 cm'))} لعرض 86 سم، و${pieces(byWidth('Jumbo'))} للمقاس الجامبو.`],
+      ['هل يمكنكم تصنيع مقاسنا الخاص؟', `نعم. ${custom.ar}؛ والمقاسات القياسية من 70 × 140 إلى 135 × 165 سم.`],
+      ['هل يمكنكم مطابقة ألواننا؟', colourCopy.ar],
+    ],
+    closeHead: 'اطلب عرض سعر للباريو', closeLine: 'أرسل المقاس والوزن والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر', sizesLink: 'المقاسات والحد الأدنى',
+  }),
+  'kitchen-towels': () => build('kitchen-towels', 'ar', {
+    title: 'فوط مطبخ من القطن 100%: تيري ووافل وسادة | أقطان مصر',
+    desc: 'فوط مطبخ تيري ووافل وسادة من القطن 100%، بألوانك وتصميم الجاكار الخاص بك، من مصنع في المحلة الكبرى بمصر.',
+    h1: 'فوط المطبخ', lede: 'نسيج تيري ووافل وسادة من القطن 100%، بألوانك وتصميمك.',
+    photos: [['C19', '40% 50%'], ['C20', '50% 35%']],
+    specHead: 'فوطتا مطبخ مرجعيتان',
+    facts: [['الألياف', fibre.ar], ['النسيج', W(fam('kitchen-towels').weaves, 'ar')], ['اللون', colouring.ar], ['التصميم', capacity.graphics.ar], ['المقاسات والوزن', custom.ar]],
+    sizesHead: 'مقاسان، والحد الأدنى حسب العرض', notes: [],
+    gallery: [['C28', '50% 40%'], ['C29', '50% 40%'], ['B50', '50% 50%']],
+    faq: [
+      ['مِمَّ تُصنع فوط المطبخ لديكم؟', `من ${fibre.ar}: تيري أو وافل أو سادة، بصباغة الغزل أو القماش في مصبغتنا.`],
+      ['ما الحد الأدنى للطلب؟', `لعرض 50 سم، ${pieces(byWidth('50 cm'))} قطعة. ويبدأ الحد الأدنى أقل للفوط الأعرض: انظر الجدول أعلاه.`],
+      ['هل يمكنكم نسج نقشة أو شعارنا؟', `نعم. ${capacity.graphics.ar}.`],
+      ['هل يمكنكم مطابقة ألواننا؟', colourCopy.ar],
+    ],
+    closeHead: 'اطلب عرض سعر لفوط المطبخ', closeLine: 'أرسل المقاس والوزن والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر', sizesLink: 'المقاسات والحد الأدنى',
+  }),
+  bathrobes: () => build('bathrobes', 'ar', {
+    title: 'برانس من القطن 100%، تيري وقطيفة | أقطان مصر',
+    desc: 'برانس تيري وقطيفة من القطن 100%، بمقاسات من M إلى XXL، بتصميمك وعلامتك في المحلة الكبرى بمصر. 400 قطعة لكل تصميم.',
+    h1: 'البرانس', lede: 'تيري وقطيفة من القطن 100%، جاكار بتصميمك، بمقاسات من M إلى XXL.',
+    photos: [['B74', '50% 30%'], ['B76', '50% 30%']],
+    specHead: 'أربعة مقاسات، وحد أدنى واحد',
+    big: [{ n: 'M إلى XXL', u: '', label: 'مقاسات البرنس: M و L و XL و XXL' }, { n: pieces(moq.bathrobe.value), u: '', label: 'قطعة لكل تصميم، الحد الأدنى للطلب' }],
+    facts: [['الألياف', fibre.ar], ['النسيج', W(fam('bathrobes').weaves, 'ar')], ['اللون', colouring.ar], ['التصميم', capacity.graphics.ar], ['الوزن', custom.ar]],
+    gallery: [['B77', '50% 30%'], ['B78', '50% 30%'], ['B79', '50% 30%']],
+    faq: [
+      ['مِمَّ تُصنع البرانس لديكم؟', `من ${fibre.ar}، تيري أو قطيفة، بصباغة الغزل أو القماش في مصبغتنا.`],
+      ['ما الحد الأدنى للطلب؟', `${moq.bathrobe.ar}.`],
+      ['ما المقاسات التي تصنعونها؟', 'M و L و XL و XXL كمقاسات قياسية. أرسل لنا جدول مقاساتك إن كان مختلفاً.'],
+      ['هل يمكنكم نسج نقشتنا في البرنس؟', `نعم. ${capacity.graphics.ar}.`],
+    ],
+    closeHead: 'اطلب عرض سعر للبرانس', closeLine: 'أرسل التصميم والمقاسات والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر',
+  }),
+  ponchos: () => build('ponchos', 'ar', {
+    dataKey: 'poncho',
+    title: 'بونشو من القطن 100%، حسب الطلب | أقطان مصر',
+    desc: 'بونشو فوط بقلنسوة من القطن 100%، يُصنع حسب الطلب بتصميمك وألوانك في مصنع بالمحلة الكبرى بمصر.',
+    h1: 'البونشو', lede: 'بونشو بقلنسوة من القطن 100%، يُصنع حسب الطلب بخطوطك وألوانك.',
+    photos: [], // every poncho photo we have is on a mannequin: off until the shoot (user, 2026-12-14)
+    specHead: 'يُصنع حسب طلبك',
+    facts: [['الألياف', fibre.ar], ['التصنيع', fam('poncho').madeToOrder.ar], ['اللون', colouring.ar], ['التصميم', capacity.graphics.ar], ['المقاسات والوزن', custom.ar]],
+    gallery: [],
+    faq: [
+      ['مِمَّ يُصنع البونشو لديكم؟', `من ${fibre.ar}، مصبوغاً في مصبغتنا.`],
+      ['هل يمكنكم تصنيع تصميمنا؟', `نعم، البونشو يُصنع حسب الطلب. ${capacity.graphics.ar}.`],
+      ['هل يمكنكم مطابقة ألواننا؟', colourCopy.ar],
+    ],
+    closeHead: 'اطلب عرض سعر للبونشو', closeLine: 'أرسل التصميم والمقاسات والكمية، ونرد عليك بعرض سعر عبر البريد الإلكتروني.', closeBtn: 'اطلب عرض سعر',
+  }),
   ihram: () => build('ihram', 'ar', {
     title: 'ملابس الإحرام من القطن 100% | أقطان مصر',
     desc: 'أطقم إحرام من القطن 100% للحج والعمرة، تُصنع حسب مواصفاتك في المحلة الكبرى بمصر. الحد الأدنى 500 طقم لكل تصميم.',

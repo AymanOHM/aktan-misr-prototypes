@@ -1,5 +1,5 @@
-// v3 web photos: WebP at 640 px and full width (never upscaled) from photos-src/intake, via headless Chrome's canvas.
-// Frames baked into C23-C26 are cropped off (about 3.5% a side). Photos already sized are skipped (FORCE=1 redoes all). The boll mark is copied from the Step 4 demos.
+// v3 web photos: WebP at 640, 828 (phones at 2x, Phase 4 Step 6), 1080 and 1600 px (never upscaled) from photos-src/intake, via headless Chrome's canvas.
+// Frames baked into C23-C26 are cropped off (about 3.5% a side). Photos already sized get only their missing widths (FORCE=1 redoes all). The boll mark is copied from the Step 4 demos.
 // Run: NODE_PATH=<dir with puppeteer-core> node v3/_src/images.mjs
 import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync, existsSync, readFileSync, copyFileSync } from 'node:fs';
@@ -24,21 +24,23 @@ const OLD = existsSync(resolve(here, 'sizes.json')) ? JSON.parse(readFileSync(re
 for (const id of PHOTO_IDS) {
   const file = resolve(site, 'photos-src/intake', `${id}.${ext(id)}`);
   if (!existsSync(file)) { console.error('missing', id); continue; }
-  if (!process.env.FORCE && OLD[id]) { sizes[id] = OLD[id]; continue; }
-  const r = await p.evaluate(async ({ src, crop }) => {
+  const WANT = [640, 828, 1080, 1600];
+  const have = !process.env.FORCE && OLD[id] ? OLD[id].widths : [];
+  if (OLD[id] && WANT.every((w0) => have.includes(Math.min(w0, OLD[id].w)))) { sizes[id] = OLD[id]; continue; }
+  const r = await p.evaluate(async ({ src, crop, WANT, have }) => {
     const img = new Image(); img.src = src; await img.decode();
     const sx = img.naturalWidth * crop, sy = img.naturalHeight * crop, sw = img.naturalWidth - 2 * sx, sh = img.naturalHeight - 2 * sy;
     const res = [];
-    for (const w0 of [640, 1080, 1600]) {
+    for (const w0 of WANT) {
       const w = Math.min(w0, Math.round(sw)), h = Math.round(sh * w / sw);
-      if (res.some((x) => x.w === w)) continue;
+      if (res.some((x) => x.w === w) || have.includes(w)) { if (!res.some((x) => x.w === w)) res.push({ w, kept: true }); continue; }
       const c = document.createElement('canvas'); c.width = w; c.height = h;
       const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
       res.push({ w, h, data: c.toDataURL('image/webp', 0.8).split(',')[1] });
     }
     return { nw: Math.round(sw), nh: Math.round(sh), res };
-  }, { src: dataUrl(file), crop: FRAMED[id] || 0 });
-  for (const x of r.res) writeFileSync(resolve(out, `${id}-${x.w}.webp`), Buffer.from(x.data, 'base64'));
+  }, { src: dataUrl(file), crop: FRAMED[id] || 0, WANT, have });
+  for (const x of r.res) if (!x.kept) writeFileSync(resolve(out, `${id}-${x.w}.webp`), Buffer.from(x.data, 'base64'));
   sizes[id] = { w: r.nw, h: r.nh, widths: r.res.map((x) => x.w) };
   process.stdout.write(id + ' ');
 }
