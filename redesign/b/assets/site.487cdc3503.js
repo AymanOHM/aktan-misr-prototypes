@@ -232,37 +232,6 @@
     if (rest.length) { const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { startCounts(e.target.parentElement, 0); io2.unobserve(e.target); } }), { threshold: 0.6 }); rest.forEach((f) => io2.observe(f)); }
   } else blocks.forEach((el) => el.classList.add('in'));
 
-  // The mill story (Home). Wide screens with motion: the list pins under the header (site.css .is-pin) and the scroll
-  // walks it: each step lights in turn and its photo comes in, and the red connector fills with the scroll. Phones,
-  // reduced motion and no script get the still list, whose steps come in as they are reached.
-  const story = document.querySelector('.story');
-  if (story) {
-    const sts = [...story.querySelectorAll('.st')]; const n = sts.length;
-    const wide = matchMedia('(min-width: 60.01rem) and (min-height: 34rem)');
-    let active = -1; let raf = 0;
-    const light = (i) => {
-      if (i === active) return; const prev = active; active = i;
-      sts.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('done', k < i); s.classList.toggle('was', k === prev); });
-    };
-    const tick = () => {
-      raf = 0;
-      const hd = parseFloat(css.getPropertyValue('--hd-h')) || 76;
-      const r = story.getBoundingClientRect(); const span = r.height - (innerHeight - hd);
-      const p = Math.min(1, Math.max(0, (hd - r.top) / span));
-      const q = Math.min(n - 1, p * (n - 0.4)); // the last step holds for the final stretch
-      sts.forEach((s, k) => s.style.setProperty('--f', Math.min(1, Math.max(0, q - k)).toFixed(4)));
-      light(Math.floor(q));
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(tick); };
-    const mode = () => {
-      const pin = wide.matches && !still();
-      story.classList.toggle('is-pin', pin);
-      if (pin) { addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); active = -1; tick(); }
-      else { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); sts.forEach((s) => s.classList.remove('on', 'done', 'was')); }
-    };
-    wide.addEventListener('change', mode); mode();
-  }
-
   // The export globe (Phase 4): assets/globe.28974e620b.js and its data load only when the globe nears the viewport. Without
   // script or IntersectionObserver the still globe and the visible country list stay.
   const globe = document.querySelector('[data-globe]');

@@ -1,65 +1,124 @@
-/* Hallmark · shape: Flagship (full-bleed scale photo, figure wall, mill story, range, label and colour, proof, the quote) · genre: editorial · theme: custom · job: enquire (request a quote) · idea: "the mill at full scale: its own fair stand full bleed, its figures huge on a midnight band" · vibe: "power, scale, export, condensed, exact"
- * paper: oklch(96.4% 0.005 255) · accent: oklch(55.3% 0.213 21.6), yarn card 181660 red, fills and markers · display: Archivo Condensed 800 · body: Archivo · hero: A15, a loom weaving, full bleed under a midnight scrim, head, one sentence and two actions on the inline-start foot · nav: transparent over the photo, midnight on scroll, quote button at the end · footer: midnight block, legal name, address, links · imagery: our photographs only · signature: 68 / 10 t / 15 t / 1956 set huge on the midnight band
- * axes: light/display-condensed/warm · posture: deep band declared (midnight is a surface, not accent) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V4 · weakest: S, a scale-led mill page could be any big mill; every figure, photo and head is Aktan Misr's own (its fair stand, its looms, its dye house, its yarn card), nothing generic */
-/* Hallmark · waive 77 · the size and minimum tables carry seven and six rows, the proof rows carry five certificates and eight markets · on a mill page the data set large is the mass */
-/* Hallmark · waive 78 · the quote page heads are fieldset legends and the side panel, kept at title size · on the form page the fields lead, not the heads */
-/* Hallmark · dismissed 58 · the quote screen counts field labels and hints, all needed to fill the form; the bath FAQ screen counts answers inside closed items, which are not painted until opened */
-/* Hallmark · dismissed 77 · the quote page is a form page: head, form, footer */
-/* Hallmark · answered F4 · two filled red buttons can share a screen only in the header and the hero, both the same action (request a quote) */
+/* Hallmark · shape: catalogue (numbered sections, offset frames, thin rules) · genre: editorial · theme: custom, from the company's Canva catalogue
+ * paper: #f2f1ec · accent: burgundy #511527, gold #c59a46 for lines and on burgundy · display: Playfair Display, Amiri · body: Source Serif 4, Amiri
+ * contrast: measured by scripts/check.mjs · v2.0.0 */
+/* Hallmark · waive 77 · the size and minimum tables carry seven and six rows · on a mill page the data is the content */
 /* Built by src/build.mjs from site.css, fonts.css, tokens.css and yarn.css; edit those, not this. */
-/* Aktan Misr v3 design tokens: the Flagship system, from the picked look look-01610100201100000 (Step 5a, 2026-12-12).
- * Midnight deep colour, pale grey ground, red 181660 accent, Archivo Condensed 800 + Archivo, Cairo for Arabic,
- * Huge type scale, huge figures, medium density, 4 px buttons and boxes, 2 px boxed fields, soft shadows, open containers,
- * full-bleed photos, header over the photo, heavy deep band, slow motion. Documented at /v3/system/.
- * Contrast notes (WCAG 2.2): ink on paper 15.7:1, muted on paper 8.1:1, white on deep 17.2:1, on-deep-2 on deep 11.4:1,
- * white label on accent 5.3:1 (6.7:1 on hover), accent on paper 4.8:1, accent on deep 3.3:1. On midnight the accent is
- * only a large figure unit, a marker or an underline (3:1 is enough), never body text or the focus ring. */
+/* The redesign's type, self-hosted from Google Fonts (SIL Open Font License).
+ * Playfair Display and Amiri picked by Ayman, 26 Dec 2026; Source Serif 4 carries the running text beside them. */
+/* Amiri arabic */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/amiri-arabic-700.1313bcd0bc.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* Playfair Display latin-ext */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(fonts/playfair-latin-ext.5628567856.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Playfair Display latin */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(fonts/playfair-latin.5d91eb5d52.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Amiri arabic */
+@font-face {
+  font-family: 'Amiri';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/amiri-arabic-400.4c2750cf61.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* Source Serif 4 latin-ext */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/source-serif-latin-ext.c9299a7160.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Source Serif 4 latin */
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/source-serif-latin.2a24bad466.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Aktan Misr design tokens: the Canva catalogue look (docs/redesign-catalogue.md). Burgundy leads, warm off-white ground,
+ * gold for lines and details; square corners, hairlines, no shadows. Gold is 2.3:1 on paper, so it is text on burgundy only.
+ * scripts/check.mjs measures the contrast of every text pair and fails below target. */
 :root {
   /* Colour: grounds */
-  --color-paper: #f1f3f6;        /* oklch(96.4% 0.005 255) · pale grey #f2f3f4, tinted toward midnight */
-  --color-paper-2: #fbfdfe;      /* oklch(99.2% 0.003 255) · raised surface: fields, the label well (was equal to paper in the demo) */
-  --color-paper-3: #e5e8ec;        /* oklch(93% 0.006 255) · pressed or quiet well */
+  --color-paper: #f2f1ec;
+  --color-paper-2: #fbfaf7;
+  --color-paper-3: #e6e3da;
   /* Colour: inks on light */
-  --color-ink: #0c1a2c;        /* oklch(21.5% 0.041 255.4) · midnight #0c1a2c: text, field edges, focus on light */
-  --color-muted: #3f4a58;      /* oklch(40.5% 0.028 254.6) · #3f4a58: secondary text, 8.1:1 */
-  --color-rule: #acb2b9;           /* oklch(76% 0.012 254) · hairlines, decorative only */
+  --color-ink: #241a1c;  /* text, 15.0:1 on paper */
+  --color-muted: #5a4c4f;  /* secondary text, 7.2:1 on paper */
+  --color-rule: #c9c1b6;  /* hairlines, decorative only */
   /* Colour: the deep band */
-  --color-deep: #0c1a2c;       /* oklch(21.5% 0.041 255.4) · midnight, the declared deep surface */
-  --color-deep-2: #162a44;     /* oklch(28.2% 0.055 255.6) · raised panel on deep */
-  --color-on-deep: #fbfdfe; /* oklch(99.2% 0.003 255) */
-  --color-on-deep-2: #cdd1d6;      /* oklch(86% 0.008 255) · secondary text on deep, 11.4:1 */
-  --color-rule-deep: #4b5663;  /* oklch(44.9% 0.025 252.7) · hairlines on deep, decorative only */
+  --color-deep: #511527;  /* on-deep on it 13.5:1 */
+  --color-deep-2: #43121e;
+  --color-on-deep: #fbfaf7;
+  --color-on-deep-2: #e6d9d3;  /* 10.2:1 on deep */
+  --color-rule-deep: #7d4354;  /* hairlines, decorative only */
   /* Colour: the signal */
-  --color-accent: #d21735;      /* oklch(55.3% 0.213 21.6) · yarn card 181660 red #d21735: button fills, figure units and markers on deep */
-  --color-accent-dim: #7d1a2e;     /* oklch(38% 0.12 15) · the export globe's other countries: red, held back so the one in focus is clear */
-  --color-accent-bright: #ff2a45;   /* oklch(64% 0.24 21) · the export globe's country in focus, a brighter red than the accent */
-  --color-accent-hover: #b5122c;     /* oklch(49.5% 0.191 21.7) · darker on hover, so the white label gains contrast (6.7:1) */
-  --color-accent-ink: #fbfdfe; /* oklch(99.2% 0.003 255) · white on red, 5.3:1 (the panel's #16181c was 3.3:1, an AA fail) */
-  --color-focus: #0c1a2c;      /* oklch(21.5% 0.041 255.4) · on light; deep surfaces switch it to white */
-  --color-scrim: #0c1a2c; /* oklch(21.5% 0.041 255.4) */
+  --color-accent: #511527;  /* 12.5:1 on paper */
+  --color-accent-hover: #43121e;
+  --color-accent-ink: #fbfaf7;
+  --color-focus: #241a1c;
+  --color-scrim: #43121e;
   --color-error: #a92321;            /* oklch(48% 0.17 27) · 6.4:1 on paper */
-  --color-error-on-deep: #fb988d; /* oklch(78% 0.12 27) · errors on midnight, 8.3:1 */
+  --color-error-on-deep: #fb988d; /* oklch(78% 0.12 27) · errors on burgundy */
 
-  /* oklch(78% 0.12 27) · Type */
-  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "Archivo", system-ui, sans-serif;
-  --font-ar: "Cairo", system-ui, sans-serif;
-  --fw-display: 800; --fw-strong: 600; --fw-body: 400;
-  --fs-display: 62%;                            /* Archivo width axis: condensed for heads and figures */
-  --tr-display: -0.005em;
-  --text-xs: 0.8125rem;                         /* 13 px: chip codes, legal */
-  --text-sm: 0.9375rem;                         /* 15 px: labels, nav, captions */
-  --text-md: 1.0625rem;                         /* 17 px: body */
-  --text-lead: clamp(1.42rem, 0.44vw + 1.26rem, 1.7rem);     /* demo lead x 1.26 (Huge) */
-  --text-title: clamp(1.51rem, 0.76vw + 1.26rem, 1.89rem);  /* demo title x 1.26 (Huge) */
-  --text-section: clamp(2.68rem, 2.82vw + 1.41rem, 4.375rem); /* demo h2: section x 1.26 (Huge) x 1.12 */
-  --text-display: clamp(3.62rem, 5.22vw + 1.45rem, 6.88rem); /* demo page head: display x 1.26 x 1.15 */
-  --text-hero: clamp(4.1rem, 5.9vw + 1.64rem, 7.78rem);      /* demo hero head: display x 1.26 x 1.3 */
-  --text-hero-sm: clamp(3.5rem, 15.5vw, 4.1rem);              /* Phase 5: the hero head on phones (up to 600 px), sized to the screen so it holds 3 lines */
-  --text-fig: clamp(3.91rem, 6.44vw + 1.15rem, 8.625rem);    /* demo band figure: Huge (k 1) x 1.15 */
-  /* Arabic: Cairo is wide and tall, so heads step down and lines open up */
-  --ar-scale: 0.74; --lh-ar-head: 1.25; --lh-ar-body: 1.8; --text-ar-body: 1.125rem;
+  /* Type: Playfair Display heads and figures, Source Serif 4 text, Amiri for Arabic (Western digits from the Latin face) */
+  --font-display: var(--font-serif);
+  --font-body: var(--font-text);
+  --font-ar: "Amiri", var(--font-text);  /* Western digits come from the Latin face */
+  --fw-display: 600; --fw-strong: 600; --fw-body: 400;
+  --fs-display: 100%;
+  --tr-display: -0.015em;
+  --text-xs: 0.9375rem;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;  /* a serif text face reads smaller than Archivo did */
+  --text-lead: clamp(1.25rem, 0.35vw + 1.15rem, 1.5rem);
+  --text-title: clamp(1.4rem, 0.6vw + 1.2rem, 1.75rem);
+  --text-section: clamp(2rem, 1.7vw + 1.5rem, 3rem);  /* 48 px on desktop */
+  --text-display: clamp(2.35rem, 2.6vw + 1.55rem, 4rem);
+  --text-hero: clamp(2.6rem, 3.2vw + 1.6rem, 4.5rem);  /* 72 px on desktop */
+  --text-hero-sm: clamp(2.3rem, 10.5vw, 2.75rem);
+  --text-fig: clamp(2.6rem, 3.4vw + 1.3rem, 4.5rem);
+  /* Arabic: Amiri is small on its body, so text steps up and lines open */
+  --ar-scale: 0.95; --lh-ar-head: 1.6; --lh-ar-body: 1.75; --text-ar-body: 1.3125rem;
+
+  /* Gold, the globe and the serif faces */
+  --color-gold: #c59a46;  /* 2.3:1 on paper: lines only there, never text. 5.4:1 on deep: text allowed */
+  --color-gold-hover: #d6b066;
+  --color-accent-text: #8a611c;  /* gold-toned text on light, 4.9:1 on paper */
+  --globe-sea: #43121e;
+  --globe-land: #7d4354;
+  --globe-mark: #c59a46;
+  --globe-on: #f3d58f;
+  --globe-rim: #c59a46;
+  --globe-line: #fbfaf7;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-text: "Source Serif 4", Georgia, serif;
+  --font-ar-serif: "Amiri", var(--font-serif);
 
   /* Space: one scale; sections at 120 px or more on desktop */
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px;
@@ -69,10 +128,10 @@
   --container: 1360px; --gutter: clamp(16px, 4vw, 64px); --gap: clamp(16px, 2.4vw, 36px);
 
   /* Shape */
-  --radius-btn: 4px; --radius-box: 4px; --radius-ph: 0px;
-  --line: 2px; --hair: 1px;
+  --radius-btn: 0px; --radius-box: 0px; --radius-ph: 0px;
+  --line: 1px; --hair: 1px;
   --btn-h: 52px; --field-h: 52px; --hd-h: 76px;
-  --shadow-raise: 0 1px 2px rgb(12 26 44 / 0.06), 0 18px 40px -18px rgb(12 26 44 / 0.28);
+  --shadow-raise: none;
 
   /* Motion (Phase 4 Step 3): slow and soft, about 1 s; distance judged by eye. --m-dur and --m-stag are the reveal pace
    * and the step between items in a group (the motion demo's panel can change them). */
@@ -256,11 +315,6 @@ figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(
 
 /* Home hero: A15 (a jacquard loom weaving) full bleed, Phase 4 Step 4 */
 .hero { position: relative; display: flex; align-items: end; min-height: min(100svh, 900px); padding-block: calc(var(--hd-h) + var(--space-2xl)) var(--sp-block); overflow: hidden; }
-.hero-media { position: absolute; inset: 0; }
-.hero-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.hero-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--color-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--color-scrim) 74%, transparent) 38%, color-mix(in oklab, var(--color-scrim) 12%, transparent) 72%, transparent 100%), linear-gradient(0deg, color-mix(in oklab, var(--color-scrim) 70%, transparent) 0%, transparent 45%); }
-[dir="rtl"] .hero-media::after { background: linear-gradient(270deg, color-mix(in oklab, var(--color-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--color-scrim) 74%, transparent) 38%, color-mix(in oklab, var(--color-scrim) 12%, transparent) 72%, transparent 100%), linear-gradient(0deg, color-mix(in oklab, var(--color-scrim) 70%, transparent) 0%, transparent 45%); }
-@media (max-width: 60rem) { .hero-media::after, [dir="rtl"] .hero-media::after { background: linear-gradient(0deg, color-mix(in oklab, var(--color-scrim) 94%, transparent) 0%, color-mix(in oklab, var(--color-scrim) 78%, transparent) 55%, color-mix(in oklab, var(--color-scrim) 30%, transparent) 100%); } }
 .hero .wrap { position: relative; }
 /* 16ch at every width: 12ch (the v3 measure) gave the English head 4 lines at any size; 16ch gives 3 (Ayman, 20 Dec). */
 .hero h1 { font-size: var(--text-hero); max-width: 16ch; line-height: 0.92; }
@@ -268,12 +322,9 @@ figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(
 /* Phase 5, phones up to 600 px: the crop moves onto the heddles, reed and threads, so the loom reads; the scrim sits low,
  * only behind the text, and the top of the photo stays clear. The head is sized to the screen. Arabic keeps its own size and measure (3 lines already). */
 @media (max-width: 37.5rem) {
-  .hero-media img { object-position: 35% 50%; }
-  .hero-media::after, [dir="rtl"] .hero-media::after { background: linear-gradient(0deg, color-mix(in oklab, var(--color-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--color-scrim) 86%, transparent) 34%, color-mix(in oklab, var(--color-scrim) 40%, transparent) 54%, transparent 68%); }
   .hero h1 { font-size: var(--text-hero-sm); }
 }
 .hero .lede { margin-top: var(--space-lg); }
-.js .hero-media { animation: settle 2.4s var(--ease-settle) both; }
 @keyframes settle { from { transform: scale(1.07); } to { transform: none; } }
 
 /* Deep page heads (product, manufacturing, quote) */
@@ -315,70 +366,8 @@ main > section.phead + section { padding-top: calc(var(--sp-section) * 0.6); }
  * cross-fades in, and the red connector fills with the scroll. */
 main > section.mill { padding-top: calc(var(--sp-section) * 0.5); }
 .story { margin-top: var(--sp-block); }
-.st { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-lg) calc(var(--gap) * 1.5); align-items: start; padding-bottom: var(--sp-block); }
-.st:last-child { padding-bottom: 0; }
-.st-ph { grid-column: 2; grid-row: 1; aspect-ratio: 3 / 2; }
-.st-tx { grid-column: 1; grid-row: 1; display: grid; grid-template-columns: 2.75rem minmax(0, 1fr); column-gap: var(--space-lg); align-content: start; }
-.st-tx > :not(.st-n) { grid-column: 2; }
-.st-n { position: relative; z-index: 1; grid-column: 1; grid-row: 1 / span 3; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: var(--line) solid var(--color-rule-deep); border-radius: 50%; background: var(--color-deep); color: var(--color-on-deep-2); font-size: var(--text-sm); font-weight: var(--fw-strong); font-variant-numeric: tabular-nums; transition: background-color var(--m-dur) var(--ease-soft), border-color var(--m-dur) var(--ease-soft), color var(--m-dur) var(--ease-soft); }
-.st-name { font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: calc(var(--text-title) * 1.25); line-height: 1.1; padding-top: 0.2em; transition: color var(--m-dur) var(--ease-soft); }
-:lang(ar) .st-name { font-family: var(--font-ar); font-stretch: 100%; font-size: var(--text-title); line-height: var(--lh-ar-head); padding-top: 0; }
-.st-stat { margin-top: var(--space-2xs); color: var(--color-on-deep); font-weight: var(--fw-strong); font-size: var(--text-sm); }
-.st-line { margin-top: var(--space-sm); color: var(--color-on-deep-2); max-width: 46ch; }
-/* The connector: a quiet track from this step's number to the next one, and a red line over it */
-.st:not(:last-child)::before, .st:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: calc(1.375rem - 1px); top: 2.75rem; bottom: 0; width: 2px; background: var(--color-rule-deep); }
-.st:not(:last-child)::after { background: var(--color-accent); transform-origin: center top; }
-/* Reached steps: the number fills red */
-:is(.st.in, .st.on, .st.done, html:not(.js) .st) .st-n { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-accent-ink); }
 .mill .more { margin-top: var(--sp-block); }
-@media (max-width: 60rem) {
-  .st { grid-template-columns: minmax(0, 1fr); }
-  .st-tx { grid-column: 1; }
-  .st-ph { grid-column: 1; grid-row: 2; margin-inline-start: calc(2.75rem + var(--space-lg)); }
-}
-@media (min-width: 60.01rem) {
-  .story.is-pin { height: calc(var(--n) * 62vh + 100vh - var(--hd-h)); }
-  .is-pin .st-list { position: sticky; top: var(--hd-h); display: flex; flex-direction: column; justify-content: center; height: calc(100vh - var(--hd-h)); padding-inline-start: calc(54% + var(--gap) * 1.5); }
-  .is-pin .st { position: static; display: block; padding-bottom: 0; transform: none !important; } /* a transform would capture the absolute photo */
-  .is-pin .st::before, .is-pin .st::after { content: none; }
-  .is-pin .st-tx { position: relative; padding-bottom: var(--space-lg); }
-  .is-pin .st:last-child .st-tx { padding-bottom: 0; }
-  .is-pin .st:not(:last-child) .st-tx::before, .is-pin .st:not(:last-child) .st-tx::after { content: ""; position: absolute; inset-inline-start: calc(1.375rem - 1px); top: 2.75rem; bottom: 0; width: 2px; background: var(--color-rule-deep); }
-  .is-pin .st:not(:last-child) .st-tx::after { background: var(--color-accent); transform-origin: center top; transform: scaleY(var(--f, 0)); }
-  .is-pin .st-name { color: var(--color-on-deep-2); }
-  .is-pin .st.on .st-name { color: var(--color-on-deep); }
-  .is-pin .st-stat { color: var(--color-on-deep-2); }
-  .is-pin .st:not(.on, .done) .st-n { border-color: var(--color-rule-deep); background: var(--color-deep); color: var(--color-on-deep-2); }
-  /* The line under the lit step opens; the others stay folded (still in the page for screen readers) */
-  .is-pin .st-more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--m-dur) var(--ease-soft); }
-  .is-pin .st-more > * { min-height: 0; overflow: hidden; opacity: 0; transition: opacity var(--m-dur) var(--ease-soft); }
-  .is-pin .st.on .st-more { grid-template-rows: 1fr; }
-  .is-pin .st.on .st-more > * { opacity: 1; }
-  /* One photo frame: the lit step's photo comes in over the last one */
-  .is-pin .st-ph { position: absolute; inset-inline-start: 0; top: 50%; width: 54%; translate: 0 -50%; opacity: 0; visibility: hidden; transition: opacity var(--m-dur) var(--ease-soft), visibility 0s linear var(--m-dur); }
-  .is-pin .st-ph > img { transform: scale(1.08); transition: transform calc(var(--m-dur) * 2) var(--ease-settle); }
-  .is-pin .st.on .st-ph { z-index: 2; opacity: 1; visibility: visible; transition: opacity var(--m-dur) var(--ease-soft); }
-  .is-pin .st.on .st-ph > img { transform: none; }
-  .is-pin .st.was .st-ph { z-index: 1; opacity: 1; visibility: visible; transition: none; }
-  .is-pin .st.was .st-ph > img { transform: none; transition: none; }
-  [data-m-story="wipe"] .is-pin .st-ph { opacity: 1; clip-path: inset(100% 0 0 0); transition: clip-path calc(var(--m-dur) * 1.1) var(--ease-soft), visibility 0s linear calc(var(--m-dur) * 1.1); }
-  [data-m-story="wipe"] .is-pin .st.on .st-ph { clip-path: inset(0); transition: clip-path calc(var(--m-dur) * 1.1) var(--ease-soft); }
-  [data-m-story="wipe"] .is-pin .st.was .st-ph { clip-path: none; }
-}
-
-/* Section heads with a link on the far side */
-.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-md) var(--space-xl); }
-
-/* Range tiles: open, photo over name over weaves */
-.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-block) var(--gap); margin-top: var(--sp-block); }
-.tile-ph { aspect-ratio: 4 / 5; margin-bottom: var(--space-md); }
-.tile h3 { margin-bottom: var(--space-2xs); }
-.tile p { color: var(--color-muted); font-size: var(--text-sm); }
 .tile-a { display: flex; flex-direction: column; height: 100%; text-decoration: none; }
-.tile-lead { grid-column: span 2; grid-row: span 2; }
-.tile-lead .tile-ph { flex: 1; aspect-ratio: auto; min-height: 420px; }
-.tile-lead h3 { font-size: calc(var(--text-title) * 1.5); }
-@media (max-width: 52rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tile-lead { grid-row: auto; } .tile-lead .tile-ph { min-height: 0; aspect-ratio: 4 / 3; } }
 
 /* Label and colour */
 .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 2); align-items: center; }
@@ -392,16 +381,10 @@ main > section.mill { padding-top: calc(var(--sp-section) * 0.5); }
 .sw { display: block; aspect-ratio: 1; border-radius: var(--radius-box); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-ink) 16%, transparent); }
 .code { display: block; text-align: start; unicode-bidi: isolate; margin-top: var(--space-2xs); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 @media (max-width: 60rem) { .split { grid-template-columns: minmax(0, 1fr); } .rows > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); } }
-
-/* Proof: certificates as boxed names, the export roll set large */
-.proof { border-top: var(--line) solid var(--color-ink); }
-.proof-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--gap) calc(var(--gap) * 2); margin-top: var(--sp-block); align-items: start; }
-.proof-grid h3 { margin-bottom: var(--space-lg); }
 .certs { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .certs li { display: inline-flex; align-items: center; min-height: 52px; padding: var(--space-xs) var(--space-md); border: var(--line) solid currentColor; border-radius: var(--radius-box); font-weight: var(--fw-strong); }
 .roll { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: calc(var(--text-title) * 1.6); line-height: 1.1; }
 :lang(ar) .roll { font-family: var(--font-ar); font-stretch: 100%; font-size: calc(var(--text-title) * 1.15); line-height: 1.5; }
-@media (max-width: 60rem) { .proof-grid { grid-template-columns: minmax(0, 1fr); } }
 .insp { max-width: 62ch; }
 .insp p + p { margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--hair) solid var(--color-rule); }
 .region { font-family: var(--font-body); font-stretch: 100%; font-size: var(--text-sm); font-weight: var(--fw-strong); letter-spacing: 0; color: var(--color-muted); margin-bottom: var(--space-xs); }
@@ -440,8 +423,6 @@ th { font-weight: var(--fw-strong); }
 thead th { font-size: var(--text-sm); border-bottom: var(--line) solid var(--color-ink); white-space: nowrap; }
 tbody th { font-weight: var(--fw-strong); }
 .tbl .note { margin-top: var(--space-md); }
-.pack-list { display: grid; margin-block: var(--space-lg); }
-.pack-list li { padding-block: var(--space-sm); border-top: var(--hair) solid var(--color-rule); font-weight: var(--fw-strong); }
 .faq-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--gap) calc(var(--gap) * 2); align-items: start; }
 .faq details { border-top: var(--line) solid var(--color-ink); }
 .faq details:last-child { border-bottom: var(--line) solid var(--color-ink); }
@@ -459,8 +440,6 @@ tbody th { font-weight: var(--fw-strong); }
 .pack-grid > div { padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); }
 .pack-l { font-family: var(--font-body); font-stretch: 100%; font-weight: var(--fw-strong); font-size: var(--text-sm); letter-spacing: 0; margin-bottom: var(--space-lg); color: var(--color-on-deep-2); }
 :lang(ar) .pack-l { font-family: var(--font-ar); font-size: var(--text-sm); }
-.pack-fig .fig small, .pack-fig .fig { color: var(--color-on-deep); }
-.pack-fig span { display: block; margin-top: var(--space-sm); color: var(--color-on-deep-2); }
 .pack-ship { font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: calc(var(--text-title) * 1.5); line-height: 1.05; max-width: 12ch; }
 :lang(ar) .pack-ship { font-family: var(--font-ar); font-stretch: 100%; font-size: var(--text-title); line-height: 1.4; }
 @media (max-width: 60rem) { .pack-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -474,44 +453,9 @@ tbody th { font-weight: var(--fw-strong); }
 .others ul { border-top: var(--line) solid var(--color-ink); }
 .others a { display: flex; align-items: center; min-height: 48px; border-bottom: var(--hair) solid var(--color-rule); font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: var(--text-title); text-decoration: none; }
 :lang(ar) .others a { font-family: var(--font-ar); font-stretch: 100%; font-size: var(--text-md); }
-
-/* Products index: one ruled row per family, photo, name, and its reference size set as type */
-.fam-list { border-top: var(--line) solid var(--color-ink); }
-.fam-a { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 1.5); align-items: center; padding-block: var(--space-lg); border-bottom: var(--hair) solid var(--color-rule); text-decoration: none; }
-.fam-a .ph, .fam-word { aspect-ratio: 3 / 2; }
-.fam-word { display: grid; place-items: center; font-family: var(--font-ar); font-weight: var(--fw-display); font-size: calc(var(--text-section) * 0.7); }
-.fam-word span:lang(en) { font-family: var(--font-display); font-stretch: var(--fs-display); font-size: 1.5em; } /* Ponchos: its own name in type until a photo without a mannequin */
-.fam-n { display: block; font-variant-numeric: tabular-nums; font-weight: var(--fw-strong); color: var(--color-muted); margin-bottom: var(--space-xs); }
-.fam-name { font-size: calc(var(--text-section) * 0.8); max-width: none; }
-.fam-tx p { margin-top: var(--space-sm); color: var(--color-muted); }
-.fam-fig .fig { font-size: calc(var(--text-fig) * 0.62); }
-.fam-fig span { display: block; margin-top: var(--space-xs); font-weight: var(--fw-strong); color: var(--color-muted); }
-@media (max-width: 60rem) { .fam-a { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } .fam-fig { grid-column: 2; } .fam-a .ph, .fam-word { grid-row: span 2; align-self: start; } }
-@media (max-width: 40rem) { .fam-a { grid-template-columns: minmax(0, 1fr); } .fam-fig { grid-column: auto; } .fam-a .ph, .fam-word { grid-row: auto; } }
-
-/* Manufacturing: six departments, alternating sides */
-.depts { display: grid; gap: var(--sp-section); margin-top: var(--sp-block); }
-.depts-sec + .depts-sec:not(.deep) { padding-top: 0; }
-.dept { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 2); align-items: center; }
-.depts > .dept:nth-child(even) .dept-ph { order: 2; }
-.dept-ph { aspect-ratio: 3 / 2; }
-.dept-tx h3 { font-size: calc(var(--text-section) * 0.86); line-height: 1; }
-.dept-n { margin-bottom: var(--space-xs); font-weight: var(--fw-strong); color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .dept-figs { display: flex; flex-wrap: wrap; gap: var(--space-lg) var(--space-2xl); margin-block: var(--space-lg); }
 .dept-figs .fig { font-size: calc(var(--text-fig) * 0.62); }
 .dept-figs span { display: block; margin-top: var(--space-xs); font-weight: var(--fw-strong); }
-.dept-stat { font-variant-numeric: tabular-nums lining-nums; margin-block: var(--space-lg) var(--space-md); font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: var(--text-title); line-height: 1.1; }
-:lang(ar) .dept-stat { font-family: var(--font-ar); font-stretch: 100%; }
-.dept-tx p.line { max-width: 46ch; }
-.dept-more { margin-top: var(--space-lg); }
-.dept-more li { padding-block: var(--space-sm); border-top: var(--hair) solid var(--color-rule); }
-.dept-deep { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.dept-deep .dept-ph { order: 2; aspect-ratio: 4 / 3; }
-.dept-deep .dept-figs .fig { font-size: var(--text-fig); }
-.dept-deep .dept-figs .fig small { color: var(--color-accent); }
-.dept-deep .dept-figs span { color: var(--color-on-deep-2); }
-.weave .depts { margin-top: 0; }
-@media (max-width: 60rem) { .dept, .dept-deep { grid-template-columns: minmax(0, 1fr); } .depts > .dept:nth-child(even) .dept-ph, .dept-deep .dept-ph { order: 0; } }
 
 /* Quote form */
 .quote-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 2); align-items: start; }
@@ -520,13 +464,13 @@ tbody th { font-weight: var(--fw-strong); }
 .qf legend { padding: 0; margin-bottom: var(--space-md); font-family: var(--font-display); font-weight: var(--fw-display); font-stretch: var(--fs-display); font-size: var(--text-title); line-height: 1.1; }
 :lang(ar) .qf legend { font-family: var(--font-ar); font-stretch: 100%; }
 .f { display: grid; gap: var(--space-2xs); min-width: 0; align-content: start; }
-.f label, .seg-label { font-size: var(--text-sm); font-weight: var(--fw-strong); }
+.f label { font-size: var(--text-sm); font-weight: var(--fw-strong); }
 .hint { font-size: var(--text-sm); color: var(--color-muted); min-height: 1lh; }
 .qf :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) { width: 100%; min-height: var(--field-h); padding: var(--space-sm) var(--space-md); border: var(--line) solid var(--color-ink); border-radius: var(--radius-box); background-color: var(--color-paper-2); color: var(--color-ink); font-size: max(16px, var(--text-md)); }
 .qf :is(input:not([type="radio"]):not([type="checkbox"]), select) { block-size: var(--field-h); }
 :lang(ar) .qf :is(input:not([type="radio"]):not([type="checkbox"]), select) { padding-block: 0; line-height: 1.5; } /* Cairo's tall line clipped "اختر" in a 52 px field */
 .qf textarea { min-height: 120px; resize: vertical; }
-.qf select { appearance: none; -webkit-appearance: none; padding-inline-end: calc(var(--space-md) * 2 + 12px); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%230c1a2c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 12px 8px; background-position: right var(--space-md) center; cursor: pointer; text-overflow: ellipsis; } /* Phase 4: one drawn chevron, inset like the text, mirrored in RTL */
+.qf select { appearance: none; -webkit-appearance: none; padding-inline-end: calc(var(--space-md) * 2 + 12px); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23241a1c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 12px 8px; background-position: right var(--space-md) center; cursor: pointer; text-overflow: ellipsis; } /* Phase 4: one drawn chevron, inset like the text, mirrored in RTL */
 [dir="rtl"] .qf select { background-position: left var(--space-md) center; }
 .qf :is(input, select, textarea):focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .qf input[type="month"]:focus { outline: 3px solid var(--color-focus); outline-offset: 2px; }
@@ -565,7 +509,6 @@ tbody th { font-weight: var(--fw-strong); }
 .q-dl { margin-top: var(--space-sm); }
 .q-dl a { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--fw-strong); text-decoration-thickness: 2px; }
 .q-dl span { display: block; font-size: var(--text-sm); color: var(--color-on-deep-2); }
-.certs-gap { margin-top: var(--space-lg); }
 @media (max-width: 60rem) { .quote-grid { grid-template-columns: minmax(0, 1fr); } .q-aside { position: static; } }
 @media (max-width: 40rem) { .row, .row:has(.rm:disabled) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; } .row:has(.rm:disabled) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .row .f-p { grid-column: 1 / -1; } .pair { grid-template-columns: minmax(0, 1fr); } }
 
@@ -624,7 +567,6 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 @media (max-width: 40rem) { .tag { white-space: normal; padding-block: var(--space-2xs); } }
 .ev { margin-top: var(--sp-block); }
 .ev td, .ev th { vertical-align: top; }
-.muted { color: var(--color-muted); }
 .team { margin-top: var(--space-lg); }
 .call { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap) calc(var(--gap) * 2); }
 .call > div { padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); }
@@ -655,7 +597,6 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 .call .pack-l { margin-bottom: var(--space-sm); }
 .phead .call { align-self: end; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
 .tels a { overflow-wrap: normal; }
-.acts-l { margin-top: var(--space-lg); }
 .todo { max-width: 62ch; padding: var(--space-xl); border: var(--line) dashed var(--color-muted); border-radius: var(--radius-box); }
 .todo h2 { font-size: var(--text-title); }
 /* The privacy notice (Phase 7): one reading column. */
@@ -677,7 +618,6 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 .ft-reach a { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-on-deep); }
 .ft-reach ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); }
 .ft nav a { display: inline-flex; min-height: 44px; align-items: center; font-size: var(--text-sm); }
-.ft-note { grid-column: 1 / -1; padding-top: var(--space-lg); border-top: var(--hair) solid var(--color-rule-deep); }
 @media (max-width: 52rem) { .ft-grid { grid-template-columns: minmax(0, 1fr); } }
 /* Phase 5: the phone footer (below 768 px). Two tap-to-open rows, Contact and Pages, ruled like the FAQ but on midnight. */
 .ft-m { display: none; }
@@ -715,17 +655,7 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 :is(.crumb a, .ft nav a, .ft-reach a, .tels a, .q-dl a, .q-aside .contact a):hover { text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 /* Cards: the photo eases in a little and the name's underline draws (the .u span carries it across line breaks) */
 .u { background: linear-gradient(currentColor, currentColor) no-repeat left 100% / 0% 2px; padding-bottom: 0.04em; transition: background-size 0.7s var(--ease-soft); }
-.fam-name .u { background-size: 0% 3px; }
 :is(.tile-a, .fam-a):is(:hover, :focus-visible) .u { background-size: 100% 2px; }
-.fam-a:is(:hover, :focus-visible) .fam-name .u { background-size: 100% 3px; }
-:is(.tile-ph, .fam-a .ph) > img { transition: transform 1.2s var(--ease-settle); }
-:is(.tile-a:is(:hover, :focus-visible) .tile-ph, .fam-a:is(:hover, :focus-visible) .ph) > img { transform: scale(1.05); }
-:is(.tile-ph, .fam-a .ph)::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 4px; background: var(--color-accent); transform: scaleX(0); transform-origin: left center; transition: transform 0.7s var(--ease-soft); }
-[data-m-card="rule"] :is(.tile-ph, .fam-a .ph) > img { transform: none !important; }
-[data-m-card="rule"] :is(.tile-a:is(:hover, :focus-visible) .tile-ph, .fam-a:is(:hover, :focus-visible) .ph)::after { transform: scaleX(1); }
-[data-m-card="still"] :is(.tile-ph, .fam-a .ph) > img { transform: none !important; }
-[data-m-btn="fade"] .btn { background-image: none; }
-[data-m-btn="fade"] .btn:hover { background-color: var(--fill); }
 [dir="rtl"] .u { background-position: right 100%; }
 [dir="rtl"] :is(.nav a, .lang, .others a, .more, .tile-ph, .fam-a .ph)::after { transform-origin: right center; }
 
@@ -759,19 +689,10 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 .js :is(.hero .wrap, .phead-grid > div) > :is(.crumb, .lede, .acts) { animation: rv-o var(--m-dur) var(--ease-soft) var(--hd) both, rv-y calc(var(--m-dur) * 1.2) var(--ease-soft) var(--hd) both; }
 .js .phead-grid > figure.ph { animation: rv-o calc(var(--m-dur) * 0.9) var(--ease-soft) var(--hd) both; }
 .js .phead-grid > figure.ph > img { transform: none; transition: none; animation: rv-z calc(var(--m-dur) * 2.2) var(--ease-settle) var(--hd) both; }
-/* The alternatives */
-[data-m-reveal="rise"] :where(main) :is(h1, h2, .fig) { filter: none !important; }
-[data-m-reveal="fade"] :where(main) :is(h1, h2, .fig, .lede, .acts, .crumb, .band-note, .dept-figs, [data-rise]) { filter: none !important; transform: none !important; }
-[data-m-photo="wipe"] :where(main :is(figure.ph, figure.bleed):not([data-rise] *)) { opacity: 1; clip-path: inset(100% 0 0 0); }
-[data-m-photo="wipe"] :where(main :is(figure.ph, figure.bleed):not([data-rise] *)) > img { transform: scale(1.06); }
-[data-m-photo="wipe"] :where(main :is(figure.ph, figure.bleed):not([data-rise] *)).in { clip-path: inset(0); }
-[data-m-photo="wipe"] :where(main :is(figure.ph, figure.bleed):not([data-rise] *)).in > img, [data-m-photo="fade"] :where(main :is(figure.ph, figure.bleed)) > img { transform: none; }
 /* Drawn rules */
 .js :is(.tl li, .steps6 li)::before { transition: transform calc(var(--m-dur) * 1.4) var(--ease-soft) var(--d, 0s); }
 .js :is(.tl li, .steps6 li):not(.in)::before { transform: scaleX(0); }
 [dir="rtl"] :is(.tl li, .steps6 li)::before { transform-origin: right center; }
-.js .st::after { transition: transform calc(var(--m-dur) * 1.6) var(--ease-soft) calc(var(--d, 0s) + var(--m-dur) * 0.4); }
-.js .st:not(.in)::after { transform: scaleY(0); }
 /* Big figures (site.js): rolling digits (the default, user pick mo-00100000), each digit's column of 0-9 slides to its
  * place; or a count, where the final figure holds the width and the live count sits on top of it, so nothing shifts. */
 .fig span:is(.cu, .rl), .fig :is(.cu, .rl) span { margin: 0; color: inherit; font-weight: inherit; } /* not the figure labels' spans */
@@ -788,7 +709,7 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 @media (prefers-reduced-motion: reduce) {
   .js :where(main) :is(h1, h2, .fig, .lede, .acts, .crumb, .band-note, .dept-figs, [data-rise], figure.ph, figure.bleed), .js :where(main) :is(figure.ph, figure.bleed) > img { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important; }
   .js :is(.tl li, .steps6 li, .st)::before, .js :is(.tl li, .steps6 li, .st)::after { transform: none !important; }
-  .js .hero-media, .js :is(.hero .wrap, .phead-grid > div) > *, .js .phead-grid > figure.ph, .js .phead-grid > figure.ph > img { animation: none !important; }
+  .js :is(.hero .wrap, .phead-grid > div) > *, .js .phead-grid > figure.ph, .js .phead-grid > figure.ph > img { animation: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
@@ -818,127 +739,9 @@ a.cert-a { display: flex; align-items: center; min-height: 44px; padding-top: va
 html:not(.js) .globe-name { display: none; }
 .globe-list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2xs) var(--space-md); max-width: 36rem; font-weight: var(--fw-strong); }
 .js .globe-list { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* .proof-split: Home's proof section as one split (layout analysis, 20 Dec 2026): the head and the certificates on the
- * left half, the export markets and the globe on the right half, the two centred on each other so neither leaves a hole;
- * the globe and its name centred in their half. Phones stack it, the globe centred. */
-.proof-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl) calc(var(--gap) * 2); align-items: center; }
-.ps-text h2 { margin-bottom: var(--sp-block); }
-.proof-split h3 { margin-bottom: var(--space-lg); }
-.ps-globe { display: grid; justify-items: center; justify-self: center; width: min(100%, 22.5rem); } /* the title on the globe's own edge */
-.ps-globe h3 { justify-self: stretch; }
-.ps-globe .globe { width: 100%; }
-.export-sec .globe { margin-top: var(--space-md); justify-self: center; width: min(100%, 24rem); }
 @media (prefers-reduced-motion: reduce) { .globe-name.nm { animation: none; } .g-c, .g-home, .g-home-line, .g-mark { transition: none; } }
-@media (max-width: 60rem) { .proof-split { grid-template-columns: minmax(0, 1fr); } .ps-globe { width: 100%; justify-self: stretch; } .ps-globe .globe { width: min(100%, 20rem); } }
-/* The redesign's type, self-hosted from Google Fonts (SIL Open Font License). Demos only: they replace Archivo and Cairo.
- * Playfair Display and Amiri picked by Ayman, 26 Dec 2026; Source Serif 4 carries the running text beside them. */
-/* Amiri arabic */
-@font-face {
-  font-family: 'Amiri';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(themes/fonts/amiri-arabic-700.1313bcd0bc.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-}
-/* Playfair Display latin-ext */
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url(themes/fonts/playfair-latin-ext.5628567856.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Playfair Display latin */
-@font-face {
-  font-family: 'Playfair Display';
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url(themes/fonts/playfair-latin.5d91eb5d52.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Amiri arabic */
-@font-face {
-  font-family: 'Amiri';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(themes/fonts/amiri-arabic-400.4c2750cf61.woff2) format('woff2');
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
-}
-/* Source Serif 4 latin-ext */
-@font-face {
-  font-family: 'Source Serif 4';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(themes/fonts/source-serif-latin-ext.c9299a7160.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Source Serif 4 latin */
-@font-face {
-  font-family: 'Source Serif 4';
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url(themes/fonts/source-serif-latin.2a24bad466.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* The redesign's look, from the Canva catalogue (docs/redesign-catalogue.md): burgundy leads, warm off-white ground, gold for
- * lines and details. Shared by demos A and B. Loaded after site.css, so these values win over tokens.css.
- * Contrast (WCAG 2.2) is measured by scripts/specimen.mjs, which fails the build if a pair below drops under its target. */
-:root {
-  /* Grounds */
-  --color-paper: #f2f1ec;
-  --color-paper-2: #fbfaf7;
-  --color-paper-3: #e6e3da;
-  /* Inks on light */
-  --color-ink: #241a1c;          /* text, 15.0:1 on paper */
-  --color-muted: #5a4c4f;        /* secondary text, 7.2:1 on paper */
-  --color-rule: #c9c1b6;         /* hairlines, decorative only */
-  /* The deep band */
-  --color-deep: #511527;         /* on-deep on it 13.5:1 */
-  --color-deep-2: #43121e;
-  --color-on-deep: #fbfaf7;
-  --color-on-deep-2: #e6d9d3;    /* 10.2:1 on deep */
-  --color-rule-deep: #7d4354;    /* hairlines, decorative only */
-  /* The accent: burgundy on light, gold on burgundy (.deep, below) */
-  --color-accent: #511527;       /* 12.5:1 on paper */
-  --color-accent-hover: #43121e;
-  --color-accent-ink: #fbfaf7;
-  --color-gold: #c59a46;         /* 2.3:1 on paper: lines only there, never text. 5.4:1 on deep: text allowed */
-  --color-gold-hover: #d6b066;
-  --color-accent-text: #8a611c;  /* gold-toned text on light, 4.9:1 on paper */
-  --color-focus: #241a1c;
-  --color-scrim: #43121e;
-  /* The export globe, on burgundy: gold countries, muted land */
-  --globe-sea: #43121e; --globe-land: #7d4354; --globe-mark: #c59a46; --globe-on: #f3d58f; --globe-rim: #c59a46; --globe-line: #fbfaf7;
 
-  /* Type. English: Playfair Display for heads and figures, Source Serif 4 for everything else. Arabic: Amiri for both. */
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-text: "Source Serif 4", Georgia, serif;
-  --font-display: var(--font-serif);
-  --font-body: var(--font-text);
-  --font-ar: "Amiri", var(--font-text);          /* Western digits come from the Latin face */
-  --font-ar-serif: "Amiri", var(--font-serif);
-  --fw-display: 600; --fw-strong: 600; --fw-body: 400;
-  --fs-display: 100%; --tr-display: -0.015em;
-  --text-sm: 1rem; --text-xs: 0.9375rem; --text-md: 1.125rem;  /* a serif text face reads smaller than Archivo did */
-  --text-lead: clamp(1.25rem, 0.35vw + 1.15rem, 1.5rem);
-  --text-title: clamp(1.4rem, 0.6vw + 1.2rem, 1.75rem);
-  --text-section: clamp(2rem, 1.7vw + 1.5rem, 3rem);       /* 48 px on desktop */
-  --text-display: clamp(2.35rem, 2.6vw + 1.55rem, 4rem);
-  --text-hero: clamp(2.6rem, 3.2vw + 1.6rem, 4.5rem);      /* 72 px on desktop */
-  --text-hero-sm: clamp(2.3rem, 10.5vw, 2.75rem);
-  --text-fig: clamp(2.6rem, 3.4vw + 1.3rem, 4.5rem);
-  --ar-scale: 0.95; --lh-ar-head: 1.6; --lh-ar-body: 1.75; --text-ar-body: 1.3125rem;  /* Amiri is small on its body */
-
-  /* Shape: square corners, hairlines, flat, as in the catalogue */
-  --radius-btn: 0px; --radius-box: 0px; --line: 1px;
-  --shadow-raise: none;
-}
+/* ---------- The catalogue look: type, shape, client logos ---------- */
 .deep { --color-accent: var(--color-gold); --color-accent-hover: var(--color-gold-hover); --color-accent-ink: var(--color-deep-2); }
 body { font-variant-numeric: lining-nums; } /* Playfair defaults to old-style figures */
 h1, h2, h3, .hero h1 { line-height: 1.1; }
@@ -964,7 +767,6 @@ h1, h2, h3, .hero h1 { line-height: 1.1; }
 .g-c.on { fill: var(--globe-on); stroke: var(--globe-on); }
 .g-home-line { stroke: var(--globe-line); }
 .g-mark-ink { fill: var(--globe-line); }
-.proof.deep { border-top: 0; }
 
 /* Client logos: greyscale, sized by eye, no boxes; one row of nine, or three by three */
 .clients { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--space-xl); align-items: center; margin-top: var(--sp-block); }
@@ -972,12 +774,11 @@ h1, h2, h3, .hero h1 { line-height: 1.1; }
 .clients img { width: 100%; height: 56px; object-fit: contain; filter: grayscale(1); }
 @media (max-width: 75rem) { .clients { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); } .clients img { max-width: 9rem; } }
 
-/* The header sits on burgundy, so its button and current-page line are gold */
-.hd { --color-accent: var(--color-gold); --color-accent-hover: var(--color-gold-hover); --color-accent-ink: var(--color-deep-2); }
 /* Certificate plates stay white on the burgundy band, so their small text stays dark */
 .plate { --color-muted: #5a4c4f; }
 .fig small { font-size: max(0.42em, 1.125rem); margin-inline-start: 0.2em; }
-/* Demo B: the catalogue's structure. Loaded after catalogue.css. */
+
+/* ---------- The catalogue layout: numbered sections, offset frames, thin rules ---------- */
 /* Header: off-white with a burgundy logo and a thin rule, on every page */
 .hd, .p-home .hd:not(.is-solid):not(.is-open) { background: var(--color-paper); color: var(--color-deep); --color-focus: var(--color-ink); border-bottom: 1px solid var(--color-deep); }
 .hd.is-solid, .hd.is-open { box-shadow: none; }
@@ -987,7 +788,7 @@ h1, h2, h3, .hero h1 { line-height: 1.1; }
 .phead .btn-s { --fill: var(--color-deep); color: var(--color-deep); }
 .phead .btn-s:hover { color: var(--color-paper-2); }
 .phead h1, .phead .crumb li + li::before { color: var(--color-deep); }
-main > section:not(.deep) :is(h2, .fig, .b-stat) { color: var(--color-deep); }
+main > section:not(.deep) :is(h2, .fig, .b-stat):not(.deep *) { color: var(--color-deep); }
 
 /* The offset frame: a thin line behind the photo, down and to the end side */
 .fr { --off: clamp(10px, 1.4vw, 20px); position: relative; z-index: 0; margin-inline-end: var(--off); margin-bottom: var(--off); }
@@ -1102,3 +903,29 @@ main > section.b-figs, main > section.phead + section.b-figs { padding-block: 0;
 @media (max-width: 40rem) { .nh:has(.more) { display: grid; grid-template-columns: auto minmax(0, 1fr); } .nh .more { grid-column: 1 / -1; justify-self: start; } }
 /* The towel page's questions sit beside a narrower numbered head */
 .faq-grid .nh { align-self: start; margin-bottom: 0; }
+
+/* The other pages in the same layout */
+.b-figs .band-head .lede, .phead-fig span { color: var(--color-muted); }
+.band-head { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+.band-head .nh { margin-bottom: 0; }
+.phead-fig { border-color: var(--color-deep); }
+.cert-grid li { border-color: var(--color-rule); }
+@media (min-width: 75.01rem) { .cert-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.nh + .tl { margin-top: 0; }
+.nh + .tl li:first-child::before { content: none; }
+.rows-wide .rows { columns: auto; }
+@media (min-width: 60.01rem) {
+  .rows-wide .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--gap) * 2); }
+  .rows-wide .rows > div:nth-child(2) { border-top: 0; padding-top: 0; }
+}
+.nh + :is(.tables, .spec-grid, .cert-grid, .ev, .rows-wide) { margin-top: 0; }
+.nh + .rows-wide .rows { margin-top: 0; }
+.seg input:checked + label { background: var(--color-deep); border-color: var(--color-deep); }
+/* Arabic: a figure or phone number runs left to right but keeps to the page's start side */
+[dir="rtl"] .fig[dir="ltr"] { text-align: right; }
+.tels > * { justify-self: start; }
+/* Phones: room between a closing button and the list under it, and around questions that take two lines */
+.faq summary { padding-block: var(--space-xs); }
+@media (max-width: 60rem) { .close-grid { row-gap: var(--space-2xl); } .pack-grid { row-gap: var(--space-xl); } }
+/* Safari cuts Amiri's deep letters at the box edge while a head sharpens from its blur, so Arabic heads get room below */
+:lang(ar) :is(h1, h2) { padding-bottom: 0.25em; margin-bottom: -0.25em; }
