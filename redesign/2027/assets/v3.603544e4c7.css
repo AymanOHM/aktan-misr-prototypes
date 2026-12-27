@@ -165,7 +165,8 @@
 .y-23 { background: var(--yarn-23); }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body, main { overflow-x: clip; }
+/* Never on main or a section round a pinned block: iPhone Safari then shakes the pinned part up and down while you scroll. */
+html, body { overflow-x: clip; }
 main { background: var(--p); } html.foot body::after { content: ""; position: fixed; z-index: -1; inset: 0; background: var(--d2); } /* a phone can pull the page past its end: burgundy lies behind the footer, not paper */
 html { scroll-padding-top: calc(var(--hd-h) + 16px); scrollbar-color: var(--mu) var(--p); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
@@ -708,8 +709,8 @@ select.f8 { padding-inline-end: 26px; background: url("data:image/svg+xml,%3Csvg
   .v8 { grid-template-columns: minmax(0, 1fr); margin-top: 14px; border-top-width: 1px; } .v8 li { grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 11px 0; } .v8 .i { width: 26px; height: 26px; } .v8 b { font-size: 20px; } .v8 div > span { font-size: 16px; line-height: 1.35; }
   .cc { padding: 14px 16px 16px; } .g { gap: 4px; margin-bottom: 12px; } .g li { height: 24px; } .cc :is(h2, h3) { font-size: 23px; line-height: 1.15; }
 
-  .open { display: block; padding: 0 0 22px; } .open::before { inset-block: 0 auto; inset-inline: 40% 0; height: 30svh; }
-  .open > .ph { height: 44svh; margin-inline-end: 22px; } .open .ph .im, .open .ph::before { border-start-start-radius: 0; border-end-start-radius: 0; }
+  .open { display: block; padding: 0 0 22px; } .open::before { inset-block: 0 auto; inset-inline: 40% 0; height: calc(var(--scr-s, 100svh) * .3); }
+  .open > .ph { height: calc(var(--scr-s, 100svh) * .44); margin-inline-end: 22px; } .open .ph .im, .open .ph::before { border-start-start-radius: 0; border-end-start-radius: 0; }
   .open .c { gap: 12px; padding: 30px var(--side) 0; } .open h1 { font-size: 35px; } .open p { font-size: 18px; }
   .figs { padding-block: 22px 26px; } .fg { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0; } .fg .n { font-size: 33px; } .fg .n i { font-size: 17px; margin-inline-start: 3px; } .fg p { max-width: 8ch; margin-top: 7px; line-height: 1.25; }
   .fg > div { position: relative; } .fg > div + div { padding-inline-start: 12px; } .fg > div + div::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 1px; background: var(--ru); transform-origin: 50% 0; }
@@ -779,7 +780,10 @@ select.f8 { padding-inline-end: 26px; background: url("data:image/svg+xml,%3Csvg
 
   .abh { padding: 24px 0; } .yr { font-size: 36vw; } .abh > .ph { width: 80%; height: 56vw; margin-block-start: -6vw; } .abh .c { position: static; width: auto; gap: 8px; padding: 20px var(--side) 0; } .abh h1 { font-size: 33px; }
   /* the pinned part fills the screen with the address bar away; words keep clear of where the bar comes back */
-  .t8 { height: 300vh; } .t8 .pin { height: calc(100lvh - 68px); } .t8 .nw { bottom: calc(28px + 100lvh - 100svh); } .tk { --s: 9vw; } .yl { transform: translateX(calc(-50% * var(--flip))); text-align: center; } .yl p { max-width: 62vw; margin-inline: auto !important; font-size: 18px; } .yl b { font-size: 30vw; } .nw { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  /* --scr-s and --scr-l: the screen with and without the address bar, measured once by site.js. Some in-app browsers work
+     out vh, svh and lvh again on every frame as the bar slides, which made this section and the page below it jump. */
+  .t8 { height: calc(var(--scr-l, 100lvh) * 3); } .t8 .pin { height: calc(var(--scr-l, 100lvh) - 68px); } .t8 .nw { bottom: calc(28px + var(--scr-l, 100lvh) - var(--scr-s, 100svh)); }
+  .t8:not(.flat) .fin { clip-path: circle(calc(var(--p, 0) * 1.2 * var(--scr-l, 100lvh)) at 50% 54%); } .t8, .kk { overflow-anchor: none; } .tk { --s: 9vw; } .yl { transform: translateX(calc(-50% * var(--flip))); text-align: center; } .yl p { max-width: 62vw; margin-inline: auto !important; font-size: 18px; } .yl b { font-size: 30vw; } .nw { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .soon { padding: 28px 0 26px; } .soon .hw { grid-template-columns: minmax(0, 1fr); gap: 8px; } .dash { margin-bottom: 8px; } .soon b { font-size: 50px; } .soon h2 { font-size: 24px; } .soon p { margin-top: 4px; font-size: 17px; }
   .board { margin: 0; } .board .hw { display: block; } .board dl { margin-top: 14px; border: 0; } .board dl > div { grid-template-columns: 104px minmax(0, 1fr); gap: 12px; padding: 9px 0; border: 0; } .board dl > div::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--ru); transform-origin: var(--from) 50%; } .board dt { font-size: 15px; } .board dd { font-size: 19px; }
 

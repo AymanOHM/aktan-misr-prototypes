@@ -9,6 +9,20 @@
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const late = performance.now() > 3500; // the stylesheet has already shown the page: leave it be
 
+  // ---------- The screen's height, once ----------
+  // Read when the page opens and again only when its width changes (the phone is turned), never as the address bar slides.
+  const probe = document.createElement('i'); probe.style.cssText = 'position:fixed;top:0;visibility:hidden;pointer-events:none';
+  let wide = 0;
+  const measure = () => {
+    if (innerWidth === wide) return; wide = innerWidth;
+    if (!phone.matches) { root.style.removeProperty('--scr-s'); root.style.removeProperty('--scr-l'); return; }
+    document.body.append(probe);
+    const px = (h) => { probe.style.height = h; return probe.offsetHeight || innerHeight; };
+    const s = px('100svh'), l = px('100lvh'); probe.remove();
+    root.style.setProperty('--scr-s', `${s}px`); root.style.setProperty('--scr-l', `${l > s ? l : s + 84}px`); // room for a bar the browser does not report
+  };
+  measure(); addEventListener('resize', measure);
+
   // ---------- Phone menu ----------
   const burger = $('.burger'), menu = $('#menu');
   const setMenu = (on, back) => {
