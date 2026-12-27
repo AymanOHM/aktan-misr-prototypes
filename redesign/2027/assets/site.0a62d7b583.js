@@ -117,27 +117,30 @@
     addEventListener('scroll', () => { if (innerHeight + scrollY > root.scrollHeight - 80) items.forEach((el) => { if (!el.classList.contains('in')) arrive(el); }); }, { passive: true });
   }
   root.classList.add('go');
+  // Pulling past the end of the page on a phone shows the colour behind it: burgundy under the footer, not paper.
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => root.classList.toggle('foot', es.at(-1).isIntersecting)).observe($('.ft'));
 
   // ---------- Work tied to the scroll ----------
-  const jobs = [];
+  // A phone's address bar slides away while you scroll and changes the height of the screen. Nothing here may depend on that
+  // height, or the picture jumps: each job measures its own pinned block instead. Values then follow the finger gently.
+  const jobs = [], ease = (set) => { let v = null; return (to) => { v = v === null || Math.abs(to - v) < 0.0006 ? to : v + (to - v) * pull; set(v); return v !== to; }; };
+  let pull = 1;
   // Mill cards: each one shrinks a little as the next slides over it.
   const stack = $('[data-stack]');
   if (stack && !still) {
     const li = $$(':scope > li', stack), card = li.map((x) => $('.kc', x));
-    jobs.push(() => li.forEach((x, i) => {
-      const nx = li[i + 1]; if (!nx) return;
-      const h = x.offsetHeight, c = clamp((x.getBoundingClientRect().top + h - nx.getBoundingClientRect().top) / h);
-      card[i].style.setProperty('--c', c.toFixed(3));
-    }));
+    const set = card.map((k) => ease((v) => k.style.setProperty('--c', v.toFixed(4))));
+    jobs.push(() => {
+      const top = li.map((x) => x.getBoundingClientRect().top), h = li[0].offsetHeight;
+      return li.slice(1).map((_, i) => set[i](clamp((top[i] + h - top[i + 1]) / h))).some(Boolean);
+    });
   }
   // The years: a line of dots, one a year; the year counts between the labels, and the last dot opens into today's photo.
   const years = $('[data-years]');
   if (years && still) years.classList.add('flat');
   if (years && !still) {
-    const tk = $('.tk', years), dots = $$('.ds i', years), yl = $$('.yl', years), yn = $('.yn', years), fin = $('.fin', years);
-    jobs.push(() => {
-      const r = years.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
-      const f = clamp((68 - r.top) / (r.height - innerHeight + 68));
+    const tk = $('.tk', years), dots = $$('.ds i', years), yl = $$('.yl', years), yn = $('.yn', years), fin = $('.fin', years), pin = $('.pin', years);
+    const go = ease((f) => {
       const seg = (a, b, x, y) => x + (y - x) * clamp((f - a) / (b - a));
       const n = f < 0.32 ? seg(0, 0.32, 0, 42) : f < 0.6 ? seg(0.32, 0.6, 42, 52) : seg(0.6, 0.8, 52, 70);
       tk.style.setProperty('--x', (n / 70).toFixed(4));
@@ -146,6 +149,7 @@
       yn.textContent = 1956 + Math.round(n); yn.classList.toggle('on', f < 0.8 && ((n > 4 && n < 42) || n > 55));
       const p = clamp((f - 0.81) / 0.13); fin.style.setProperty('--p', p.toFixed(4)); years.classList.toggle('end', p > 0.85);
     });
+    jobs.push(() => { const r = years.getBoundingClientRect(); return go(clamp((68 - r.top) / (r.height - pin.offsetHeight))); });
   }
   // The catalogue: a pile of photos dealt out by the scroll, or by itself on a phone. Press one to see it larger.
   const deal = $('[data-deal]');
@@ -158,11 +162,10 @@
       if (phone.matches) {
         cards.forEach((_, i) => q(i, 0)); void grid.offsetWidth; grid.classList.add('ok');
         new IntersectionObserver((es, io) => { if (!es[0].isIntersecting) return; io.disconnect(); cards.forEach((_, i) => setTimeout(() => q(i, 1), 500 + i * 170)); }, { threshold: 0.3 }).observe(grid);
-      } else jobs.push(() => {
-        const r = deal.getBoundingClientRect(), f = clamp((68 - r.top) / (r.height - innerHeight + 68));
+      } else { const pin = $('.pin', deal), go = ease((f) => {
         cards.forEach((_, i) => { const t = clamp((f - i * 0.07) / 0.32); q(i, (1 - (1 - t) ** 3).toFixed(4)); });
         grid.classList.toggle('ok', f > 0.83);
-      });
+      }); jobs.push(() => { const r = deal.getBoundingClientRect(); return go(clamp((68 - r.top) / (r.height - pin.offsetHeight))); }); }
     } else grid.classList.add('ok');
     const shut = () => { grid.classList.remove('has'); li.forEach((x) => x.classList.remove('big')); };
     grid.addEventListener('click', (e) => {
@@ -178,9 +181,10 @@
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') shut(); });
   }
   if (jobs.length) {
-    let due = 0; const run = () => { due = 0; jobs.forEach((j) => j()); };
-    const ask = () => { due ||= requestAnimationFrame(run); };
-    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); run();
+    let due = 0, was = 0;
+    const run = (now) => { due = 0; pull = 1 - Math.exp(-Math.min(50, now - was || 16) / 70); was = now; if (jobs.map((j) => j()).some(Boolean)) ask(); };
+    const ask = () => { if (!due) { if (performance.now() - was > 60) was = performance.now() - 16; due = requestAnimationFrame(run); } };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); pull = 1; ask();
   }
 
   // ---------- Products: the choice moves the cards to their new places ----------
@@ -207,7 +211,7 @@
     const gio = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       gio.disconnect();
-      import(new URL(`${base}assets/globe.01e83a4702.js`, location.href).href).then((m) => m.mount(globe, base)).catch(() => {});
+      import(new URL(`${base}assets/globe.78f929f09c.js`, location.href).href).then((m) => m.mount(globe, base)).catch(() => {});
     }, { rootMargin: '600px 0px' });
     gio.observe(globe);
   }
