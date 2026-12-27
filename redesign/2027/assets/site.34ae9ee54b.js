@@ -17,6 +17,7 @@
     if (on) $('a', menu).focus({ preventScroll: true }); else if (back) burger.focus();
   };
   burger.addEventListener('click', () => setMenu(menu.inert, true));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a[href*="#"]')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!menu.inert) setMenu(false, true); else if (fab.classList.contains('on')) setFab(false, true);
@@ -31,6 +32,7 @@
   const fab = $('.fab'), fabIn = $('#fab'), fabB = $('.fab-b');
   const setFab = (on, back) => { fab.classList.toggle('on', on); fabB.setAttribute('aria-expanded', on); fabIn.inert = !on; if (back) fabB.focus(); };
   fabB.addEventListener('click', () => setFab(fabIn.inert));
+  fabIn.addEventListener('click', (e) => { if (e.target.closest('a')) setFab(false); });
   document.addEventListener('pointerdown', (e) => { if (!fabIn.inert && !fab.contains(e.target)) setFab(false); });
 
   // ---------- Folding rows: one open at a time ----------
