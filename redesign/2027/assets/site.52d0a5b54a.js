@@ -45,7 +45,7 @@
   // ---------- Contact button ----------
   const fab = $('.fab'), fabIn = $('#fab'), fabB = $('.fab-b');
   const setFab = (on, back) => { fab.classList.toggle('on', on); fabB.setAttribute('aria-expanded', on); fabIn.inert = !on; if (back) fabB.focus(); };
-  fabB.addEventListener('click', () => setFab(fabIn.inert));
+  fabB.addEventListener('click', (e) => { setFab(fabIn.inert); if (!fabIn.inert && e.detail === 0) $('a', fabIn).focus(); }); // opened from the keyboard: go to the links, which come before the button
   fabIn.addEventListener('click', (e) => { if (e.target.closest('a')) setFab(false); });
   document.addEventListener('pointerdown', (e) => { if (!fabIn.inert && !fab.contains(e.target)) setFab(false); });
 
@@ -179,7 +179,9 @@
       } else { const pin = $('.pin', deal), go = ease((f) => {
         cards.forEach((_, i) => { const t = clamp((f - i * 0.07) / 0.32); q(i, (1 - (1 - t) ** 3).toFixed(4)); });
         grid.classList.toggle('ok', f > 0.83);
-      }); jobs.push(() => { const r = deal.getBoundingClientRect(); return go(clamp((68 - r.top) / (r.height - pin.offsetHeight))); }); }
+      }); jobs.push(() => { const r = deal.getBoundingClientRect(); return go(clamp((68 - r.top) / (r.height - pin.offsetHeight))); });
+        // The Tab key can reach a photo still in the pile: deal them all, so the one in focus can be seen and opened.
+        grid.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible') && !grid.classList.contains('ok')) scrollTo({ top: deal.offsetTop + deal.offsetHeight - pin.offsetHeight - 68, behavior: 'smooth' }); }); }
     } else grid.classList.add('ok');
     const shut = () => { grid.classList.remove('has'); li.forEach((x) => x.classList.remove('big')); };
     grid.addEventListener('click', (e) => {
@@ -200,6 +202,10 @@
     const ask = () => { if (!due) { if (performance.now() - was > 60) was = performance.now() - 16; due = requestAnimationFrame(run); } };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); pull = 1; ask();
   }
+
+  // ---------- On paper: everything is there, the years as a list. site.css does the rest ----------
+  addEventListener('beforeprint', () => { items.forEach((el) => el.classList.add('in')); if (years) years.classList.add('flat'); });
+  addEventListener('afterprint', () => { if (years && !still) years.classList.remove('flat'); });
 
   // ---------- Products: the choice moves the cards to their new places ----------
   const filter = $('[data-filter]');
@@ -225,7 +231,7 @@
     const gio = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       gio.disconnect();
-      import(new URL(`${base}assets/globe.78f929f09c.js`, location.href).href).then((m) => m.mount(globe, base)).catch(() => {});
+      import(new URL(`${base}assets/globe.b390ba0d38.js`, location.href).href).then((m) => m.mount(globe, base)).catch(() => {});
     }, { rootMargin: '600px 0px' });
     gio.observe(globe);
   }
