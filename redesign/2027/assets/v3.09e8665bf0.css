@@ -625,7 +625,7 @@ h1, h2, h3 { margin: 0; font: 600 1em/1.1 var(--lh); letter-spacing: -.015em; co
 .nw h2 { font-size: clamp(74px, 12vw, 180px); line-height: .8; color: var(--on); } .nw p { font-size: 20px; }
 .soon { padding: 130px 0 40px; }
 .soon .hw { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 6vw; align-items: end; }
-.dash { grid-column: 1 / -1; height: 2px; margin-bottom: 34px; background: repeating-linear-gradient(90deg, var(--g) 0 14px, transparent 14px 26px); }
+.dash { grid-column: 1 / -1; height: 2px; margin-bottom: 34px; } .dash::before { content: ""; display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--g) 0 14px, transparent 14px 26px); }
 .soon b { font: 600 clamp(60px, 9vw, 132px)/.95 var(--lh); letter-spacing: -.03em; color: var(--d); } .soon h2 { font-size: clamp(28px, 3.4vw, 46px); } .soon p { margin-top: 12px; max-width: 32ch; font-size: 21px; }
 :lang(ar) :is(.soon b, .nw h2) { letter-spacing: 0; line-height: 1.05; }
 .board { margin-top: 70px; } .board .hw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 6vw; }
@@ -832,13 +832,13 @@ select.f8 { padding-inline-end: 26px; background: url("data:image/svg+xml,%3Csvg
   :is(.g, .chips, .st7) li { transition: transform .7s var(--e) calc(var(--k) * 30ms); } .js :is(.g, .chips, .st7):not(.in) li { transform: scaleY(0); }
   .bars i { transition: transform 1.1s var(--e) calc(var(--i) * .1s); } .js .bars:not(.in) i { transform: scaleX(0); }
   .ltr li { transition: opacity .9s var(--e) calc(var(--i) * .12s), transform .9s var(--e) calc(var(--i) * .12s); } .js .ltr ul:not(.in) li { opacity: 0; transform: translateY(16px); }
-  .dash { transition: clip-path 2s var(--e); clip-path: inset(0); } .js .dash:not(.in) { clip-path: inset(0 100% 0 0); } .js[dir="rtl"] .dash:not(.in) { clip-path: inset(0 0 0 100%); }
+  /* The mask is on ::before: a line that is itself fully masked never counts as on screen, so it would never be drawn. */ .dash::before { transition: clip-path 2s var(--e); clip-path: inset(0); } .js .dash:not(.in)::before { clip-path: inset(0 100% 0 0); } .js[dir="rtl"] .dash:not(.in)::before { clip-path: inset(0 0 0 100%); }
   .lk:not(.btn), .a1 .btn.lk { transition: background-size 1.1s var(--e) .5s; } .js .lk:not(.in) { background-size: 0 2px; } .js .a1 .r:not(.in) .btn.lk { background-size: 0 2px; }
   .fg > div::before, .rg::before, .l12 > div::after, .board dl > div::after { transition: transform 1.1s var(--e) .4s; }
   .js .fg > div:not(:has(.in))::before { transform: scaleY(0); } .js .rg:not(:has(.in))::before, .js .l12 > div:not(.in)::after, .js .board dl > div:not(.in)::after { transform: scaleX(0); }
   /* The safety net: no script after four seconds, everything is simply there */
   @keyframes shown { to { opacity: 1; transform: none; filter: none; clip-path: none; stroke-dashoffset: 0; } }
-  html.js:not(.go) :is(.r, .r.ph .im > img, .dw *, .ltr li, .bars i, .dash, :is(.g, .chips, .st7) li, .sz u) { animation: shown .4s 4s forwards; }
+  html.js:not(.go) :is(.r, .r.ph .im > img, .dw *, .ltr li, .bars i, .dash::before, :is(.g, .chips, .st7) li, .sz u) { animation: shown .4s 4s forwards; }
   html.js:not(.go) :is(.r.ph, .sz i, .tw, .l12 > div, .board dl > div, .fg > div, .rg)::before, html.js:not(.go) :is(.sz i, .tw, .l12 > div, .board dl > div)::after { animation: shown .4s 4s forwards; }
 }
 /* Less movement asked for: no pinned or travelling parts, everything in place */
